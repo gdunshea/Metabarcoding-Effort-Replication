@@ -4,6 +4,8 @@ How do the number of plants, roots and PCRs, and the use of PCR tags, change the
 
 **Current results:** [`methods_paper_results_synthesis_v10.md`](methods_paper_results_synthesis_v10.md) (rendered: `methods_paper_results_synthesis_v10.html`). It contains the full description of the sampling, the tests and the results.
 
+**Web version:** https://gdunshea.github.io/Metabarcoding-Effort-Replication/ (the latest results synthesis, updated automatically on every push).
+
 ---
 
 ## 1. Repository layout
