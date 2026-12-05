@@ -2,7 +2,7 @@
 
 How do the number of plants, roots and PCRs, and the use of PCR tags, change the ecological conclusions drawn from fungal ITS metabarcoding of roots? This repository holds the bioinformatic pipeline that produced the Andean root mycobiome dataset and the Monte Carlo evaluation of 12 sampling designs run on it.
 
-**Current results:** [`methods_paper_results_synthesis_v8.md`](methods_paper_results_synthesis_v8.md) (rendered: `methods_paper_results_synthesis_v8.html`). It contains the full description of the sampling, the tests and the results.
+**Current results:** [`methods_paper_results_synthesis_v9.md`](methods_paper_results_synthesis_v9.md) (rendered: `methods_paper_results_synthesis_v9.html`). It contains the full description of the sampling, the tests and the results.
 
 ---
 
@@ -10,8 +10,8 @@ How do the number of plants, roots and PCRs, and the use of PCR tags, change the
 
 ```
 ├── README.md
-├── methods_paper_results_synthesis_v8.md     current results synthesis
-├── methods_paper_results_synthesis_v8.html   rendered with build.sh
+├── methods_paper_results_synthesis_v9.md     current results synthesis
+├── methods_paper_results_synthesis_v9.html   rendered with build.sh
 ├── build.sh, style.html, after.html          markdown -> HTML (pandoc)
 ├── Figures/                                  figures used by the results synthesis
 ├── Scripts/                                  pipeline scripts (sections 3 and 4)
@@ -144,7 +144,7 @@ Settings are in the `USER PARAMETERS` block at the top of each script. Environme
 ## 5. Building the HTML
 
 ```bash
-bash build.sh                                   # methods_paper_results_synthesis_v8.md -> .html
+bash build.sh                                   # methods_paper_results_synthesis_v9.md -> .html
 bash build.sh some_other_file.md
 ```
 
