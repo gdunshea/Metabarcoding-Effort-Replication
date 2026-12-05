@@ -1,0 +1,62 @@
+# Publishes the results synthesis to GitHub Pages.
+#
+# Runs on every push to main that changes a results-synthesis HTML or Figures/.
+# The site is the HIGHEST-numbered methods_paper_results_synthesis_v<N>.html
+# (served as index.html) plus Figures/. Nothing in the repository is changed.
+#
+# To update the site: rebuild the HTML as usual (bash build.sh ...) and push.
+# A new version number (v11, v12, ...) is picked up automatically.
+# To republish by hand: Actions tab -> "Publish results synthesis" -> Run workflow.
+#
+# One-time setup (repo admin): Settings -> Pages -> Source: "GitHub Actions".
+
+name: Publish results synthesis
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "methods_paper_results_synthesis_v*.html"
+      - "Figures/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          latest=$(ls methods_paper_results_synthesis_v*.html | sort -V | tail -n 1)
+          echo "Publishing $latest"
+          mkdir _site
+          cp "$latest" _site/index.html
+          cp -r Figures _site/Figures
+          # Fail if the page points at a local file that is not in the site.
+          missing=0
+          for f in $(grep -oE '(src|href)="[^"#:]+"' _site/index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
+            [ -e "_site/$f" ] || { echo "MISSING: $f"; missing=1; }
+          done
+          [ "$missing" -eq 0 ]
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
