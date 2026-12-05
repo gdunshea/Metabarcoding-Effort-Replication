@@ -115,7 +115,7 @@ $$ \mathrm{SOR}_{pq} = 1 - \frac{2 \left| A_p \cap A_q \right|}{\left| A_p \righ
 
 **PCR-level tables.** For analyses that treat PCRs as replicates, the table of $\tilde{x}_{prmj}$ with one row per PCR is kept next to $\mathbf{Z}$: for every dataset of the full design, and, for $n = P$, for the first 50 draws and the point estimate of the seven unfiltered designs with more than one PCR per plant.
 
-*Scripts: `Monte_Carlo_Generation_realreads_v2.R` builds the datasets; `Monte_Carlo_diagnostics_realreads_v2.R` runs the tests; `Monte_Carlo_summarise_realreads_v1.R` makes the tables; `Monte_Carlo_scenarios_realreads_v1.R` and `Monte_Carlo_gllvm_realreads_v3.R` produce Sections 16 and 17; `PCR_level_variation_v3.R` produces the PCR-level tables of Section 8.*
+*Scripts: `Monte_Carlo_Generation_realreads_v2.R` builds the datasets; `Monte_Carlo_diagnostics_realreads_v2.R` runs the tests; `Monte_Carlo_summarise_realreads_v1.R` makes the tables; `Monte_Carlo_scenarios_realreads_v1.R` and `Monte_Carlo_gllvm_realreads_v3.R` produce Sections 16 and 17; `PCR_level_variation_v3.R` produces the PCR-level tables of Section 8; `Monte_Carlo_presence_absence_realreads_v1.R` produces Section 18.*
 
 ### The 12 designs
 
@@ -138,7 +138,7 @@ Each design is named by what is done at the bench. The code in the last column i
 
 ### Two analytical choices that every community test is run under
 
-- **Distance family.** *Rarefied Bray-Curtis*: every plant is randomly subsampled to the read number of the shallowest plant in that dataset, then Bray-Curtis dissimilarity. No result is produced if the shallowest plant has fewer than 100 reads. *rclr* (robust Aitchison): robust centred log-ratio transform, then Euclidean distance, on all reads.
+- **Distance family.** *Rarefied Bray-Curtis*: every plant is randomly subsampled to the read number of the shallowest plant in that dataset, then Bray-Curtis dissimilarity. No result is produced if the shallowest plant has fewer than 100 reads. *rclr* (robust Aitchison): robust centred log-ratio transform, then Euclidean distance, on all reads. A third distance, *rarefied Sørensen* (presence/absence on the same rarefied table as rarefied Bray-Curtis), is used in Section 18.
 - **Singletons** kept or removed (OTUs with one read in total in the dataset).
 
 ### The tests
@@ -183,11 +183,12 @@ $$ \mathrm{FR}(d, d^{*}, n) = \frac{1}{\left| \mathcal{I} \right|} \sum_{(v, i) 
 4. **rclr distances are not stable on these data.** At native depth the habitat effect is detected in 23 to 94% of datasets depending on design, and in the full design in 0% of datasets for one bioinformatic variant and 97% for another. Site R² climbs from 0.23 to 0.49 as reads per plant go from 19,000 to 178,000. At 4,000 reads the same designs give a habitat R² of 0.11 to 0.16 with one root and 0.28 to 0.30 with two (Sections 1, 3, 5, 12).
 5. **Occurrence filters cost a great deal and buy nothing for community tests.** They remove 56 to 83% of the OTUs per plant, leave some plants with no reads, and do not change detection under rarefied Bray-Curtis (Sections 6, 10).
 6. **Richness mostly measures effort.** OTUs per plant rise from 101 to 373 across designs at native depth, and still from 85 to 145 when every plant has 4,000 reads. Diversity of common OTUs (q1) is unaffected by the number of PCRs but is 40 to 50% higher with two roots. Asymptotic richness estimates are 2.2 to 3.2 times the observed value and grow with effort, so they are not estimating a fixed total (Section 6).
-7. **PCR-to-PCR variation is large in which OTUs are detected and small in where the reads go.** In the full design 56% of a root's OTUs occur in only one of its four PCRs, 44% in at least two and 19% in all four. In the variant without pooling, the single-PCR OTUs hold a median of 1.6% of the root's reads and the OTUs found in at least two PCRs 98%. Two PCRs of the same root, at 2,000 reads each, have a Sørensen (presence/absence) dissimilarity of 0.40 and a Bray-Curtis dissimilarity of 0.13; two roots of the same plant 0.69 and 0.74; two plants of the same location 0.89 and 0.96. PCRs within roots carry 4% of the abundance-weighted variation among PCRs and 14% of the presence/absence variation; roots within plants carry 25% and 19% (Section 8).
-8. **So the number of PCRs changes what depends on rare OTUs and not what depends on abundant ones.** From one to four PCRs on one root, at equal depth, OTUs per plant rise from 85 to 111 and the overlap of the indicator list with the full design's from 0.37 to 0.42, while q1 goes only from 14.0 to 14.8 and habitat R² and detection by rarefied Bray-Curtis do not move. With two roots, 7 of the full design's 10.5 habitat-associated genera are recovered with two PCRs per root and 9 with three. No community test on a presence/absence distance was run, so the conclusion about community tests is limited to abundance-weighted ones (Sections 1, 6, 7, 8, 17).
-9. **The diversity decline with habitat and its parallelism across sites are robust to design.** The habitat effect on q1 is detected in at least 98% of datasets in every design and the habitat × site interaction in at most 10% (Section 14).
-10. **Weakening the contrast does not change the ranking of designs.** Within a single habitat or a single site (15 to 25 plants), site, habitat and elevation effects are still detected in at least 99% of datasets in every design under rarefied Bray-Curtis, with one exception. That exception, elevation within site NV, is detected in 85 to 91% of datasets with one root and always with two, in unfiltered designs (Section 16).
-11. **For habitat effects on individual genera, PCR tags only help if the model nests PCR in root within plant for each genus.** That model holds its error rate (0.04 to 0.06 with at least three PCRs per root). The commonly specified joint GLLVM calls 35 genera significant with the real labels and 27 with shuffled labels. A rank test on rclr-transformed genus abundances is unstable and should not be used (Sections 16, 17).
+7. **PCR-to-PCR variation is large in which OTUs are detected and small in where the reads go.** In the full design 56% of a root's OTUs occur in only one of its four PCRs, 44% in at least two and 19% in all four. Across the six variants the single-PCR OTUs hold 0.7 to 1.6% of a root's reads and the OTUs found in at least two PCRs 98.4 to 99.3%. Two PCRs of the same root, at 2,000 reads each, have a Sørensen (presence/absence) dissimilarity of 0.37 to 0.40 and a Bray-Curtis dissimilarity of 0.12 to 0.14; two roots of the same plant 0.62 to 0.69 and 0.69 to 0.74; two plants of the same location 0.82 to 0.89 and 0.93 to 0.96. PCRs within roots carry about 4% of the abundance-weighted variation among PCRs and 13 to 14% of the presence/absence variation; roots within plants carry 24 to 26% and 17 to 20% (Section 8).
+8. **So the number of PCRs changes what depends on rare OTUs and not what depends on abundant ones.** From one to four PCRs on one root, at equal depth, OTUs per plant rise from 85 to 111 and the overlap of the indicator list with the full design's from 0.37 to 0.42, while q1 goes only from 14.0 to 14.8 and habitat R² and detection by rarefied Bray-Curtis do not move. With two roots, 7 of the full design's 10.5 habitat-associated genera are recovered with two PCRs per root and 9 with three (Sections 1, 6, 7, 8, 17).
+9. **On presence/absence the number of PCRs shows in community tests, but only when plants are few, and mostly through read number.** Rarefied Sørensen detects more than rarefied Bray-Curtis on the same data (habitat, two plants per location, unfiltered designs: 0.98 to 1.00 against 0.60 to 0.87). With one plant per location at native depth, habitat given site is detected in 0.32 of datasets with 1 root × 1 PCR, 0.55 with 1 root × 4 PCRs and 0.77 with the full design; at 4,000 reads per plant the same designs give 0.38, 0.45 and 0.62. With three or more plants per location every unfiltered design detects every compositional effect under Sørensen. Dispersion tests under Sørensen depend strongly on the design (0.38 to 1.00 from the thinnest to the full unfiltered design) (Section 18).
+10. **The diversity decline with habitat and its parallelism across sites are robust to design.** The habitat effect on q1 is detected in at least 98% of datasets in every design and the habitat × site interaction in at most 10% (Section 14).
+11. **Weakening the contrast does not change the ranking of designs.** Within a single habitat or a single site (15 to 25 plants), site, habitat and elevation effects are still detected in at least 99% of datasets in every design under rarefied Bray-Curtis, with one exception. That exception, elevation within site NV, is detected in 85 to 91% of datasets with one root and always with two, in unfiltered designs (Section 16).
+12. **For habitat effects on individual genera, PCR tags only help if the model nests PCR in root within plant for each genus.** That model holds its error rate (0.04 to 0.06 with at least three PCRs per root). The commonly specified joint GLLVM calls 35 genera significant with the real labels and 27 with shuffled labels. A rank test on rclr-transformed genus abundances is unstable and should not be used (Sections 16, 17).
 
 ---
 
@@ -553,54 +554,53 @@ Full design, all OTUs detected in a root (for PCRs) or a plant (for roots), all 
 
 ### How many reads those OTUs hold
 
-The three tables that follow are calculated on the 480 PCR rows of the full design in the variant without pooling (the variant with the most single-PCR OTUs), one root at a time. Medians over the 120 roots, with the interquartile range in brackets.
+The three tables that follow are calculated on the 480 PCR rows of the full design, one root at a time, separately for each of the six variants. Each cell is the median of the six variants, with the lowest and highest variant in brackets; within a variant the figure is the median over the 120 roots.
 
 | An OTU is found in | Share of the root's OTUs (%) | Share of the root's reads (%) |
 |---|---|---|
-| Exactly 1 of the root's 4 PCRs | 61.4 (56.0 to 64.8) | 1.6 (0.9 to 2.8) |
-| At least 2 of 4 | 38.6 (35.2 to 44.0) | 98.4 (97.2 to 99.1) |
-| At least 3 of 4 | 26.3 (22.3 to 32.2) | 97.0 (94.3 to 98.3) |
-| All 4 | 17.3 (12.2 to 22.9) | 93.6 (82.8 to 96.4) |
+| Exactly 1 of the root's 4 PCRs | 57.0 (47.4 to 61.4) | 1.4 (0.7 to 1.6) |
+| At least 2 of 4 | 43.0 (38.6 to 52.6) | 98.6 (98.4 to 99.3) |
+| At least 3 of 4 | 29.1 (26.3 to 35.9) | 97.5 (97.0 to 98.6) |
+| All 4 | 20.1 (17.3 to 23.3) | 95.1 (93.6 to 96.8) |
 
-- The OTUs found in a single PCR are 61% of a root's OTUs and hold 1.6% of its reads. The OTUs found in at least two PCRs are 39% of the OTUs and hold 98% of the reads; those found in all four are 17% and hold 94%.
-- This is what an occurrence filter does: keeping the OTUs found in at least 2 of a root's 4 PCRs removes about 60% of the root's OTUs and about 2% of its reads.
-- An OTU found in one PCR of a root has a median of 6 reads there; 69% have 10 reads or fewer and 5% have more than 100. An OTU found in all four has a median of 451 reads in the root.
-- Equal depth does not change this. With every PCR rarefied to 2,000 reads (102 roots whose four PCRs all reach that depth), single-PCR OTUs are 55% of a root's OTUs and hold 1.8% of its reads; OTUs in at least two PCRs are 45% and hold 98%; OTUs in all four are 24% and hold 94%.
-- The means are less extreme than the medians (single-PCR OTUs 4.4% of reads, all-four OTUs 79%) because of the roots with a failed PCR, where no OTU can occur in all four.
+- The OTUs found in a single PCR are 47 to 61% of a root's OTUs, depending on the variant, and hold 0.7 to 1.6% of its reads. The OTUs found in at least two PCRs are 39 to 53% of the OTUs and hold 98.4 to 99.3% of the reads; those found in all four are 17 to 23% and hold 94 to 97%.
+- This is what an occurrence filter does: keeping the OTUs found in at least 2 of a root's 4 PCRs removes about half to three fifths of the root's OTUs and 1 to 2% of its reads.
+- An OTU found in one PCR of a root has a median of 2 to 6 reads there; 69 to 83% have 10 reads or fewer and 3 to 5% have more than 100. An OTU found in all four has a median of 115 to 451 reads in the root. With DADA2 pooling the single-PCR OTUs are fewer and smaller (median 2 reads, 36 to 39% of them a single read); without pooling they have a median of 6 reads and under 1% are a single read.
+- Equal depth does not change this. With every PCR rarefied to 2,000 reads (102 to 103 roots whose four PCRs all reach that depth), single-PCR OTUs are 49 to 55% of a root's OTUs and hold 1.4 to 1.8% of its reads; OTUs in at least two PCRs hold 98.2 to 98.7%.
 
 ### How different two PCRs, two roots and two plants are
 
-Pairwise dissimilarity between PCRs, by how the two PCRs are related. The 461 PCRs with at least 2,000 reads, each rarefied to 2,000 reads; mean of 20 rarefactions. Bray-Curtis is weighted by abundance; Sørensen uses presence and absence only.
+Pairwise dissimilarity between PCRs, by how the two PCRs are related. The 461 to 463 PCRs with at least 2,000 reads, each rarefied to 2,000 reads; mean of 20 rarefactions; median over pairs. Bray-Curtis is weighted by abundance; Sørensen uses presence and absence only. Median of the six variants (lowest to highest).
 
-| The two PCRs come from | Pairs | Bray-Curtis, median (interquartile range) | Sørensen, median (interquartile range) |
-|---|---|---|---|
-| The same root | 664 | 0.13 (0.10 to 0.18) | 0.40 (0.35 to 0.46) |
-| The two roots of one plant | 885 | 0.74 (0.51 to 0.88) | 0.69 (0.61 to 0.79) |
-| Two plants of one location | 7,084 | 0.96 (0.88 to 0.99) | 0.89 (0.85 to 0.93) |
-| Two locations of one habitat | 28,001 | 1.00 (0.99 to 1.00) | 0.98 (0.96 to 0.99) |
-| Two habitats | 69,396 | 1.00 (0.99 to 1.00) | 0.98 (0.97 to 1.00) |
+| The two PCRs come from | Bray-Curtis | Sørensen |
+|---|---|---|
+| The same root | 0.13 (0.12 to 0.14) | 0.38 (0.37 to 0.40) |
+| The two roots of one plant | 0.71 (0.69 to 0.74) | 0.65 (0.62 to 0.69) |
+| Two plants of one location | 0.94 (0.93 to 0.96) | 0.86 (0.82 to 0.89) |
+| Two locations of one habitat | 0.99 (0.99 to 1.00) | 0.97 (0.95 to 0.98) |
+| Two habitats | 1.00 (0.99 to 1.00) | 0.97 (0.96 to 0.98) |
 
-Share of the total variation among the same 461 PCRs at each level of the design (sequential sums of squares of the distance matrix; habitat, then location, plant and root, with what is left being PCRs within roots):
+Share of the total variation among the same PCRs at each level of the design (sequential sums of squares of the distance matrix; habitat, then location, plant and root, with what is left being PCRs within roots). Median of the six variants (lowest to highest).
 
 | Level | Bray-Curtis (%) | Sørensen (%) |
 |---|---|---|
-| Habitat | 4.5 | 5.1 |
-| Location within habitat | 19.8 | 20.7 |
-| Plant within location | 46.3 | 40.4 |
-| Root within plant | 25.1 | 19.4 |
-| PCR within root | 4.3 | 14.4 |
+| Habitat | 4.7 (4.5 to 4.9) | 5.8 (5.1 to 6.8) |
+| Location within habitat | 20.9 (19.8 to 22.0) | 23.7 (20.7 to 26.7) |
+| Plant within location | 45.7 (45.2 to 46.3) | 38.7 (36.7 to 40.4) |
+| Root within plant | 24.7 (23.7 to 25.5) | 18.4 (16.6 to 20.3) |
+| PCR within root | 4.2 (3.9 to 4.5) | 13.3 (12.6 to 14.4) |
 
 ### What this means
 
-- **PCR-to-PCR variation is large in the list of OTUs.** Two PCRs from the same root extract, at the same depth, have a Sørensen dissimilarity of 0.40, and PCRs within roots carry 14% of the presence/absence variation.
-- **It is small in abundance.** The same two PCRs have a Bray-Curtis dissimilarity of 0.13, and PCRs within roots carry 4% of the abundance-weighted variation. The OTUs that come and go between PCRs are the ones with a handful of reads.
-- **Under both measures PCRs are the smallest source of variation**, below roots within plants (25% and 19%) and far below plants within locations (46% and 40%). The PCR shares include the random subsampling to 2,000 reads, so they are upper limits.
-- **This is why the number of PCRs does not move abundance-weighted community tests.** Those tests compare plants. Two plants of the same location differ by 0.96 in Bray-Curtis; a plant's profile built from one PCR differs from the profile built from another PCR of the same root by about 0.13. Adding PCRs refines something that is already small against the differences being tested.
-- **It is also why a second root matters.** Two roots of the same plant differ by 0.74 in Bray-Curtis, most of the way to two different plants. One root is a poor sample of a plant; one PCR is a fair sample of a root's abundant fungi.
-- **Where rare OTUs are counted, PCR number matters**: richness and gamma richness (Section 6), indicator lists (Section 7), how many genera can be tested and which are called (Section 17), and what an occurrence filter removes.
-- **Limits.** These three tables come from one variant. None of the community tests in Sections 1 to 5 uses a presence/absence distance, so whether PCR number affects such tests has not been tested (Section 20).
+- **PCR-to-PCR variation is large in the list of OTUs.** Two PCRs from the same root extract, at the same depth, have a Sørensen dissimilarity of 0.37 to 0.40, and PCRs within roots carry 13 to 14% of the presence/absence variation.
+- **It is small in abundance.** The same two PCRs have a Bray-Curtis dissimilarity of 0.12 to 0.14, and PCRs within roots carry about 4% of the abundance-weighted variation. The OTUs that come and go between PCRs are the ones with a handful of reads.
+- **Under both measures PCRs are the smallest source of variation**, below roots within plants (24 to 26% and 17 to 20%) and far below plants within locations (45 to 46% and 37 to 40%). The PCR shares include the random subsampling to 2,000 reads, so they are upper limits.
+- **This is why the number of PCRs does not move abundance-weighted community tests.** Those tests compare plants. Two plants of the same location differ by 0.93 to 0.96 in Bray-Curtis; a plant's profile built from one PCR differs from the profile built from another PCR of the same root by about 0.13. Adding PCRs refines something that is already small against the differences being tested.
+- **It is also why a second root matters.** Two roots of the same plant differ by 0.69 to 0.74 in Bray-Curtis, most of the way to two different plants. One root is a poor sample of a plant; one PCR is a fair sample of a root's abundant fungi.
+- **Where rare OTUs are counted, PCR number matters**: richness and gamma richness (Section 6), indicator lists (Section 7), how many genera can be tested and which are called (Section 17), what an occurrence filter removes, and community tests on presence/absence when plants are few (Section 18).
+- **The six variants agree.** Every figure above has the same ordering in all six; pooling in DADA2 lowers the share of single-PCR OTUs (47 to 50% against 56 to 61%) without changing where the variation sits.
 
-*Source of the three PCR-level tables: `PCR_level_variation_v3.R`, run on the PCR rows of the full design, variant without pooling.*
+*Source of the three PCR-level tables: `PCR_level_variation_v3.R`, run on the PCR rows of the six input tables.*
 
 ---
 
@@ -942,7 +942,166 @@ Per-genus model, tags used, compared with the same model on the full design (med
 
 ---
 
-## 18. Synthesis: answers to the design questions
+## 18. Community tests on presence/absence
+
+### What was run
+
+The community tests of Sections 1 to 5 use rarefied Bray-Curtis, which is weighted by abundance, and rclr. Section 8 shows that PCR-to-PCR variation is three times larger in presence/absence than in abundance, so the same tests were run on a presence/absence distance. Every simulated dataset (12 designs, 6 variants, 1 to 5 plants per location, 200 draws, both depths; singletons kept) was rarefied once to the depth of its shallowest plant, as in Section 1, and two distances were calculated from that one rarefied table: Bray-Curtis, and Sørensen (the formulas are in "The Monte Carlo sampling"). The two are therefore compared on identical data. The Bray-Curtis results of this run agree with Sections 1 and 2, which used a different rarefaction draw of the same datasets (habitat detection with two plants per location: 0.60 to 0.68 with one root, 0.82 to 0.87 with two).
+
+### Habitat effect by plants per location
+
+Share of datasets in which the habitat effect was detected, with one and with two plants per location:
+
+| Design | Native: Bray-Curtis, 1 per location | Native: Bray-Curtis, 2 | Native: Sørensen, 1 | Native: Sørensen, 2 | 4,000 reads: Bray-Curtis, 1 | 4,000 reads: Bray-Curtis, 2 | 4,000 reads: Sørensen, 1 | 4,000 reads: Sørensen, 2 |
+|---|---|---|---|---|---|---|---|---|
+| 1 root × 1 PCR | 0.04 | 0.60 | 0.09 | 0.98 | 0.04 | 0.65 | 0.11 | 1.00 |
+| 1 root × 2 PCRs | 0.04 | 0.64 | 0.11 | 1.00 | 0.04 | 0.65 | 0.10 | 1.00 |
+| 1 root × 3 PCRs | 0.04 | 0.66 | 0.13 | 1.00 | 0.03 | 0.67 | 0.11 | 1.00 |
+| 1 root × 4 PCRs | 0.04 | 0.68 | 0.15 | 1.00 | 0.04 | 0.66 | 0.12 | 1.00 |
+| 1 root × 2 PCRs, OTU kept if in both PCRs | 0.03 | 0.55 | 0.07 | 0.96 | 0.03 | 0.53 | 0.04 | 0.86 |
+| 2 roots × 1 PCR each | 0.03 | 0.82 | 0.13 | 1.00 | 0.02 | 0.85 | 0.11 | 1.00 |
+| 2 roots × 2 PCRs each | 0.04 | 0.86 | 0.23 | 1.00 | 0.02 | 0.85 | 0.13 | 1.00 |
+| 2 roots × 3 PCRs each | 0.04 | 0.86 | 0.24 | 1.00 | 0.02 | 0.85 | 0.13 | 1.00 |
+| 2 roots × 4 PCRs each | 0.03 | 0.87 | 0.25 | 1.00 | 0.02 | 0.86 | 0.14 | 1.00 |
+| 2 roots × 1 PCR each, OTU kept if in both roots | 0.04 | 0.61 | 0.04 | 0.87 | 0.04 | 0.65 | 0.03 | 0.80 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of a root's 4 PCRs | 0.03 | 0.86 | 0.21 | 1.00 | 0.01 | 0.81 | 0.07 | 1.00 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs | 0.04 | 0.86 | 0.19 | 1.00 | 0.02 | 0.82 | 0.08 | 1.00 |
+
+- **Sørensen detects more than Bray-Curtis on the same data.** With two plants per location the habitat effect is detected in 0.98 to 1.00 of datasets in unfiltered designs under Sørensen and in 0.60 to 0.87 under Bray-Curtis. In those designs Bray-Curtis detects the effect without Sørensen also detecting it in at most 0.1% of datasets.
+- **With three or more plants per location every unfiltered design detects every compositional effect under Sørensen** (habitat, site, elevation, both conditioned tests and the Mantel test: lowest detection 1.00, at either depth; 0.96 with the thin filters included). Under Bray-Curtis the lowest figure for an unfiltered design is 0.90 (elevation given site, three plants per location, one root).
+- **With two plants per location and no filter, Sørensen detection is at least 0.95** for all six of those tests, whatever the number of roots and PCRs.
+- **With one plant per location the designs separate under Sørensen**, which they do not under Bray-Curtis: at native depth the habitat effect is detected in 0.09, 0.11, 0.13, 0.15 of datasets with one to four PCRs on one root and in 0.13, 0.23, 0.24, 0.25 with one to four PCRs on each of two roots.
+
+### Where the designs separate: one plant per location
+
+Detection with one plant per location (12 plants), for the two tests that remove site first. The second column is the read number each plant is rarefied to at native depth, which is the depth of the shallowest of the 12 plants.
+
+| Design | Reads each plant is rarefied to, native (median) | Habitat given site: Bray-Curtis, native | Habitat given site: Sørensen, native | Habitat given site: Sørensen, 4,000 reads | Elevation given site: Sørensen, native | Elevation given site: Sørensen, 4,000 reads |
+|---|---|---|---|---|---|---|
+| 1 root × 1 PCR | 3,600 | 0.09 | 0.32 | 0.38 | 0.34 | 0.38 |
+| 1 root × 2 PCRs | 10,755 | 0.10 | 0.47 | 0.42 | 0.48 | 0.40 |
+| 1 root × 3 PCRs | 18,401 | 0.10 | 0.50 | 0.44 | 0.54 | 0.40 |
+| 1 root × 4 PCRs | 27,240 | 0.10 | 0.55 | 0.45 | 0.55 | 0.40 |
+| 1 root × 2 PCRs, OTU kept if in both PCRs | 8,533 | 0.08 | 0.23 | 0.14 | 0.27 | 0.14 |
+| 2 roots × 1 PCR each | 11,930 | 0.11 | 0.61 | 0.57 | 0.64 | 0.55 |
+| 2 roots × 2 PCRs each | 31,154 | 0.12 | 0.74 | 0.61 | 0.71 | 0.53 |
+| 2 roots × 3 PCRs each | 52,419 | 0.12 | 0.76 | 0.61 | 0.71 | 0.52 |
+| 2 roots × 4 PCRs each | 72,032 | 0.12 | 0.77 | 0.62 | 0.71 | 0.51 |
+| 2 roots × 1 PCR each, OTU kept if in both roots | 5,705 | 0.10 | 0.14 | 0.11 | 0.15 | 0.11 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of a root's 4 PCRs | 71,240 | 0.13 | 0.73 | 0.40 | 0.79 | 0.43 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs | 71,511 | 0.13 | 0.73 | 0.43 | 0.80 | 0.46 |
+
+- **At native depth more PCRs raise detection under Sørensen.** Habitat given site is detected in 0.32, 0.47, 0.50, 0.55 of datasets with one to four PCRs on one root, and in 0.61, 0.74, 0.76, 0.77 with one to four PCRs on each of two roots. Under Bray-Curtis the same designs give 0.09 to 0.12.
+- **Most of that gain is read number.** With one PCR on one root the plants are rarefied to a median of 3,600 reads; with four PCRs, to 27,240. At 4,000 reads per plant, where every unfiltered design is rarefied to 4,000, the same designs give 0.38, 0.42, 0.44, 0.45 and 0.57, 0.61, 0.61, 0.62.
+- **What is left at equal depth is the effect of the PCRs themselves**: for habitat given site, 0.07 from one to four PCRs on one root and 0.05 on two roots. For elevation given site there is none (0.38 to 0.40 on one root, 0.55 to 0.51 on two). At native depth the largest step is from one PCR to two.
+- **A second root adds more than extra PCRs**, at equal depth too: 0.38 to 0.45 with one root against 0.57 to 0.62 with two.
+- **The six variants agree on the root effect and on the native-depth PCR effect, and not on the equal-depth PCR effect.** At native depth, detection rises from one to four PCRs on one root in all six variants (by 0.09 to 0.34). At 4,000 reads the change from one to four PCRs ranges from 0.02 to 0.16 on one root and from −0.10 to 0.19 on two roots, so the equal-depth figures above average variants that do not all agree. The gain from a second root at 4,000 reads (one PCR each) is 0.15 to 0.23 in every variant.
+- **Thin filters lower detection**: at native depth 0.23 for 1 root × 2 PCRs with the both-PCR filter against 0.47 unfiltered, and 0.14 for 2 roots × 1 PCR each with the both-root filter against 0.61 unfiltered. The two eight-PCR filters give 0.73 and 0.73 against 0.77 for the full design at native depth, and 0.40 and 0.43 against 0.62 at 4,000 reads, where filtering leaves the plants with fewer reads to rarefy to.
+
+### Effect size
+
+Median habitat R², all plants:
+
+| Design | Native: Bray-Curtis | Native: Sørensen | 4,000 reads: Bray-Curtis | 4,000 reads: Sørensen |
+|---|---|---|---|---|
+| 1 root × 1 PCR | 0.056 | 0.065 | 0.056 | 0.069 |
+| 1 root × 2 PCRs | 0.057 | 0.071 | 0.057 | 0.071 |
+| 1 root × 3 PCRs | 0.057 | 0.072 | 0.057 | 0.071 |
+| 1 root × 4 PCRs | 0.057 | 0.072 | 0.057 | 0.071 |
+| 1 root × 2 PCRs, OTU kept if in both PCRs | 0.056 | 0.070 | 0.056 | 0.068 |
+| 2 roots × 1 PCR each | 0.061 | 0.076 | 0.065 | 0.078 |
+| 2 roots × 2 PCRs each | 0.062 | 0.080 | 0.065 | 0.079 |
+| 2 roots × 3 PCRs each | 0.062 | 0.081 | 0.065 | 0.080 |
+| 2 roots × 4 PCRs each | 0.062 | 0.082 | 0.065 | 0.080 |
+| 2 roots × 1 PCR each, OTU kept if in both roots | 0.058 | 0.068 | 0.058 | 0.071 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of a root's 4 PCRs | 0.062 | 0.089 | 0.064 | 0.083 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs | 0.063 | 0.090 | 0.065 | 0.085 |
+
+- Under Bray-Curtis, R² does not respond to the number of PCRs (0.056 to 0.057 with one root, 0.061 to 0.062 with two, native depth).
+- Under Sørensen it does: 0.065 to 0.072 from one to four PCRs on one root and 0.076 to 0.082 on two roots at native depth. At 4,000 reads the rise is smaller (0.069 to 0.071 and 0.078 to 0.080), so again most of it is read number.
+- The eight-PCR filters raise R² under Sørensen (0.089 and 0.090 against 0.082 at native depth; 0.083 and 0.085 against 0.080 at 4,000 reads). Removing the OTUs seen in a single PCR removes variation that habitat does not explain. It does not raise detection.
+
+### Dispersion
+
+Share of datasets in which habitats differ in dispersion, all plants:
+
+| Design | Native: Bray-Curtis | Native: Sørensen | 4,000 reads: Bray-Curtis | 4,000 reads: Sørensen |
+|---|---|---|---|---|
+| 1 root × 1 PCR | 0.22 | 0.38 | 0.12 | 0.54 |
+| 1 root × 2 PCRs | 0.10 | 0.71 | 0.14 | 0.67 |
+| 1 root × 3 PCRs | 0.08 | 0.82 | 0.09 | 0.67 |
+| 1 root × 4 PCRs | 0.06 | 0.86 | 0.07 | 0.67 |
+| 1 root × 2 PCRs, OTU kept if in both PCRs | 0.22 | 0.27 | 0.25 | 0.17 |
+| 2 roots × 1 PCR each | 0.07 | 0.94 | 0.27 | 0.96 |
+| 2 roots × 2 PCRs each | 0.01 | 0.99 | 0.08 | 0.95 |
+| 2 roots × 3 PCRs each | 0.00 | 1.00 | 0.03 | 0.93 |
+| 2 roots × 4 PCRs each | 0.00 | 1.00 | 0.01 | 0.91 |
+| 2 roots × 1 PCR each, OTU kept if in both roots | 0.00 | 0.03 | 0.00 | 0.01 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of a root's 4 PCRs | 0.00 | 1.00 | 0.03 | 0.54 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs | 0.00 | 1.00 | 0.02 | 0.61 |
+
+- Under Bray-Curtis a difference in dispersion is rarely detected (0.00 to 0.22 at native depth).
+- Under Sørensen it depends on the design: at native depth 0.38 with 1 root × 1 PCR, 0.86 with 1 root × 4 PCRs, 0.94 to 1.00 with two roots, and 0.27 and 0.03 with the two thin filters. At 4,000 reads it is 0.54 to 0.67 with one root and 0.91 to 0.96 with two.
+- Two consequences. A dispersion result on presence/absence data is partly a product of how many roots and PCRs were used. And where habitats differ in dispersion, a significant PERMANOVA under Sørensen cannot be read as a difference in composition alone, particularly with unequal group sizes (25, 20 and 15 plants).
+
+### Which design dimension explains detection under Sørensen
+
+Share of the variation in detection (0 or 1) across all datasets, terms entered in the order shown, as in Section 2:
+
+| Depth | Test | Plants per location (%) | Total PCRs (%) | Roots (%) | Filter (%) | Unexplained (%) |
+|---|---|---|---|---|---|---|
+| Native | Habitat | 41.0 | 0.4 | 0.0 | 0.1 | 58.5 |
+| Native | Habitat given site | 19.2 | 1.9 | 0.0 | 0.7 | 78.2 |
+| Native | Site | 3.1 | 0.9 | 0.1 | 0.9 | 95.0 |
+| Native | Elevation | 11.8 | 1.4 | 0.0 | 0.3 | 86.4 |
+| Native | Elevation given site | 18.7 | 2.0 | 0.0 | 0.6 | 78.7 |
+| Native | Mantel, elevation | 46.1 | 0.2 | 0.0 | 0.0 | 53.7 |
+| Native | Habitat dispersion | 16.6 | 6.9 | 0.0 | 3.0 | 73.5 |
+| 4,000 reads | Habitat | 44.4 | 0.1 | 0.0 | 0.2 | 55.3 |
+| 4,000 reads | Habitat given site | 25.5 | 0.3 | 0.0 | 1.0 | 73.2 |
+| 4,000 reads | Site | 3.7 | 0.9 | 0.1 | 1.5 | 93.9 |
+| 4,000 reads | Elevation | 15.0 | 0.6 | 0.0 | 0.9 | 83.5 |
+| 4,000 reads | Elevation given site | 27.0 | 0.3 | 0.0 | 0.9 | 71.8 |
+| 4,000 reads | Mantel, elevation | 47.4 | 0.1 | 0.0 | 0.1 | 52.4 |
+| 4,000 reads | Habitat dispersion | 12.2 | 0.1 | 0.2 | 6.4 | 81.2 |
+
+Plants per location remain the main term for the habitat and Mantel tests. Site is detected so often under Sørensen, even with one plant per location, that little variation is left to explain. The total-PCR term is larger than under Bray-Curtis at native depth (up to 2.0% for a composition test and 6.9% for dispersion) and shrinks at 4,000 reads. Because designs separate only with one plant per location, this partition over all plant numbers understates the differences shown in the table above.
+
+### Turnover and nestedness
+
+Multiple-site Sørensen dissimilarity among plants and its two components (turnover: OTUs replaced between plants; nestedness: OTUs lost from richer to poorer plants), all plants, native depth, median over datasets:
+
+| Design | All plants: Sørensen total | All plants: turnover | All plants: nestedness | Forest plants: Sørensen total | Forest plants: turnover | Forest plants: nestedness |
+|---|---|---|---|---|---|---|
+| 1 root × 1 PCR | 0.986 | 0.979 | 0.007 | 0.969 | 0.957 | 0.011 |
+| 1 root × 2 PCRs | 0.985 | 0.979 | 0.006 | 0.967 | 0.956 | 0.010 |
+| 1 root × 3 PCRs | 0.985 | 0.979 | 0.006 | 0.966 | 0.956 | 0.011 |
+| 1 root × 4 PCRs | 0.985 | 0.979 | 0.006 | 0.966 | 0.955 | 0.011 |
+| 1 root × 2 PCRs, OTU kept if in both PCRs | 0.986 | 0.979 | 0.007 | 0.967 | 0.955 | 0.013 |
+| 2 roots × 1 PCR each | 0.984 | 0.978 | 0.006 | 0.964 | 0.953 | 0.010 |
+| 2 roots × 2 PCRs each | 0.984 | 0.978 | 0.006 | 0.962 | 0.954 | 0.009 |
+| 2 roots × 3 PCRs each | 0.984 | 0.978 | 0.006 | 0.962 | 0.955 | 0.009 |
+| 2 roots × 4 PCRs each | 0.984 | 0.978 | 0.006 | 0.962 | 0.954 | 0.008 |
+| 2 roots × 1 PCR each, OTU kept if in both roots | 0.986 | 0.979 | 0.008 | 0.968 | 0.953 | 0.015 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of a root's 4 PCRs | 0.982 | 0.976 | 0.006 | 0.958 | 0.950 | 0.008 |
+| 2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs | 0.982 | 0.975 | 0.006 | 0.957 | 0.949 | 0.008 |
+
+- Plants differ almost entirely by turnover in every design: total 0.982 to 0.986, turnover 0.975 to 0.979, nestedness 0.006 to 0.008.
+- More roots and PCRs lower the total slightly (0.986 with 1 root × 1 PCR, 0.984 with the full design), because more of the shared OTUs are found. The partition is not altered by design, and the figures at 4,000 reads differ from these by at most 0.007.
+
+### What this means
+
+- **The conclusion of Sections 1 and 2 holds on presence/absence**: with three or more plants per location, the number of roots and PCRs makes no difference to whether a compositional effect is detected.
+- **Presence/absence is where the number of PCRs shows, and only when plants are few.** With one plant per location, going from one to four PCRs raises detection of habitat given site from 0.32 to 0.55 on one root at native depth. About two thirds of that is the extra reads; at equal depth the rise is 0.38 to 0.45.
+- **A second root is worth more than extra PCRs here too.**
+- **Occurrence filters do not raise detection on presence/absence either.** The eight-PCR filters raise R²; the thin filters lower detection.
+- **Dispersion tests on presence/absence are design-dependent** and should not be compared between studies that differ in roots or PCRs per plant.
+
+*Source: `Monte_Carlo_presence_absence_realreads_v1.R`, tables in `Processed_data/MonteCarlo_realreads_v1/summaries_presence_absence_v1/`. Turnover and nestedness are from the diagnostics run (`betadiv_baselga.rds`).*
+
+---
+
+## 19. Synthesis: answers to the design questions
 
 **How many plants per location?** This is the decision that matters most for community-level questions. Three plants per location were enough for every design to detect habitat, elevation and site effects in at least 96% of datasets under rarefied Bray-Curtis; two were enough in 55 to 87%; one was not enough for habitat at all. No amount of root or PCR replication compensates for too few plants. With five plants per location the same holds within a single habitat or site (Section 16).
 
@@ -954,33 +1113,33 @@ Per-genus model, tags used, compared with the same model on the full design (med
 - *Anything that counts or lists OTUs or taxa*: it matters. At equal depth OTUs per plant rise from 85 to 111 from one to four PCRs on one root. Indicator lists overlap more with the full design's as PCRs are added. In the nested per-genus model with two roots, 9 of the full design's 10.5 habitat-associated genera are recovered with three PCRs per root, 7 with two and 3.5 with one.
 - *Robustness*: one root × one PCR is the only unfiltered design that loses plants outright to a failed PCR. Two PCRs per root is the minimum at which no plant falls below 100 reads.
 - *Modelling PCRs as replicates*: the nested per-genus model holds its error rate with three or four PCRs per root and is somewhat liberal with one or two.
-- *Not tested*: community tests on a presence/absence distance, where PCRs within roots carry 14% of the variation instead of 4%.
+- *Presence/absence community tests* (rarefied Sørensen): it matters only when plants are few. With one plant per location, habitat given site is detected in 0.32 of datasets with one PCR on one root and 0.55 with four at native depth, and in 0.38 and 0.45 at equal depth, so most of the gain is read number. A second root adds more (0.57 to 0.62 with two roots at equal depth). With two or more plants per location and no filter, detection is at least 0.95 whatever the number of PCRs (Section 18).
 
 **Are PCR tags worth having?** A tagged and an untagged study of the same design have the same reads per plant, so tags cannot change any test run on plant-level data; they matter only where an analysis uses them. Not for occurrence filters: they remove 56 to 83% of OTUs, lose plants, and change nothing in community tests under rarefied Bray-Curtis. Yes for genus-level tests, but only with a model that nests PCR in root within plant for each genus; the commonly specified joint GLLVM is made worse by tags (Section 17). Tags are also the only way to measure PCR-to-PCR variation in a study (Section 8).
 
-**Which distance?** On these data rarefied Bray-Curtis gave the same answer across designs, depths and bioinformatic variants, and rclr did not. rclr results changed with read depth, with DADA2 pooling, with filtering and with singleton removal. Any conclusion about design drawn under rclr here is partly a conclusion about rclr.
+**Which distance?** On these data rarefied Bray-Curtis gave the same answer across designs, depths and bioinformatic variants, and rclr did not. rclr results changed with read depth, with DADA2 pooling, with filtering and with singleton removal. Any conclusion about design drawn under rclr here is partly a conclusion about rclr. Rarefied Sørensen, on the same rarefied tables, detected compositional effects at least as often as rarefied Bray-Curtis in every unfiltered design and more often when plants were few. Its dispersion test is design-dependent, though, and where habitats differ in dispersion its PERMANOVA is not a test of composition alone (Section 18).
 
 **Does read depth matter?** Not for community tests under rarefied Bray-Curtis: 4,000 reads per plant gave the same detection and the same R² as 19,000 to 178,000. It matters for richness, for the number of indicator OTUs and for anything computed under rclr.
 
 ---
 
-## 19. Recommendations
+## 20. Recommendations
 
 | Decision | Recommendation | Basis |
 |---|---|---|
 | Plants per location | At least 3; more if the expected contrast is weaker than habitat here | Section 2 |
 | Roots per plant | 2 | Sections 2, 6, 8, 17 |
-| PCRs per root | 2 as a minimum for community comparisons; 3 if PCRs will be modelled as replicates; as many as affordable if the aim is a list of OTUs or taxa | Sections 2, 6, 8, 10, 17 |
+| PCRs per root | 2 as a minimum for community comparisons; 3 if PCRs will be modelled as replicates; as many as affordable if the aim is a list of OTUs or taxa, or a presence/absence comparison with very few plants | Sections 2, 6, 8, 10, 17, 18 |
 | Tagging PCRs | Only if a nested per-genus analysis is planned | Sections 6, 10, 17 |
 | Occurrence filters | Do not use for community-level analysis | Sections 1, 6, 10 |
-| Distance for community tests | Rarefied Bray-Curtis as primary; report rclr only with an equal-depth check | Sections 1, 3, 5, 12 |
+| Distance for community tests | Rarefied Bray-Curtis as primary; rarefied Sørensen as the presence/absence complement, read together with its dispersion test; report rclr only with an equal-depth check | Sections 1, 3, 5, 12, 18 |
 | Richness | Compare only at equal depth; do not use asymptotic estimates as totals | Section 6 |
 | Indicator OTUs | Correct for multiple testing before reporting lists | Section 7 |
 | Genus-level habitat tests | Per-genus model with plant and root-within-plant effects; test a genus only where it occurs in at least 3 plants per habitat. Not a rank test on rclr-transformed abundances, and not the joint GLLVM with shared plant and root effects | Sections 16, 17 |
 
 ---
 
-## 20. Open issues
+## 21. Open issues
 
 - **Why rclr behaves this way** has not been tested directly. The evidence (dependence on reads per plant, on roots at equal depth, on DADA2 pooling; very low NMDS stress) points to read depth and OTU number per plant driving the distances, but a direct test, such as regressing the first rclr axis on reads and richness, has not been done.
 - **The centroid model and the order-level regressions** (Sections 13 and 15) do not reproduce the paper's significance. Both need checking against the paper's code.
@@ -988,5 +1147,4 @@ Per-genus model, tags used, compared with the same model on the full design (med
 - **Site and habitat are partly confounded** (forest and paramo do not occur at every site). Habitat effects in every section are tested with plants as independent units.
 - **4,000 reads per plant** is the only equal-depth control. It was chosen so that almost every design could supply it; a second, higher depth would show whether the equal-depth results hold.
 - **The per-genus model** leaves a false-positive rate of 0.08 to 0.09 with one or two PCRs per root, not yet investigated.
-- **No community test uses a presence/absence distance.** PCRs within roots carry 14% of the presence/absence variation among PCRs against 4% of the abundance-weighted variation (Section 8), so a presence/absence test is where the number of PCRs would be expected to matter most. The turnover and nestedness components of Sørensen dissimilarity were calculated for every simulated dataset but have not been summarised.
-- **The PCR-level tables of Section 8** come from the variant without pooling only.
+- **Dispersion under presence/absence.** Habitats differ in Sørensen dispersion in most datasets of the deeper designs (Section 18). How much of the PERMANOVA signal under Sørensen is dispersion and how much is composition has not been separated.
