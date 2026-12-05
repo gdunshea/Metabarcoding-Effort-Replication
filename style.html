@@ -1,0 +1,159 @@
+<style>
+  /* ============================================================
+     Signal-or-Noise results synthesis — custom layout
+     Injected via:  pandoc --include-in-header style.html
+     Loads AFTER pandoc's default <style>, so these rules win.
+     ============================================================ */
+  :root{
+    --bg:#fbfaf7;
+    --panel:#ffffff;
+    --ink:#1c1c1e;
+    --ink-soft:#4a4a4f;
+    --muted:#7a7a82;
+    --rule:#e6e3dc;
+    --rule-strong:#cfcabf;
+    --accent:#3a5a78;
+    --accent-soft:#eef3f7;
+    --code-bg:#f4f2ec;
+    --prose: 47rem;       /* readable text column            */
+    --wide: 76rem;        /* breakout width for figs/tables   */
+    --sidebar: 19rem;     /* fixed TOC width on large screens */
+  }
+  *{box-sizing:border-box;}
+  html{color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    max-width:none;                 /* override pandoc's 36em cap */
+    font:18px/1.65 "Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    padding:3.5rem 2rem 6rem;
+    overflow-wrap:break-word;
+    text-rendering:optimizeLegibility;
+    font-kerning:normal;
+  }
+  /* every top-level block is centred at reading width … */
+  body > *{max-width:var(--prose);margin-left:auto;margin-right:auto;}
+  /* … except figures / tables / wide displays, which break out larger */
+  body > figure,
+  body > table,
+  body > pre,
+  body > div.columns,
+  figure{max-width:var(--wide);}
+
+  /* ---- typography --------------------------------------------------- */
+  h1,h2,h3,h4,h5,h6{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.25;color:var(--ink);margin:2.4em auto 0.7em;
+  }
+  h1{font-size:2.1rem;font-weight:700;letter-spacing:-0.01em;}
+  h2{font-size:1.5rem;font-weight:650;padding-bottom:.3em;border-bottom:1px solid var(--rule);margin-top:2.6em;}
+  h3{font-size:1.2rem;font-weight:620;color:#2a2a2e;}
+  h4{font-size:1.03rem;font-weight:650;color:var(--ink-soft);}
+  h5,h6{font-size:1rem;font-style:italic;color:var(--muted);font-family:inherit;}
+  p{margin:1em auto;}
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  strong{font-weight:680;}
+  hr{border:none;height:1px;background:var(--rule);max-width:var(--prose);margin:2.4em auto;}
+  ul,ol{padding-left:1.4em;margin:1em auto;}
+  li{margin:.25em 0;}
+  li > ul,li > ol{margin:.25em 0;}
+  blockquote{
+    margin:1.4em auto;padding:.6em 1.2em;border-left:3px solid var(--accent);
+    background:var(--accent-soft);color:var(--ink-soft);border-radius:0 6px 6px 0;
+  }
+  blockquote p{margin:.4em 0;}
+
+  /* ---- figures ------------------------------------------------------ */
+  figure{
+    margin:2.4em auto;text-align:center;background:var(--panel);
+    border:1px solid var(--rule);border-radius:10px;padding:1rem 1rem .4rem;
+    box-shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  figure img,figure svg{display:block;margin:0 auto;width:100%;height:auto;border-radius:4px;cursor:zoom-in;}
+  figcaption{
+    font:italic .9rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--muted);margin:.8em auto 0;max-width:52rem;text-align:center;
+  }
+  img{max-width:100%;}
+  svg{height:auto;max-width:100%;}
+
+  /* ---- code --------------------------------------------------------- */
+  code{
+    font-family:"SF Mono",Menlo,Monaco,Consolas,"Lucida Console",monospace;
+    font-size:.86em;background:var(--code-bg);padding:.12em .38em;border-radius:4px;hyphens:manual;
+  }
+  pre{margin:1.4em auto;padding:1rem 1.2rem;background:var(--code-bg);border:1px solid var(--rule);border-radius:8px;overflow:auto;}
+  pre code{background:none;padding:0;font-size:.84rem;line-height:1.5;}
+  .sourceCode{background:transparent;overflow:visible;}
+
+  /* ---- tables ------------------------------------------------------- */
+  table{
+    margin:1.8em auto;border-collapse:collapse;width:100%;
+    font:15.5px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-variant-numeric:lining-nums tabular-nums;overflow-x:auto;display:block;
+    background:var(--panel);border:1px solid var(--rule);border-radius:8px;
+  }
+  table caption{margin-bottom:.7em;color:var(--muted);font-style:italic;}
+  thead{background:#f3f1ea;}
+  th{text-align:left;font-weight:650;padding:.55em .7em;border-bottom:2px solid var(--rule-strong);}
+  td{padding:.45em .7em;border-bottom:1px solid var(--rule);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#faf9f5;}
+
+  /* ---- math --------------------------------------------------------- */
+  .math.display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;}
+
+  /* ---- title block -------------------------------------------------- */
+  #title-block-header{text-align:center;margin:0 auto 3rem;padding-bottom:1.6rem;border-bottom:1px solid var(--rule);}
+  #title-block-header .title{font-size:2.3rem;margin:0;letter-spacing:-0.015em;}
+
+  /* ---- table of contents -------------------------------------------- */
+  #TOC{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.92rem;line-height:1.4;}
+  #TOC > ul{padding-left:0;}
+  #TOC ul{padding-left:1em;list-style:none;margin:.3em 0;}
+  #TOC li{list-style:none;margin:.15em 0;}
+  #TOC a{color:var(--ink-soft);text-decoration:none;display:block;padding:.12em 0;}
+  #TOC a:hover{color:var(--accent);}
+  #TOC a.toc-active{color:var(--accent);font-weight:650;}
+
+  span.smallcaps{font-variant:small-caps;}
+  div.columns{display:flex;gap:1.5em;}
+  div.column{flex:auto;}
+  div.hanging-indent{margin-left:1.5em;text-indent:-1.5em;}
+  ul.task-list[class]{list-style:none;}
+  ul.task-list li input[type="checkbox"]{font-size:inherit;width:.8em;margin:0 .8em .2em -1.6em;vertical-align:middle;}
+
+  /* ---- large-screen layout: fixed TOC sidebar ----------------------- */
+  @media (min-width:1180px){
+    body{padding-left:calc(var(--sidebar) + 3rem);}
+    #TOC{
+      position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);max-width:none;margin:0;
+      overflow-y:auto;padding:2.4rem 1.3rem 2.4rem 1.6rem;background:#f6f4ee;border-right:1px solid var(--rule);
+    }
+    #TOC::before{
+      content:"Contents";display:block;font-size:.72rem;letter-spacing:.12em;
+      text-transform:uppercase;color:var(--muted);margin-bottom:.8em;font-weight:650;
+    }
+  }
+
+  /* ---- zoom overlay ------------------------------------------------- */
+  #zoom-overlay{
+    position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+    background:rgba(20,20,22,.88);padding:2rem;cursor:zoom-out;
+  }
+  #zoom-overlay img{max-width:96vw;max-height:94vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5);background:#fff;}
+  #zoom-overlay.open{display:flex;}
+
+  @media print{
+    html,body{background:#fff;color:#000;}
+    #TOC{position:static;width:auto;border:none;background:none;}
+    body{padding:0;}
+    figure{break-inside:avoid;box-shadow:none;}
+    h2,h3,h4{break-after:avoid;}
+  }
+  @media (max-width:600px){
+    body{font-size:16px;padding:1.4rem 1rem 4rem;}
+    h1{font-size:1.7rem;}
+    #title-block-header .title{font-size:1.7rem;}
+  }
+</style>

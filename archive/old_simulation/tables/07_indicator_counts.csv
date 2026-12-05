@@ -1,0 +1,271 @@
+"rule_label","pooling","has_soil","habitat","med_n_sig_05","med_n_sig_01"
+"1 root x 1 PCR","nopool",FALSE,"forest",35,4
+"1 root x 1 PCR","nopool",FALSE,"paramo",37.5,7
+"1 root x 1 PCR","nopool",FALSE,"subparamo",13,1
+"1 root x 1 PCR","nopool",TRUE,"forest",60,10
+"1 root x 1 PCR","nopool",TRUE,"paramo",52,11
+"1 root x 1 PCR","nopool",TRUE,"subparamo",23.5,2
+"1 root x 1 PCR","pool",FALSE,"forest",75,8
+"1 root x 1 PCR","pool",FALSE,"paramo",54,9
+"1 root x 1 PCR","pool",FALSE,"subparamo",19,1
+"1 root x 1 PCR","pool",TRUE,"forest",138.5,26
+"1 root x 1 PCR","pool",TRUE,"paramo",84,19
+"1 root x 1 PCR","pool",TRUE,"subparamo",33,2
+"1 root x 1 PCR","pspool",FALSE,"forest",45,5
+"1 root x 1 PCR","pspool",FALSE,"paramo",43,7
+"1 root x 1 PCR","pspool",FALSE,"subparamo",14,1
+"1 root x 1 PCR","pspool",TRUE,"forest",92,16
+"1 root x 1 PCR","pspool",TRUE,"paramo",62,14.5
+"1 root x 1 PCR","pspool",TRUE,"subparamo",28,2
+"1 root x 2 PCRs (>=2/2 filter)","nopool",FALSE,"forest",27,3
+"1 root x 2 PCRs (>=2/2 filter)","nopool",FALSE,"paramo",29,5
+"1 root x 2 PCRs (>=2/2 filter)","nopool",FALSE,"subparamo",10,1
+"1 root x 2 PCRs (>=2/2 filter)","nopool",TRUE,"forest",48,9
+"1 root x 2 PCRs (>=2/2 filter)","nopool",TRUE,"paramo",41,8
+"1 root x 2 PCRs (>=2/2 filter)","nopool",TRUE,"subparamo",17,1
+"1 root x 2 PCRs (>=2/2 filter)","pool",FALSE,"forest",53,7
+"1 root x 2 PCRs (>=2/2 filter)","pool",FALSE,"paramo",40,6
+"1 root x 2 PCRs (>=2/2 filter)","pool",FALSE,"subparamo",12.5,1
+"1 root x 2 PCRs (>=2/2 filter)","pool",TRUE,"forest",104,20
+"1 root x 2 PCRs (>=2/2 filter)","pool",TRUE,"paramo",67,14
+"1 root x 2 PCRs (>=2/2 filter)","pool",TRUE,"subparamo",25,2
+"1 root x 2 PCRs (>=2/2 filter)","pspool",FALSE,"forest",34,4
+"1 root x 2 PCRs (>=2/2 filter)","pspool",FALSE,"paramo",32,6
+"1 root x 2 PCRs (>=2/2 filter)","pspool",FALSE,"subparamo",11,1
+"1 root x 2 PCRs (>=2/2 filter)","pspool",TRUE,"forest",68,14
+"1 root x 2 PCRs (>=2/2 filter)","pspool",TRUE,"paramo",48,11
+"1 root x 2 PCRs (>=2/2 filter)","pspool",TRUE,"subparamo",21,2
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"forest",63.5,7
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"paramo",67,12
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"subparamo",24,2
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"forest",101,18.5
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"paramo",84,19
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"subparamo",40,4
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",FALSE,"forest",137.5,18
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",FALSE,"paramo",83.5,14
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",FALSE,"subparamo",31.5,2
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",TRUE,"forest",238,47
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",TRUE,"paramo",120.5,29
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",TRUE,"subparamo",53,4
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"forest",83.5,10.5
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"paramo",68,13
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"subparamo",26.5,2
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"forest",148,30
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"paramo",95.5,24
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"subparamo",45,4
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"forest",96,13
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"paramo",100,20
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"subparamo",38,3
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"forest",140,26
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"paramo",127.5,29
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"subparamo",59,5
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",FALSE,"forest",199,29
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",FALSE,"paramo",117.5,22
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",FALSE,"subparamo",47,3
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",TRUE,"forest",293,62
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",TRUE,"paramo",154.5,38
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",TRUE,"subparamo",68,5
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"forest",122,17
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"paramo",104.5,21
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"subparamo",39,3
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"forest",193.5,42
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"paramo",132.5,33.5
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"subparamo",63,6
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"forest",144,20
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"paramo",142,30
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"subparamo",60,5
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"forest",185.5,34
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"paramo",174.5,41
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"subparamo",79,7
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",FALSE,"forest",246,39
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",FALSE,"paramo",164,30
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",FALSE,"subparamo",64.5,4
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",TRUE,"forest",353,76
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",TRUE,"paramo",200,51.5
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",TRUE,"subparamo",84,7
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"forest",176,26
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"paramo",147.5,30
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"subparamo",58,4
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"forest",242,51.5
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"paramo",182.5,46
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"subparamo",82.5,8
+"2 roots x 1 PCR each","nopool",FALSE,"forest",78,11
+"2 roots x 1 PCR each","nopool",FALSE,"paramo",81.5,17
+"2 roots x 1 PCR each","nopool",FALSE,"subparamo",32,3
+"2 roots x 1 PCR each","nopool",TRUE,"forest",118,24
+"2 roots x 1 PCR each","nopool",TRUE,"paramo",104,25.5
+"2 roots x 1 PCR each","nopool",TRUE,"subparamo",52,5
+"2 roots x 1 PCR each","pool",FALSE,"forest",179,27
+"2 roots x 1 PCR each","pool",FALSE,"paramo",110,22
+"2 roots x 1 PCR each","pool",FALSE,"subparamo",45,3.5
+"2 roots x 1 PCR each","pool",TRUE,"forest",287,63
+"2 roots x 1 PCR each","pool",TRUE,"paramo",150.5,40
+"2 roots x 1 PCR each","pool",TRUE,"subparamo",74.5,5
+"2 roots x 1 PCR each","pspool",FALSE,"forest",98.5,15.5
+"2 roots x 1 PCR each","pspool",FALSE,"paramo",84,18
+"2 roots x 1 PCR each","pspool",FALSE,"subparamo",36,3.5
+"2 roots x 1 PCR each","pspool",TRUE,"forest",170,37
+"2 roots x 1 PCR each","pspool",TRUE,"paramo",117,32
+"2 roots x 1 PCR each","pspool",TRUE,"subparamo",57,6
+"2 roots x 1 PCR each (both-roots filter)","nopool",FALSE,"forest",27,4
+"2 roots x 1 PCR each (both-roots filter)","nopool",FALSE,"paramo",21,4
+"2 roots x 1 PCR each (both-roots filter)","nopool",FALSE,"subparamo",9,1
+"2 roots x 1 PCR each (both-roots filter)","nopool",TRUE,"forest",44,9
+"2 roots x 1 PCR each (both-roots filter)","nopool",TRUE,"paramo",29.5,6
+"2 roots x 1 PCR each (both-roots filter)","nopool",TRUE,"subparamo",16,1
+"2 roots x 1 PCR each (both-roots filter)","pool",FALSE,"forest",40,6
+"2 roots x 1 PCR each (both-roots filter)","pool",FALSE,"paramo",28,5
+"2 roots x 1 PCR each (both-roots filter)","pool",FALSE,"subparamo",12,1
+"2 roots x 1 PCR each (both-roots filter)","pool",TRUE,"forest",81,15
+"2 roots x 1 PCR each (both-roots filter)","pool",TRUE,"paramo",47,11
+"2 roots x 1 PCR each (both-roots filter)","pool",TRUE,"subparamo",19,1
+"2 roots x 1 PCR each (both-roots filter)","pspool",FALSE,"forest",34,5
+"2 roots x 1 PCR each (both-roots filter)","pspool",FALSE,"paramo",25,5
+"2 roots x 1 PCR each (both-roots filter)","pspool",FALSE,"subparamo",11,1
+"2 roots x 1 PCR each (both-roots filter)","pspool",TRUE,"forest",61,13
+"2 roots x 1 PCR each (both-roots filter)","pspool",TRUE,"paramo",38.5,8.5
+"2 roots x 1 PCR each (both-roots filter)","pspool",TRUE,"subparamo",20,2
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"forest",174.5,27
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"paramo",174,44
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"subparamo",77.5,6
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"forest",224,44
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"paramo",201,57
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"subparamo",101,9
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"forest",332,58.5
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"paramo",201,43
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"subparamo",95,7
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"forest",449.5,105
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"paramo",246.5,68
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"subparamo",113,9
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"forest",210,34
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"paramo",176,41
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"subparamo",75,6
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"forest",286,64
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"paramo",210,60
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"subparamo",102.5,10
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"forest",116,19
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"paramo",124,28
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"subparamo",52,4
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"forest",170,34
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"paramo",149,40
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"subparamo",78,7.5
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",FALSE,"forest",280,46
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",FALSE,"paramo",153,33
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",FALSE,"subparamo",70,5
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",TRUE,"forest",402,94
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",TRUE,"paramo",207,55
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",TRUE,"subparamo",107,8
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"forest",156,25
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"paramo",124,29
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"subparamo",55,5
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"forest",238.5,57
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"paramo",166,48
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"subparamo",86,9
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"forest",322.5,50.5
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"paramo",291.5,98.5
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"subparamo",171.5,14
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"forest",380,70
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"paramo",316.5,107
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"subparamo",186.5,16
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"forest",478.5,85.5
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"paramo",315,87.5
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"subparamo",162,13
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"forest",597,138.5
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"paramo",349,111
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"subparamo",191.5,15
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"forest",362.5,64
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"paramo",289,87
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"subparamo",165.5,13
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"forest",431.5,93
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"paramo",331.5,113
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"subparamo",184.5,16
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"forest",144,23
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"paramo",160.5,37
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"subparamo",70,6
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"forest",194,40
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"paramo",184,49
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"subparamo",96,9
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",FALSE,"forest",309,54
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",FALSE,"paramo",187,38
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",FALSE,"subparamo",86,6
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",TRUE,"forest",438,103
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",TRUE,"paramo",232.5,63
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",TRUE,"subparamo",118.5,9
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"forest",181,32
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"paramo",158,35.5
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"subparamo",70,6
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"forest",265,64
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"paramo",198.5,57
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"subparamo",105,10
+"2 roots x 4 PCRs (no filter)","nopool",FALSE,"forest",132,21
+"2 roots x 4 PCRs (no filter)","nopool",FALSE,"paramo",135,33
+"2 roots x 4 PCRs (no filter)","nopool",FALSE,"subparamo",67,5
+"2 roots x 4 PCRs (no filter)","nopool",TRUE,"forest",191,40
+"2 roots x 4 PCRs (no filter)","nopool",TRUE,"paramo",169,45.5
+"2 roots x 4 PCRs (no filter)","nopool",TRUE,"subparamo",101,10
+"2 roots x 4 PCRs (no filter)","pool",FALSE,"forest",294,51
+"2 roots x 4 PCRs (no filter)","pool",FALSE,"paramo",172,37
+"2 roots x 4 PCRs (no filter)","pool",FALSE,"subparamo",89,6
+"2 roots x 4 PCRs (no filter)","pool",TRUE,"forest",427,101
+"2 roots x 4 PCRs (no filter)","pool",TRUE,"paramo",231,61
+"2 roots x 4 PCRs (no filter)","pool",TRUE,"subparamo",132.5,9
+"2 roots x 4 PCRs (no filter)","pspool",FALSE,"forest",171,29
+"2 roots x 4 PCRs (no filter)","pspool",FALSE,"paramo",141.5,34
+"2 roots x 4 PCRs (no filter)","pspool",FALSE,"subparamo",72,7
+"2 roots x 4 PCRs (no filter)","pspool",TRUE,"forest",261,64
+"2 roots x 4 PCRs (no filter)","pspool",TRUE,"paramo",189.5,53
+"2 roots x 4 PCRs (no filter)","pspool",TRUE,"subparamo",108,11
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",FALSE,"forest",81,14
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",FALSE,"paramo",89,19
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",FALSE,"subparamo",31,3
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",TRUE,"forest",129,28
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",TRUE,"paramo",113,30
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",TRUE,"subparamo",50.5,5
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",FALSE,"forest",206,30
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",FALSE,"paramo",117,23
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",FALSE,"subparamo",47,3
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",TRUE,"forest",324,72
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",TRUE,"paramo",161,44
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",TRUE,"subparamo",74,6
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",FALSE,"forest",107,19
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",FALSE,"paramo",89,20
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",FALSE,"subparamo",35,4
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",TRUE,"forest",184,44
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",TRUE,"paramo",122,36
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",TRUE,"subparamo",58,6
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",FALSE,"forest",86,14
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",FALSE,"paramo",94,19.5
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",FALSE,"subparamo",34,3
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",TRUE,"forest",133.5,29
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",TRUE,"paramo",115.5,31
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",TRUE,"subparamo",55,5
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",FALSE,"forest",216,33
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",FALSE,"paramo",124,25
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",FALSE,"subparamo",49,4
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",TRUE,"forest",339,77
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",TRUE,"paramo",170,47
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",TRUE,"subparamo",78,7
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",FALSE,"forest",115,20
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",FALSE,"paramo",93,22.5
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",FALSE,"subparamo",38.5,4
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",TRUE,"forest",194,47
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",TRUE,"paramo",127,37
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",TRUE,"subparamo",64,6
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"forest",192,32
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"paramo",207,51.5
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"subparamo",98,8
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"forest",239,48
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"paramo",231.5,64
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"subparamo",120,12
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",FALSE,"forest",340,61
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",FALSE,"paramo",231.5,49
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",FALSE,"subparamo",104,7
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",TRUE,"forest",455.5,108
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",TRUE,"paramo",270,76
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",TRUE,"subparamo",136.5,11
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"forest",224.5,39
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"paramo",215,49
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"subparamo",97,9
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"forest",304,70
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"paramo",251,69.5
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"subparamo",128,13

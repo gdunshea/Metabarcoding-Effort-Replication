@@ -1,0 +1,451 @@
+"rule_label","n_plants","pooling","has_soil","mean_input","mean_kept","mean_dropped","pct_dropped"
+"1 root x 1 PCR",1,"nopool",FALSE,12,11.875,0.125,1.04166666666667
+"1 root x 1 PCR",1,"nopool",TRUE,12,11.915,0.085,0.708333333333333
+"1 root x 1 PCR",1,"pool",FALSE,12,11.915,0.085,0.708333333333333
+"1 root x 1 PCR",1,"pool",TRUE,12,11.975,0.025,0.208333333333333
+"1 root x 1 PCR",1,"pspool",FALSE,12,11.93,0.07,0.583333333333333
+"1 root x 1 PCR",1,"pspool",TRUE,12,11.99,0.01,0.0833333333333333
+"1 root x 1 PCR",2,"nopool",FALSE,24,23.75,0.25,1.04166666666667
+"1 root x 1 PCR",2,"nopool",TRUE,24,23.805,0.195,0.8125
+"1 root x 1 PCR",2,"pool",FALSE,24,23.85,0.15,0.625
+"1 root x 1 PCR",2,"pool",TRUE,24,23.91,0.09,0.375
+"1 root x 1 PCR",2,"pspool",FALSE,24,23.835,0.165,0.6875
+"1 root x 1 PCR",2,"pspool",TRUE,24,23.955,0.045,0.1875
+"1 root x 1 PCR",3,"nopool",FALSE,36,35.58,0.42,1.16666666666667
+"1 root x 1 PCR",3,"nopool",TRUE,36,35.695,0.305,0.847222222222222
+"1 root x 1 PCR",3,"pool",FALSE,36,35.835,0.165,0.458333333333333
+"1 root x 1 PCR",3,"pool",TRUE,36,35.85,0.15,0.416666666666667
+"1 root x 1 PCR",3,"pspool",FALSE,36,35.765,0.235,0.652777777777778
+"1 root x 1 PCR",3,"pspool",TRUE,36,35.925,0.075,0.208333333333333
+"1 root x 1 PCR",4,"nopool",FALSE,48,47.465,0.535,1.11458333333333
+"1 root x 1 PCR",4,"nopool",TRUE,48,47.61,0.39,0.8125
+"1 root x 1 PCR",4,"pool",FALSE,48,47.76,0.24,0.5
+"1 root x 1 PCR",4,"pool",TRUE,48,47.735,0.265,0.552083333333333
+"1 root x 1 PCR",4,"pspool",FALSE,48,47.735,0.265,0.552083333333333
+"1 root x 1 PCR",4,"pspool",TRUE,48,47.905,0.095,0.197916666666667
+"1 root x 1 PCR",5,"nopool",FALSE,60,59.335,0.665,1.10833333333333
+"1 root x 1 PCR",5,"nopool",TRUE,60,59.51,0.49,0.816666666666667
+"1 root x 1 PCR",5,"pool",FALSE,60,59.665,0.335,0.558333333333333
+"1 root x 1 PCR",5,"pool",TRUE,60,59.74,0.26,0.433333333333333
+"1 root x 1 PCR",5,"pspool",FALSE,60,59.62,0.38,0.633333333333333
+"1 root x 1 PCR",5,"pspool",TRUE,60,59.92,0.08,0.133333333333333
+"1 root x 2 PCRs (>=2/2 filter)",1,"nopool",FALSE,12,11.495,0.505,4.20833333333333
+"1 root x 2 PCRs (>=2/2 filter)",1,"nopool",TRUE,12,11.615,0.385,3.20833333333333
+"1 root x 2 PCRs (>=2/2 filter)",1,"pool",FALSE,12,11.74,0.26,2.16666666666667
+"1 root x 2 PCRs (>=2/2 filter)",1,"pool",TRUE,12,11.91,0.09,0.75
+"1 root x 2 PCRs (>=2/2 filter)",1,"pspool",FALSE,12,11.62,0.38,3.16666666666667
+"1 root x 2 PCRs (>=2/2 filter)",1,"pspool",TRUE,12,11.82,0.18,1.5
+"1 root x 2 PCRs (>=2/2 filter)",2,"nopool",FALSE,24,23.08,0.92,3.83333333333333
+"1 root x 2 PCRs (>=2/2 filter)",2,"nopool",TRUE,24,23.2,0.8,3.33333333333333
+"1 root x 2 PCRs (>=2/2 filter)",2,"pool",FALSE,24,23.56,0.44,1.83333333333333
+"1 root x 2 PCRs (>=2/2 filter)",2,"pool",TRUE,24,23.82,0.18,0.75
+"1 root x 2 PCRs (>=2/2 filter)",2,"pspool",FALSE,24,23.23,0.77,3.20833333333333
+"1 root x 2 PCRs (>=2/2 filter)",2,"pspool",TRUE,24,23.59,0.41,1.70833333333333
+"1 root x 2 PCRs (>=2/2 filter)",3,"nopool",FALSE,36,34.43,1.57,4.36111111111111
+"1 root x 2 PCRs (>=2/2 filter)",3,"nopool",TRUE,36,34.84,1.16,3.22222222222222
+"1 root x 2 PCRs (>=2/2 filter)",3,"pool",FALSE,36,35.335,0.665,1.84722222222222
+"1 root x 2 PCRs (>=2/2 filter)",3,"pool",TRUE,36,35.715,0.285,0.791666666666667
+"1 root x 2 PCRs (>=2/2 filter)",3,"pspool",FALSE,36,34.775,1.225,3.40277777777778
+"1 root x 2 PCRs (>=2/2 filter)",3,"pspool",TRUE,36,35.475,0.525,1.45833333333333
+"1 root x 2 PCRs (>=2/2 filter)",4,"nopool",FALSE,48,45.99,2.01,4.1875
+"1 root x 2 PCRs (>=2/2 filter)",4,"nopool",TRUE,48,46.38,1.62,3.375
+"1 root x 2 PCRs (>=2/2 filter)",4,"pool",FALSE,48,47.14,0.86,1.79166666666667
+"1 root x 2 PCRs (>=2/2 filter)",4,"pool",TRUE,48,47.57,0.43,0.895833333333333
+"1 root x 2 PCRs (>=2/2 filter)",4,"pspool",FALSE,48,46.385,1.615,3.36458333333333
+"1 root x 2 PCRs (>=2/2 filter)",4,"pspool",TRUE,48,47.24,0.76,1.58333333333333
+"1 root x 2 PCRs (>=2/2 filter)",5,"nopool",FALSE,60,57.61,2.39,3.98333333333333
+"1 root x 2 PCRs (>=2/2 filter)",5,"nopool",TRUE,60,58.01,1.99,3.31666666666667
+"1 root x 2 PCRs (>=2/2 filter)",5,"pool",FALSE,60,58.835,1.165,1.94166666666667
+"1 root x 2 PCRs (>=2/2 filter)",5,"pool",TRUE,60,59.52,0.48,0.8
+"1 root x 2 PCRs (>=2/2 filter)",5,"pspool",FALSE,60,58.045,1.955,3.25833333333333
+"1 root x 2 PCRs (>=2/2 filter)",5,"pspool",TRUE,60,59.085,0.915,1.525
+"1 root x 2 PCRs (lab-pooled, 1/plant)",1,"nopool",FALSE,12,12,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",1,"nopool",TRUE,12,12,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",1,"pool",FALSE,12,12,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",1,"pool",TRUE,12,12,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",1,"pspool",FALSE,12,12,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",1,"pspool",TRUE,12,12,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",2,"nopool",FALSE,24,24,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",2,"nopool",TRUE,24,24,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",2,"pool",FALSE,24,24,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",2,"pool",TRUE,24,24,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",2,"pspool",FALSE,24,24,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",2,"pspool",TRUE,24,24,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",3,"nopool",FALSE,36,36,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",3,"nopool",TRUE,36,36,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",3,"pool",FALSE,36,36,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",3,"pool",TRUE,36,36,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",3,"pspool",FALSE,36,36,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",3,"pspool",TRUE,36,36,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",4,"nopool",FALSE,48,48,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",4,"nopool",TRUE,48,48,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",4,"pool",FALSE,48,48,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",4,"pool",TRUE,48,48,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",4,"pspool",FALSE,48,48,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",4,"pspool",TRUE,48,48,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",5,"nopool",FALSE,60,60,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",5,"nopool",TRUE,60,60,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",5,"pool",FALSE,60,60,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",5,"pool",TRUE,60,60,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",5,"pspool",FALSE,60,60,0,0
+"1 root x 2 PCRs (lab-pooled, 1/plant)",5,"pspool",TRUE,60,60,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",1,"nopool",FALSE,12,12,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",1,"nopool",TRUE,12,12,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",1,"pool",FALSE,12,12,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",1,"pool",TRUE,12,12,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",1,"pspool",FALSE,12,12,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",1,"pspool",TRUE,12,12,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",2,"nopool",FALSE,24,24,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",2,"nopool",TRUE,24,24,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",2,"pool",FALSE,24,24,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",2,"pool",TRUE,24,24,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",2,"pspool",FALSE,24,24,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",2,"pspool",TRUE,24,24,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",3,"nopool",FALSE,36,36,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",3,"nopool",TRUE,36,36,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",3,"pool",FALSE,36,36,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",3,"pool",TRUE,36,36,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",3,"pspool",FALSE,36,36,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",3,"pspool",TRUE,36,36,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",4,"nopool",FALSE,48,48,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",4,"nopool",TRUE,48,48,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",4,"pool",FALSE,48,48,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",4,"pool",TRUE,48,48,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",4,"pspool",FALSE,48,48,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",4,"pspool",TRUE,48,48,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",5,"nopool",FALSE,60,60,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",5,"nopool",TRUE,60,60,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",5,"pool",FALSE,60,60,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",5,"pool",TRUE,60,60,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",5,"pspool",FALSE,60,60,0,0
+"1 root x 3 PCRs (lab-pooled, 1/plant)",5,"pspool",TRUE,60,60,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",1,"nopool",FALSE,12,12,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",1,"nopool",TRUE,12,12,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",1,"pool",FALSE,12,12,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",1,"pool",TRUE,12,12,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",1,"pspool",FALSE,12,12,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",1,"pspool",TRUE,12,12,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",2,"nopool",FALSE,24,24,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",2,"nopool",TRUE,24,24,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",2,"pool",FALSE,24,24,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",2,"pool",TRUE,24,24,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",2,"pspool",FALSE,24,24,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",2,"pspool",TRUE,24,24,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",3,"nopool",FALSE,36,36,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",3,"nopool",TRUE,36,36,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",3,"pool",FALSE,36,36,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",3,"pool",TRUE,36,36,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",3,"pspool",FALSE,36,36,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",3,"pspool",TRUE,36,36,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",4,"nopool",FALSE,48,48,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",4,"nopool",TRUE,48,48,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",4,"pool",FALSE,48,48,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",4,"pool",TRUE,48,48,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",4,"pspool",FALSE,48,48,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",4,"pspool",TRUE,48,48,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",5,"nopool",FALSE,60,60,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",5,"nopool",TRUE,60,60,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",5,"pool",FALSE,60,60,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",5,"pool",TRUE,60,60,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",5,"pspool",FALSE,60,60,0,0
+"1 root x 4 PCRs (lab-pooled, 1/plant)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 1 PCR each",1,"nopool",FALSE,12,12,0,0
+"2 roots x 1 PCR each",1,"nopool",TRUE,12,12,0,0
+"2 roots x 1 PCR each",1,"pool",FALSE,12,12,0,0
+"2 roots x 1 PCR each",1,"pool",TRUE,12,12,0,0
+"2 roots x 1 PCR each",1,"pspool",FALSE,12,12,0,0
+"2 roots x 1 PCR each",1,"pspool",TRUE,12,12,0,0
+"2 roots x 1 PCR each",2,"nopool",FALSE,24,24,0,0
+"2 roots x 1 PCR each",2,"nopool",TRUE,24,24,0,0
+"2 roots x 1 PCR each",2,"pool",FALSE,24,24,0,0
+"2 roots x 1 PCR each",2,"pool",TRUE,24,24,0,0
+"2 roots x 1 PCR each",2,"pspool",FALSE,24,24,0,0
+"2 roots x 1 PCR each",2,"pspool",TRUE,24,24,0,0
+"2 roots x 1 PCR each",3,"nopool",FALSE,36,36,0,0
+"2 roots x 1 PCR each",3,"nopool",TRUE,36,36,0,0
+"2 roots x 1 PCR each",3,"pool",FALSE,36,36,0,0
+"2 roots x 1 PCR each",3,"pool",TRUE,36,36,0,0
+"2 roots x 1 PCR each",3,"pspool",FALSE,36,36,0,0
+"2 roots x 1 PCR each",3,"pspool",TRUE,36,36,0,0
+"2 roots x 1 PCR each",4,"nopool",FALSE,48,48,0,0
+"2 roots x 1 PCR each",4,"nopool",TRUE,48,48,0,0
+"2 roots x 1 PCR each",4,"pool",FALSE,48,48,0,0
+"2 roots x 1 PCR each",4,"pool",TRUE,48,48,0,0
+"2 roots x 1 PCR each",4,"pspool",FALSE,48,48,0,0
+"2 roots x 1 PCR each",4,"pspool",TRUE,48,48,0,0
+"2 roots x 1 PCR each",5,"nopool",FALSE,60,60,0,0
+"2 roots x 1 PCR each",5,"nopool",TRUE,60,60,0,0
+"2 roots x 1 PCR each",5,"pool",FALSE,60,60,0,0
+"2 roots x 1 PCR each",5,"pool",TRUE,60,60,0,0
+"2 roots x 1 PCR each",5,"pspool",FALSE,60,60,0,0
+"2 roots x 1 PCR each",5,"pspool",TRUE,60,60,0,0
+"2 roots x 1 PCR each (both-roots filter)",1,"nopool",FALSE,12,11.41,0.59,4.91666666666667
+"2 roots x 1 PCR each (both-roots filter)",1,"nopool",TRUE,12,11.625,0.375,3.125
+"2 roots x 1 PCR each (both-roots filter)",1,"pool",FALSE,12,11.67,0.33,2.75
+"2 roots x 1 PCR each (both-roots filter)",1,"pool",TRUE,12,11.85,0.15,1.25
+"2 roots x 1 PCR each (both-roots filter)",1,"pspool",FALSE,12,11.545,0.455,3.79166666666667
+"2 roots x 1 PCR each (both-roots filter)",1,"pspool",TRUE,12,11.745,0.255,2.125
+"2 roots x 1 PCR each (both-roots filter)",2,"nopool",FALSE,24,22.87,1.13,4.70833333333333
+"2 roots x 1 PCR each (both-roots filter)",2,"nopool",TRUE,24,23.055,0.945,3.9375
+"2 roots x 1 PCR each (both-roots filter)",2,"pool",FALSE,24,23.34,0.66,2.75
+"2 roots x 1 PCR each (both-roots filter)",2,"pool",TRUE,24,23.675,0.325,1.35416666666667
+"2 roots x 1 PCR each (both-roots filter)",2,"pspool",FALSE,24,23.13,0.87,3.625
+"2 roots x 1 PCR each (both-roots filter)",2,"pspool",TRUE,24,23.475,0.525,2.1875
+"2 roots x 1 PCR each (both-roots filter)",3,"nopool",FALSE,36,34.17,1.83,5.08333333333333
+"2 roots x 1 PCR each (both-roots filter)",3,"nopool",TRUE,36,34.635,1.365,3.79166666666667
+"2 roots x 1 PCR each (both-roots filter)",3,"pool",FALSE,36,35.085,0.915,2.54166666666667
+"2 roots x 1 PCR each (both-roots filter)",3,"pool",TRUE,36,35.455,0.545,1.51388888888889
+"2 roots x 1 PCR each (both-roots filter)",3,"pspool",FALSE,36,34.74,1.26,3.5
+"2 roots x 1 PCR each (both-roots filter)",3,"pspool",TRUE,36,35.25,0.75,2.08333333333333
+"2 roots x 1 PCR each (both-roots filter)",4,"nopool",FALSE,48,45.745,2.255,4.69791666666667
+"2 roots x 1 PCR each (both-roots filter)",4,"nopool",TRUE,48,46.115,1.885,3.92708333333333
+"2 roots x 1 PCR each (both-roots filter)",4,"pool",FALSE,48,46.84,1.16,2.41666666666667
+"2 roots x 1 PCR each (both-roots filter)",4,"pool",TRUE,48,47.16,0.84,1.75
+"2 roots x 1 PCR each (both-roots filter)",4,"pspool",FALSE,48,46.35,1.65,3.4375
+"2 roots x 1 PCR each (both-roots filter)",4,"pspool",TRUE,48,46.895,1.105,2.30208333333333
+"2 roots x 1 PCR each (both-roots filter)",5,"nopool",FALSE,60,57.395,2.605,4.34166666666667
+"2 roots x 1 PCR each (both-roots filter)",5,"nopool",TRUE,60,57.79,2.21,3.68333333333333
+"2 roots x 1 PCR each (both-roots filter)",5,"pool",FALSE,60,58.455,1.545,2.575
+"2 roots x 1 PCR each (both-roots filter)",5,"pool",TRUE,60,59.05,0.95,1.58333333333333
+"2 roots x 1 PCR each (both-roots filter)",5,"pspool",FALSE,60,57.675,2.325,3.875
+"2 roots x 1 PCR each (both-roots filter)",5,"pspool",TRUE,60,58.62,1.38,2.3
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,"pool",FALSE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,"pool",TRUE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",2,"pool",FALSE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",2,"pool",TRUE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",3,"pool",FALSE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",3,"pool",TRUE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",4,"pool",FALSE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",4,"pool",TRUE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",5,"pool",FALSE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",5,"pool",TRUE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",1,"pool",FALSE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",1,"pool",TRUE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",2,"pool",FALSE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",2,"pool",TRUE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",3,"pool",FALSE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",3,"pool",TRUE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",4,"pool",FALSE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",4,"pool",TRUE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",5,"pool",FALSE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",5,"pool",TRUE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",1,"pool",FALSE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",1,"pool",TRUE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",2,"pool",FALSE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",2,"pool",TRUE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",3,"pool",FALSE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",3,"pool",TRUE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",4,"pool",FALSE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",4,"pool",TRUE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",5,"pool",FALSE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",5,"pool",TRUE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",1,"pool",FALSE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",1,"pool",TRUE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",2,"pool",FALSE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",2,"pool",TRUE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",3,"pool",FALSE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",3,"pool",TRUE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",4,"pool",FALSE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",4,"pool",TRUE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",5,"pool",FALSE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",5,"pool",TRUE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (no filter)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (no filter)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (no filter)",1,"pool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (no filter)",1,"pool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (no filter)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (no filter)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (no filter)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (no filter)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (no filter)",2,"pool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (no filter)",2,"pool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (no filter)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (no filter)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (no filter)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (no filter)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (no filter)",3,"pool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (no filter)",3,"pool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (no filter)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (no filter)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (no filter)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (no filter)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (no filter)",4,"pool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (no filter)",4,"pool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (no filter)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (no filter)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (no filter)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (no filter)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (no filter)",5,"pool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (no filter)",5,"pool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (no filter)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (no filter)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",1,"pool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",1,"pool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",2,"pool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",2,"pool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",3,"pool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",3,"pool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",4,"pool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",4,"pool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",5,"pool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",5,"pool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (>=2/4 within-root)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",1,"pool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",1,"pool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",2,"pool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",2,"pool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",3,"pool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",3,"pool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",4,"pool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",4,"pool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",5,"pool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",5,"pool",TRUE,60,60,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 4 PCRs (>=2/8 pooled)",5,"pspool",TRUE,60,60,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",1,"nopool",FALSE,12,12,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",1,"nopool",TRUE,12,12,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",1,"pool",FALSE,12,12,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",1,"pool",TRUE,12,12,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",1,"pspool",FALSE,12,12,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",1,"pspool",TRUE,12,12,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",2,"nopool",FALSE,24,24,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",2,"nopool",TRUE,24,24,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",2,"pool",FALSE,24,24,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",2,"pool",TRUE,24,24,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",2,"pspool",FALSE,24,24,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",2,"pspool",TRUE,24,24,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",3,"nopool",FALSE,36,36,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",3,"nopool",TRUE,36,36,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",3,"pool",FALSE,36,36,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",3,"pool",TRUE,36,36,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",3,"pspool",FALSE,36,36,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",3,"pspool",TRUE,36,36,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",4,"nopool",FALSE,48,48,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",4,"nopool",TRUE,48,48,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",4,"pool",FALSE,48,48,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",4,"pool",TRUE,48,48,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",4,"pspool",FALSE,48,48,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",4,"pspool",TRUE,48,48,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",5,"nopool",FALSE,60,60,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",5,"nopool",TRUE,60,60,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",5,"pool",FALSE,60,60,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",5,"pool",TRUE,60,60,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",5,"pspool",FALSE,60,60,0,0
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",5,"pspool",TRUE,60,60,0,0

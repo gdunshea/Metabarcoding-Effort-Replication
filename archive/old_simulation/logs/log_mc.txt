@@ -1,0 +1,124 @@
+Monte Carlo simulation
+  ITERATIONS        = 200
+  N_PLANTS_RANGE    = 1,2,3,4,5
+  BOOTSTRAP_AT_FULL = TRUE
+  Inputs            = 6
+  Rules             = 15
+  Output dir        = Processed_data/MonteCarlo
+  Seed              = 42
+  N_CORES           = 4
+  Plant draws are PAIRED across rules within each (input, n_plants, iter).
+
+Loading inputs...
+  fullps_nopool: target depth = 18038 reads
+  fullps_pool: target depth = 18044 reads
+  fullps_pspool: target depth = 18694 reads
+  fullps_nopool_withsoil: target depth = 19916 reads
+  fullps_pool_withsoil: target depth = 20128 reads
+  fullps_pspool_withsoil: target depth = 20688 reads
+
+Running 90 (input, rule) combos with 4 cores...
+
+  [done] fullps_nopool | a
+  [done] fullps_pool | a
+  [done] fullps_pspool | a
+  [done] fullps_nopool_withsoil | a
+  [done] fullps_pool_withsoil | a
+  [done] fullps_pspool_withsoil | a
+  [done] fullps_nopool | a1
+  [done] fullps_pool | a1
+  [done] fullps_pspool | a1
+  [done] fullps_nopool_withsoil | a1
+  [done] fullps_pool_withsoil | a1
+  [done] fullps_pspool_withsoil | a1
+  [done] fullps_nopool | b
+  [done] fullps_pool | b
+  [done] fullps_pspool | b
+  [done] fullps_nopool_withsoil | b
+  [done] fullps_pool_withsoil | b
+  [done] fullps_pspool_withsoil | b
+  [done] fullps_nopool | b1
+  [done] fullps_pool | b1
+  [done] fullps_pspool | b1
+  [done] fullps_nopool_withsoil | b1
+  [done] fullps_pool_withsoil | b1
+  [done] fullps_pspool_withsoil | b1
+  [done] fullps_nopool | c
+  [done] fullps_pool | c
+  [done] fullps_pspool | c
+  [done] fullps_nopool_withsoil | c
+  [done] fullps_pool_withsoil | c
+  [done] fullps_pspool_withsoil | c
+  [done] fullps_nopool | c2
+  [done] fullps_pool | c2
+  [done] fullps_pspool | c2
+  [done] fullps_nopool_withsoil | c2
+  [done] fullps_pool_withsoil | c2
+  [done] fullps_pspool_withsoil | c2
+  [done] fullps_nopool | d
+  [done] fullps_pool | d
+  [done] fullps_pspool | d
+  [done] fullps_nopool_withsoil | d
+  [done] fullps_pool_withsoil | d
+  [done] fullps_pspool_withsoil | d
+  [done] fullps_nopool | pool_1r_2p
+  [done] fullps_pool | pool_1r_2p
+  [done] fullps_pspool | pool_1r_2p
+  [done] fullps_nopool_withsoil | pool_1r_2p
+  [done] fullps_pool_withsoil | pool_1r_2p
+  [done] fullps_pspool_withsoil | pool_1r_2p
+  [done] fullps_nopool | pool_1r_3p
+  [done] fullps_pool | pool_1r_3p
+  [done] fullps_pspool | pool_1r_3p
+  [done] fullps_nopool_withsoil | pool_1r_3p
+  [done] fullps_pool_withsoil | pool_1r_3p
+  [done] fullps_pspool_withsoil | pool_1r_3p
+  [done] fullps_nopool | pool_1r_4p
+  [done] fullps_pool | pool_1r_4p
+  [done] fullps_pspool | pool_1r_4p
+  [done] fullps_nopool_withsoil | pool_1r_4p
+  [done] fullps_pool_withsoil | pool_1r_4p
+  [done] fullps_pspool_withsoil | pool_1r_4p
+  [done] fullps_nopool | pool_2r_2p
+  [done] fullps_pool | pool_2r_2p
+  [done] fullps_pspool | pool_2r_2p
+  [done] fullps_nopool_withsoil | pool_2r_2p
+  [done] fullps_pool_withsoil | pool_2r_2p
+  [done] fullps_pspool_withsoil | pool_2r_2p
+  [done] fullps_nopool | pool_2r_3p
+  [done] fullps_pool | pool_2r_3p
+  [done] fullps_pspool | pool_2r_3p
+  [done] fullps_nopool_withsoil | pool_2r_3p
+  [done] fullps_pool_withsoil | pool_2r_3p
+  [done] fullps_pspool_withsoil | pool_2r_3p
+  [done] fullps_nopool | lpr_2r_2p
+  [done] fullps_pool | lpr_2r_2p
+  [done] fullps_pspool | lpr_2r_2p
+  [done] fullps_nopool_withsoil | lpr_2r_2p
+  [done] fullps_pool_withsoil | lpr_2r_2p
+  [done] fullps_pspool_withsoil | lpr_2r_2p
+  [done] fullps_nopool | lpr_2r_3p
+  [done] fullps_pool | lpr_2r_3p
+  [done] fullps_pspool | lpr_2r_3p
+  [done] fullps_nopool_withsoil | lpr_2r_3p
+  [done] fullps_pool_withsoil | lpr_2r_3p
+  [done] fullps_pspool_withsoil | lpr_2r_3p
+  [done] fullps_nopool | lpr_2r_4p
+  [done] fullps_pool | lpr_2r_4p
+  [done] fullps_pspool | lpr_2r_4p
+  [done] fullps_nopool_withsoil | lpr_2r_4p
+  [done] fullps_pool_withsoil | lpr_2r_4p
+  [done] fullps_pspool_withsoil | lpr_2r_4p
+
+Done: 90   skipped: 0   errors: 0
+
+=== Done.  Wall time: 275.0 min ===
+Saved 90 files to Processed_data/MonteCarlo
+
+Sanity check on MC_fullps_nopool_c.rds (rule c):
+  n_plants levels: n_plants_1, n_plants_2, n_plants_3, n_plants_4, n_plants_5
+    n_plants_1   : 200 iters | collapsed n = 12 (0 boot duplicates) | long n = 96
+    n_plants_2   : 200 iters | collapsed n = 24 (0 boot duplicates) | long n = 192
+    n_plants_3   : 200 iters | collapsed n = 36 (0 boot duplicates) | long n = 288
+    n_plants_4   : 200 iters | collapsed n = 48 (0 boot duplicates) | long n = 384
+    n_plants_5   : 200 iters | collapsed n = 60 (22 boot duplicates) | long n = 480

@@ -1,0 +1,41 @@
+"hypothesis","term","Df","SS","F_stat","p"
+"Habitat composition (PERMANOVA)","rule_label",14,1792.22793333336,1304.61136486085,0
+"Habitat composition (PERMANOVA)","pooling",2,86.3682666666674,440.088641141582,6.32333890349333e-191
+"Habitat composition (PERMANOVA)","n_plants",1,11605.2612500003,118268.985837521,0
+"Habitat composition (PERMANOVA)","rule_label:pooling",28,38.7644000000002,14.1088295331812,2.87546731786899e-66
+"Habitat composition (PERMANOVA)","Residuals",89954,8826.82525,NA,NA
+"Site composition (PERMANOVA)","rule_label",14,273.934066666673,208.231492610296,0
+"Site composition (PERMANOVA)","pooling",2,18.6104000000001,99.0271123289352,1.09735451086502e-43
+"Site composition (PERMANOVA)","n_plants",1,6576.51575555559,69988.1103531803,0
+"Site composition (PERMANOVA)","rule_label:pooling",28,14.3759333333329,5.46394629206262,3.720058081812e-19
+"Site composition (PERMANOVA)","Residuals",89954,8452.63424444444,NA,NA
+"Elevation gradient (PERMANOVA)","rule_label",14,445.861488888905,290.530034474691,0
+"Elevation gradient (PERMANOVA)","pooling",2,81.5900222222225,372.156976814915,1.09468551470649e-161
+"Elevation gradient (PERMANOVA)","n_plants",1,7835.85075555549,71483.4105576731,0
+"Elevation gradient (PERMANOVA)","rule_label:pooling",28,13.793644444444,4.49407281840223,2.3748331359121e-14
+"Elevation gradient (PERMANOVA)","Residuals",89954,9860.55524444444,NA,NA
+"Habitat | site (dbRDA)","rule_label",14,2550.14555555554,1859.65372281213,0
+"Habitat | site (dbRDA)","pooling",2,127.629755555558,651.504007998297,1.21644359601787e-281
+"Habitat | site (dbRDA)","n_plants",1,9586.50888888903,97871.3613708007,0
+"Habitat | site (dbRDA)","rule_label:pooling",28,71.6995777777776,26.1428973040434,1.55951514161199e-135
+"Habitat | site (dbRDA)","Residuals",89954,8811.00261111111,NA,NA
+"Elevation | site (dbRDA)","rule_label",14,1540.80495555554,1022.06373962382,0
+"Elevation | site (dbRDA)","pooling",2,125.592955555556,583.167932799558,2.29744623471839e-252
+"Elevation | site (dbRDA)","n_plants",1,10594.3420055554,98385.7812633178,0
+"Elevation | site (dbRDA)","rule_label:pooling",28,36.3647111111113,12.0609206553213,9.61714775435988e-55
+"Elevation | site (dbRDA)","Residuals",89954,9686.39399444444,NA,NA
+"Habitat dispersion","rule_label",14,687.988333333292,367.210997867994,0
+"Habitat dispersion","pooling",2,48.3634666666658,180.696636791554,4.80469590511841e-79
+"Habitat dispersion","n_plants",1,3578.86200555561,26742.8442382813,0
+"Habitat dispersion","rule_label:pooling",28,78.279200000001,20.8906036277095,4.38998572177778e-105
+"Habitat dispersion","Residuals",89954,12038.0969944444,NA,NA
+"Mantel: community ~ elevation","rule_label",14,349.545933333329,194.151314353088,0
+"Mantel: community ~ elevation","pooling",2,64.8761999999989,252.24323355968,5.73058404093081e-110
+"Mantel: community ~ elevation","n_plants",1,606.680555555558,4717.63343325039,0
+"Mantel: community ~ elevation","rule_label:pooling",28,16.6674666666666,4.62887742593722,5.25606924868322e-15
+"Mantel: community ~ elevation","Residuals",89954,11567.9489444444,NA,NA
+"Soil vs root (PERMANOVA)","rule_label",14,49.1621333333339,116.493768116564,0
+"Soil vs root (PERMANOVA)","pooling",2,49.6348000000004,823.296537958428,0
+"Soil vs root (PERMANOVA)","n_plants",1,120.5604,3999.4906773023,0
+"Soil vs root (PERMANOVA)","rule_label:pooling",28,12.2718666666665,14.5396049041541,1.56042358664236e-68
+"Soil vs root (PERMANOVA)","Residuals",44954,1355.0906,NA,NA

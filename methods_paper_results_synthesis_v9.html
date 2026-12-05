@@ -1,0 +1,5791 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>methods_paper_results_synthesis_v9</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    /* ============================================================
+       Signal-or-Noise results synthesis — custom layout
+       Injected via:  pandoc --include-in-header style.html
+       Loads AFTER pandoc's default <style>, so these rules win.
+       ============================================================ */
+    :root{
+      --bg:#fbfaf7;
+      --panel:#ffffff;
+      --ink:#1c1c1e;
+      --ink-soft:#4a4a4f;
+      --muted:#7a7a82;
+      --rule:#e6e3dc;
+      --rule-strong:#cfcabf;
+      --accent:#3a5a78;
+      --accent-soft:#eef3f7;
+      --code-bg:#f4f2ec;
+      --prose: 47rem;       /* readable text column            */
+      --wide: 76rem;        /* breakout width for figs/tables   */
+      --sidebar: 19rem;     /* fixed TOC width on large screens */
+    }
+    *{box-sizing:border-box;}
+    html{color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;}
+    body{
+      margin:0;
+      max-width:none;                 /* override pandoc's 36em cap */
+      font:18px/1.65 "Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+      padding:3.5rem 2rem 6rem;
+      overflow-wrap:break-word;
+      text-rendering:optimizeLegibility;
+      font-kerning:normal;
+    }
+    /* every top-level block is centred at reading width … */
+    body > *{max-width:var(--prose);margin-left:auto;margin-right:auto;}
+    /* … except figures / tables / wide displays, which break out larger */
+    body > figure,
+    body > table,
+    body > pre,
+    body > div.columns,
+    figure{max-width:var(--wide);}
+
+    /* ---- typography --------------------------------------------------- */
+    h1,h2,h3,h4,h5,h6{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.25;color:var(--ink);margin:2.4em auto 0.7em;
+    }
+    h1{font-size:2.1rem;font-weight:700;letter-spacing:-0.01em;}
+    h2{font-size:1.5rem;font-weight:650;padding-bottom:.3em;border-bottom:1px solid var(--rule);margin-top:2.6em;}
+    h3{font-size:1.2rem;font-weight:620;color:#2a2a2e;}
+    h4{font-size:1.03rem;font-weight:650;color:var(--ink-soft);}
+    h5,h6{font-size:1rem;font-style:italic;color:var(--muted);font-family:inherit;}
+    p{margin:1em auto;}
+    a{color:var(--accent);text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    strong{font-weight:680;}
+    hr{border:none;height:1px;background:var(--rule);max-width:var(--prose);margin:2.4em auto;}
+    ul,ol{padding-left:1.4em;margin:1em auto;}
+    li{margin:.25em 0;}
+    li > ul,li > ol{margin:.25em 0;}
+    blockquote{
+      margin:1.4em auto;padding:.6em 1.2em;border-left:3px solid var(--accent);
+      background:var(--accent-soft);color:var(--ink-soft);border-radius:0 6px 6px 0;
+    }
+    blockquote p{margin:.4em 0;}
+
+    /* ---- figures ------------------------------------------------------ */
+    figure{
+      margin:2.4em auto;text-align:center;background:var(--panel);
+      border:1px solid var(--rule);border-radius:10px;padding:1rem 1rem .4rem;
+      box-shadow:0 1px 2px rgba(0,0,0,.04);
+    }
+    figure img,figure svg{display:block;margin:0 auto;width:100%;height:auto;border-radius:4px;cursor:zoom-in;}
+    figcaption{
+      font:italic .9rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--muted);margin:.8em auto 0;max-width:52rem;text-align:center;
+    }
+    img{max-width:100%;}
+    svg{height:auto;max-width:100%;}
+
+    /* ---- code --------------------------------------------------------- */
+    code{
+      font-family:"SF Mono",Menlo,Monaco,Consolas,"Lucida Console",monospace;
+      font-size:.86em;background:var(--code-bg);padding:.12em .38em;border-radius:4px;hyphens:manual;
+    }
+    pre{margin:1.4em auto;padding:1rem 1.2rem;background:var(--code-bg);border:1px solid var(--rule);border-radius:8px;overflow:auto;}
+    pre code{background:none;padding:0;font-size:.84rem;line-height:1.5;}
+    .sourceCode{background:transparent;overflow:visible;}
+
+    /* ---- tables ------------------------------------------------------- */
+    table{
+      margin:1.8em auto;border-collapse:collapse;width:100%;
+      font:15.5px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      font-variant-numeric:lining-nums tabular-nums;overflow-x:auto;display:block;
+      background:var(--panel);border:1px solid var(--rule);border-radius:8px;
+    }
+    table caption{margin-bottom:.7em;color:var(--muted);font-style:italic;}
+    thead{background:#f3f1ea;}
+    th{text-align:left;font-weight:650;padding:.55em .7em;border-bottom:2px solid var(--rule-strong);}
+    td{padding:.45em .7em;border-bottom:1px solid var(--rule);}
+    tbody tr:last-child td{border-bottom:none;}
+    tbody tr:nth-child(even){background:#faf9f5;}
+
+    /* ---- math --------------------------------------------------------- */
+    .math.display{overflow-x:auto;overflow-y:hidden;padding:.2em 0;}
+
+    /* ---- title block -------------------------------------------------- */
+    #title-block-header{text-align:center;margin:0 auto 3rem;padding-bottom:1.6rem;border-bottom:1px solid var(--rule);}
+    #title-block-header .title{font-size:2.3rem;margin:0;letter-spacing:-0.015em;}
+
+    /* ---- table of contents -------------------------------------------- */
+    #TOC{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.92rem;line-height:1.4;}
+    #TOC > ul{padding-left:0;}
+    #TOC ul{padding-left:1em;list-style:none;margin:.3em 0;}
+    #TOC li{list-style:none;margin:.15em 0;}
+    #TOC a{color:var(--ink-soft);text-decoration:none;display:block;padding:.12em 0;}
+    #TOC a:hover{color:var(--accent);}
+    #TOC a.toc-active{color:var(--accent);font-weight:650;}
+
+    span.smallcaps{font-variant:small-caps;}
+    div.columns{display:flex;gap:1.5em;}
+    div.column{flex:auto;}
+    div.hanging-indent{margin-left:1.5em;text-indent:-1.5em;}
+    ul.task-list[class]{list-style:none;}
+    ul.task-list li input[type="checkbox"]{font-size:inherit;width:.8em;margin:0 .8em .2em -1.6em;vertical-align:middle;}
+
+    /* ---- large-screen layout: fixed TOC sidebar ----------------------- */
+    @media (min-width:1180px){
+      body{padding-left:calc(var(--sidebar) + 3rem);}
+      #TOC{
+        position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);max-width:none;margin:0;
+        overflow-y:auto;padding:2.4rem 1.3rem 2.4rem 1.6rem;background:#f6f4ee;border-right:1px solid var(--rule);
+      }
+      #TOC::before{
+        content:"Contents";display:block;font-size:.72rem;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--muted);margin-bottom:.8em;font-weight:650;
+      }
+    }
+
+    /* ---- zoom overlay ------------------------------------------------- */
+    #zoom-overlay{
+      position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+      background:rgba(20,20,22,.88);padding:2rem;cursor:zoom-out;
+    }
+    #zoom-overlay img{max-width:96vw;max-height:94vh;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5);background:#fff;}
+    #zoom-overlay.open{display:flex;}
+
+    @media print{
+      html,body{background:#fff;color:#000;}
+      #TOC{position:static;width:auto;border:none;background:none;}
+      body{padding:0;}
+      figure{break-inside:avoid;box-shadow:none;}
+      h2,h3,h4{break-after:avoid;}
+    }
+    @media (max-width:600px){
+      body{font-size:16px;padding:1.4rem 1rem 4rem;}
+      h1{font-size:1.7rem;}
+      #title-block-header .title{font-size:1.7rem;}
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#signal-or-noise-pcr-replication-and-sample-number-control-taxonomic-recovery-in-root-edna-studies-results-synthesis"
+id="toc-signal-or-noise-pcr-replication-and-sample-number-control-taxonomic-recovery-in-root-edna-studies-results-synthesis">Signal
+or Noise? PCR Replication and Sample Number Control Taxonomic Recovery
+in Root eDNA Studies — Results Synthesis</a>
+<ul>
+<li><a href="#background-and-definitions"
+id="toc-background-and-definitions">Background and definitions</a></li>
+<li><a href="#executive-summary" id="toc-executive-summary">Executive
+summary</a></li>
+<li><a href="#what-every-design-recovers-with-all-plants"
+id="toc-what-every-design-recovers-with-all-plants">1. What every design
+recovers with all plants</a></li>
+<li><a href="#which-design-dimension-matters"
+id="toc-which-design-dimension-matters">2. Which design dimension
+matters</a></li>
+<li><a href="#bioinformatic-variant-design"
+id="toc-bioinformatic-variant-design">3. Bioinformatic variant ×
+design</a></li>
+<li><a href="#do-two-designs-disagree-on-the-same-plants"
+id="toc-do-two-designs-disagree-on-the-same-plants">4. Do two designs
+disagree on the same plants?</a></li>
+<li><a href="#effect-sizes-and-read-depth"
+id="toc-effect-sizes-and-read-depth">5. Effect sizes and read
+depth</a></li>
+<li><a href="#alpha-and-gamma-diversity"
+id="toc-alpha-and-gamma-diversity">6. Alpha and gamma diversity</a></li>
+<li><a href="#indicator-otus" id="toc-indicator-otus">7. Indicator
+OTUs</a></li>
+<li><a href="#pcr-to-pcr-and-root-to-root-variation"
+id="toc-pcr-to-pcr-and-root-to-root-variation">8. PCR-to-PCR and
+root-to-root variation</a></li>
+<li><a href="#soil-against-root" id="toc-soil-against-root">9. Soil
+against root</a></li>
+<li><a href="#plants-and-datasets-lost"
+id="toc-plants-and-datasets-lost">10. Plants and datasets lost</a></li>
+<li><a href="#nmds-stress" id="toc-nmds-stress">11. NMDS stress</a></li>
+<li><a href="#distance-family-and-singletons"
+id="toc-distance-family-and-singletons">12. Distance family and
+singletons</a></li>
+<li><a href="#distance-to-site-centroid-habitat-site"
+id="toc-distance-to-site-centroid-habitat-site">13. Distance to site
+centroid ~ habitat × site</a></li>
+<li><a href="#hill-numbers-habitat-site"
+id="toc-hill-numbers-habitat-site">14. Hill numbers ~ habitat ×
+site</a></li>
+<li><a href="#order-relative-abundance-elevation"
+id="toc-order-relative-abundance-elevation">15. Order relative abundance
+~ elevation</a></li>
+<li><a href="#reduced-contrast-scenarios-and-a-genus-level-rank-test"
+id="toc-reduced-contrast-scenarios-and-a-genus-level-rank-test">16.
+Reduced-contrast scenarios and a genus-level rank test</a></li>
+<li><a
+href="#habitat-effects-on-genera-when-pcrs-are-tagged-the-usual-joint-model-against-a-correctly-nested-one"
+id="toc-habitat-effects-on-genera-when-pcrs-are-tagged-the-usual-joint-model-against-a-correctly-nested-one">17.
+Habitat effects on genera when PCRs are tagged: the usual joint model
+against a correctly nested one</a></li>
+<li><a href="#synthesis-answers-to-the-design-questions"
+id="toc-synthesis-answers-to-the-design-questions">18. Synthesis:
+answers to the design questions</a></li>
+<li><a href="#recommendations" id="toc-recommendations">19.
+Recommendations</a></li>
+<li><a href="#open-issues" id="toc-open-issues">20. Open issues</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="signal-or-noise-pcr-replication-and-sample-number-control-taxonomic-recovery-in-root-edna-studies-results-synthesis">Signal
+or Noise? PCR Replication and Sample Number Control Taxonomic Recovery
+in Root eDNA Studies — Results Synthesis</h1>
+<blockquote>
+<p>Methods and results of a Monte Carlo evaluation of 12 sampling
+designs on the Andean root mycobiome dataset: 12 designs × 6
+bioinformatic variants × 1 to 5 plants per location × 200 random draws,
+at two read depths, with two distance families and with singletons kept
+or removed. Unless stated otherwise, numbers are for all plants (5 per
+location), native read depth, singletons kept, pooled over the six
+bioinformatic variants.</p>
+</blockquote>
+<hr />
+<h2 id="background-and-definitions">Background and definitions</h2>
+<h3 id="the-data">The data</h3>
+<figure>
+<img src="Figures/schematic_1_data_hierarchy.svg"
+alt="Study design hierarchy: 12 elevational locations distributed unevenly across 4 sites and 3 habitats; 5 plants per location; 2 roots per plant; 4 PCRs per root." />
+<figcaption aria-hidden="true">Study design hierarchy: 12 elevational
+locations distributed unevenly across 4 sites and 3 habitats; 5 plants
+per location; 2 roots per plant; 4 PCRs per root.</figcaption>
+</figure>
+<p>The Andean root mycobiome dataset has <strong>12 elevational
+locations</strong>, each a unique combination of site, habitat and
+altitudinal level. Locations are unevenly distributed: BEL has no paramo
+location, MA has no forest location, and forest occurs at two
+altitudinal levels within BEL and within NV.</p>
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Forest</th>
+<th>Subparamo</th>
+<th>Paramo</th>
+<th>Locations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BEL</td>
+<td>2</td>
+<td>1</td>
+<td>–</td>
+<td>3</td>
+</tr>
+<tr>
+<td>DOM</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>MA</td>
+<td>–</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>NV</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Locations per habitat</strong></td>
+<td><strong>5</strong></td>
+<td><strong>4</strong></td>
+<td><strong>3</strong></td>
+<td><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The analysed inputs hold <strong>60 plants</strong> (25 forest, 20
+subparamo, 15 paramo), <strong>2 roots per plant</strong> and <strong>4
+PCRs per root</strong>: 480 PCRs. Median reads per PCR are 18,038 (10th
+percentile 4,067); five PCRs have no reads in the variant without
+pooling.</p>
+<h3 id="how-the-libraries-were-made-and-what-a-pcr-tag-is">How the
+libraries were made, and what a PCR tag is</h3>
+<p>For each root the four PCRs were mixed in equal volume and given one
+Illumina index: <strong>one library per root, two libraries per
+plant</strong>. The locus-specific primers carried a different barcode
+in each PCR, and that barcode is the only thing that lets reads be
+assigned to a PCR. A study without tagged primers builds exactly the
+same libraries and simply cannot separate the PCRs afterwards. So
+“tagged” and “untagged” are not different amounts of sequencing; they
+are the same libraries with or without the ability to look inside them.
+Tags can be used in two ways: to apply an occurrence filter (keep an OTU
+only if it turns up in several PCRs or in both roots), or to model PCRs
+as replicates nested in root within plant (Section 17).</p>
+<h3 id="the-monte-carlo-sampling">The Monte Carlo sampling</h3>
+<p>The full design (60 plants × 2 roots × 4 PCRs) was sequenced once.
+Every simulated dataset is a random subsample of it: some of the plants,
+one or both of their roots, some or all of the PCRs of those roots and,
+in the equal-depth runs, some of the reads of those PCRs. No read is
+invented, drawn twice or extrapolated. Each simulated dataset is
+therefore the data a study would have had if it had been run with fewer
+plants, one root or fewer PCRs, and the tests run on it show what that
+study would have concluded.</p>
+<p><strong>Notation.</strong> The sequenced design has <span
+class="math inline">\(L = 12\)</span> locations, <span
+class="math inline">\(P = 5\)</span> plants per location, <span
+class="math inline">\(R = 2\)</span> roots per plant and <span
+class="math inline">\(M = 4\)</span> PCRs per root, so <span
+class="math inline">\(L \times P \times R \times M = 480\)</span> PCRs.
+Within one bioinformatic variant, <span
+class="math inline">\(y_{prmj}\)</span> is the number of reads of OTU
+<span class="math inline">\(j\)</span> (<span class="math inline">\(j =
+1, \dots, J\)</span>) in PCR <span class="math inline">\(m\)</span> of
+root <span class="math inline">\(r\)</span> of plant <span
+class="math inline">\(p\)</span>, and <span
+class="math inline">\(N_{prm} = \sum_{j} y_{prmj}\)</span> is the depth
+of that PCR. A design <span class="math inline">\(d\)</span> is the
+triple <span class="math inline">\((R_d, k_d, f_d)\)</span>: the number
+of roots used per plant, <span class="math inline">\(R_d \in \{1,
+2\}\)</span>; the number of PCRs used per root, <span
+class="math inline">\(k_d \in \{1, 2, 3, 4\}\)</span>; and an occurrence
+filter <span class="math inline">\(f_d\)</span>, which may be absent.
+Draws are indexed by <span class="math inline">\(i = 1, \dots,
+I\)</span> with <span class="math inline">\(I = 200\)</span>, the number
+of plants per location by <span class="math inline">\(n \in \{1, \dots,
+5\}\)</span>, and the variants by <span class="math inline">\(v = 1,
+\dots, V\)</span> with <span class="math inline">\(V = 6\)</span>.</p>
+<p><strong>Starting data.</strong> The six variants are six versions of
+the same 480 PCRs: DADA2 run with no pooling, with pooling or with
+pseudo-pooling of samples, each processed with or without the soil
+samples in the same run. Each variant is a table of the <span
+class="math inline">\(y_{prmj}\)</span>, one row per PCR. Everything
+below is done separately for each variant.</p>
+<p><strong>How one simulated dataset is built.</strong></p>
+<ol type="1">
+<li><p><strong>Draw plants.</strong> At each location <span
+class="math inline">\(\ell\)</span> a simple random sample <span
+class="math inline">\(S_{i,n,\ell}\)</span> of <span
+class="math inline">\(n\)</span> of its <span
+class="math inline">\(P\)</span> plants is taken without replacement,
+independently among locations, so that</p>
+<p><span class="math display">\[ \Pr\left(S_{i,n,\ell} = s\right) =
+\binom{P}{n}^{-1} \quad \text{for every subset } s \text{ of } n \text{
+plants}. \]</span></p>
+<p>The plant set of the draw is <span class="math inline">\(S_{i,n} =
+\bigcup_{\ell=1}^{L} S_{i,n,\ell}\)</span>, with <span
+class="math inline">\(Ln\)</span> plants (12, 24, 36, 48 or 60). For
+<span class="math inline">\(n = P\)</span> every plant is used: <span
+class="math inline">\(S_{i,P}\)</span> is the same 60 plants in every
+draw and there is no plant sampling.</p></li>
+<li><p><strong>Choose roots and PCRs.</strong> For each plant <span
+class="math inline">\(p \in S_{i,n}\)</span> the set of roots used is
+<span class="math inline">\(\mathcal{R}_p\)</span>. If <span
+class="math inline">\(R_d = 1\)</span>, one root is chosen with <span
+class="math inline">\(\Pr(r = 1) = \Pr(r = 2) = 1/2\)</span>; if <span
+class="math inline">\(R_d = 2\)</span>, <span
+class="math inline">\(\mathcal{R}_p = \{1, 2\}\)</span>. For each root
+<span class="math inline">\(r \in \mathcal{R}_p\)</span> a set of PCRs
+<span class="math inline">\(\mathcal{M}_{pr} \subseteq \{1, 2, 3,
+4\}\)</span> of size <span class="math inline">\(k_d\)</span> is chosen,
+independently among roots and plants, with</p>
+<p><span class="math display">\[ \Pr\left(\mathcal{M}_{pr} = \mu\right)
+= \binom{M}{k_d}^{-1} \quad \text{for every subset } \mu \text{ of } k_d
+\text{ PCRs}, \]</span></p>
+<p>that is 4, 6, 4 or 1 equally likely choices for <span
+class="math inline">\(k_d = 1, 2, 3, 4\)</span>.</p></li>
+<li><p><strong>Take the reads.</strong> The library of root <span
+class="math inline">\(r\)</span> holds <span
+class="math inline">\(N_{pr} = \sum_{m \in \mathcal{M}_{pr}}
+N_{prm}\)</span> reads. Write <span
+class="math inline">\(x_{prmj}\)</span> for the reads taken.</p>
+<p>At <strong>native depth</strong> every read is taken, <span
+class="math inline">\(x_{prmj} = y_{prmj}\)</span>. Nothing is thinned,
+so plants differ in depth as they do in real data and designs with more
+PCRs have more reads.</p>
+<p>At <strong><span class="math inline">\(T = 4{,}000\)</span> reads per
+plant</strong> each root library is thinned to <span
+class="math inline">\(D_d = T / R_d\)</span> reads (4,000 in one-root
+designs, 2,000 in each of the two libraries of two-root designs). <span
+class="math inline">\(D_d\)</span> reads are drawn at random without
+replacement from the <span class="math inline">\(N_{pr}\)</span> reads
+of the library, and the PCR and OTU of each drawn read are kept. The
+thinned counts therefore follow a multivariate hypergeometric
+distribution over the PCR × OTU cells of the library,</p>
+<p><span class="math display">\[ \Pr\left(\{x_{prmj}\}\right) =
+\binom{N_{pr}}{D_d}^{-1} \prod_{m \in \mathcal{M}_{pr}} \prod_{j=1}^{J}
+\binom{y_{prmj}}{x_{prmj}}, \qquad \sum_{m \in \mathcal{M}_{pr}}
+\sum_{j=1}^{J} x_{prmj} = D_d, \]</span></p>
+<p>with expectation <span
+class="math inline">\(\mathrm{E}\left[x_{prmj}\right] = D_d \, y_{prmj}
+/ N_{pr}\)</span>. Each PCR thus contributes in proportion to its real
+yield, as in an equal-volume pool at the bench, and the table of reads
+per PCR still exists after thinning. If the chosen PCRs hold too few
+reads (<span class="math inline">\(N_{pr} &lt; D_d\)</span>), <span
+class="math inline">\(\mathcal{M}_{pr}\)</span> is drawn again,
+uniformly from the choices with <span class="math inline">\(N_{pr} \ge
+D_d\)</span> (in one-root designs, from such choices in either root of
+the plant); if there is none, the deepest choice is used with all its
+reads.</p></li>
+<li><p><strong>Apply the occurrence filter</strong>, if the design has
+one. Filters act within each plant, on the PCR-level counts, after the
+reads are taken, as they would after demultiplexing. Let <span
+class="math inline">\(a_{prj} = \sum_{m \in \mathcal{M}_{pr}}
+\mathbf{1}\left[x_{prmj} &gt; 0\right]\)</span> be the number of the
+root’s chosen PCRs in which OTU <span class="math inline">\(j\)</span>
+occurs. The filtered counts are <span
+class="math inline">\(\tilde{x}_{prmj} = g_{prj} \, x_{prmj}\)</span>,
+where <span class="math inline">\(g_{prj} \in \{0, 1\}\)</span> is:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Filter</th>
+<th>OTU <span class="math inline">\(j\)</span> is kept in root <span
+class="math inline">\(r\)</span> of plant <span
+class="math inline">\(p\)</span> if</th>
+<th><span class="math inline">\(g_{prj}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>always</td>
+<td><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td>In both PCRs (1 root × 2 PCRs)</td>
+<td>it occurs in both PCRs</td>
+<td><span class="math inline">\(\mathbf{1}\left[a_{prj} =
+2\right]\)</span></td>
+</tr>
+<tr>
+<td>In both roots (2 roots × 1 PCR each)</td>
+<td>it occurs in both roots</td>
+<td><span class="math inline">\(\mathbf{1}\left[a_{p1j} \ge 1\right]
+\mathbf{1}\left[a_{p2j} \ge 1\right]\)</span></td>
+</tr>
+<tr>
+<td>In ≥2 of a root’s 4 PCRs</td>
+<td>it occurs in at least 2 PCRs of that root, whatever happens in the
+other root</td>
+<td><span class="math inline">\(\mathbf{1}\left[a_{prj} \ge
+2\right]\)</span></td>
+</tr>
+<tr>
+<td>In ≥2 of the 8 PCRs</td>
+<td>it occurs in at least 2 of the plant’s 8 PCRs</td>
+<td><span class="math inline">\(\mathbf{1}\left[a_{p1j} + a_{p2j} \ge
+2\right]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>A filter only sets counts to zero; nothing is added, so a filtered
+design has fewer reads than the same design unfiltered.</p></li>
+<li><p><strong>Sum to one row per plant.</strong></p>
+<p><span class="math display">\[ z_{pj} = \sum_{r \in \mathcal{R}_p}
+\sum_{m \in \mathcal{M}_{pr}} \tilde{x}_{prmj}. \]</span></p>
+<p>The simulated dataset is the <span class="math inline">\(Ln \times
+J\)</span> matrix <span class="math inline">\(\mathbf{Z}_{v,d,i,n} =
+\left[z_{pj}\right]_{p \in S_{i,n}}\)</span>, with each plant’s site,
+habitat and elevation. In the three variants processed with soil, the
+soil samples are added unchanged. All tests are run on <span
+class="math inline">\(\mathbf{Z}_{v,d,i,n}\)</span>.</p></li>
+</ol>
+<p><strong>What is random in each design.</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Root</th>
+<th>PCRs</th>
+<th>Reads (4,000-read runs only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1, 2 or 3 PCRs (with or without the both-PCR filter)</td>
+<td>1 of 2 at random</td>
+<td>1, 2 or 3 of 4 at random</td>
+<td>random</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>1 of 2 at random</td>
+<td>all</td>
+<td>random</td>
+</tr>
+<tr>
+<td>2 roots × 1, 2 or 3 PCRs each (with or without the both-root
+filter)</td>
+<td>both</td>
+<td>1, 2 or 3 of 4 at random in each root</td>
+<td>random</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each (the full design and its two filtered
+versions)</td>
+<td>both</td>
+<td>all</td>
+<td>random</td>
+</tr>
+</tbody>
+</table>
+<p>For <span class="math inline">\(n &lt; P\)</span> the plant draw is
+random as well. For <span class="math inline">\(n = P\)</span> at native
+depth the full design and its two filtered versions (<span
+class="math inline">\(R_d = 2\)</span>, <span class="math inline">\(k_d
+= 4\)</span>) contain no random choice at all: <span
+class="math inline">\(\mathbf{Z}_{v,d,i,P}\)</span> is the same matrix
+for every <span class="math inline">\(i\)</span>, and the spread among
+the 200 draws comes only from the randomness inside the tests
+(permutations, and the rarefaction of rarefied Bray-Curtis). For those
+three designs a detection rate with all plants at native depth describes
+six variants, not 1,200 different datasets.</p>
+<p><strong>Number of datasets.</strong> Every combination of variant,
+design, plants per location, draw and depth is generated:</p>
+<p><span class="math display">\[ \underbrace{6}_{\text{variants}} \times
+\underbrace{12}_{\text{designs}} \times \underbrace{5}_{n} \times
+\underbrace{200}_{\text{draws}} \times \underbrace{2}_{\text{depths}} =
+144{,}000 \text{ datasets}, \]</span></p>
+<p>plus the 144 point estimates described below.</p>
+<p><strong>Pairing.</strong> <span
+class="math inline">\(S_{i,n}\)</span> does not depend on the design or
+the depth: within a variant, draw <span class="math inline">\(i\)</span>
+contains the same plants in all 12 designs and at both depths, so
+designs are compared on the same plants (Section 4 relies on this). This
+is achieved through the random seeds. The seed of the plant draw is
+<span class="math inline">\(s^{\text{plant}}_{v,n,i} = 42 + 10^{6} v +
+10^{3} n + i\)</span>, and the seed of the root, PCR and read choices is
+<span class="math inline">\(s^{\text{plant}}_{v,n,i} + 10^{8}
+q_d\)</span>, where <span class="math inline">\(q_d\)</span> is the
+position of design <span class="math inline">\(d\)</span> in a fixed
+list. Roots, PCRs and reads are therefore drawn independently among
+designs, and regenerating the data gives the same datasets.</p>
+<p><strong>Point estimate.</strong> Each design, variant and depth also
+has one dataset with all 60 plants and a fixed, non-random choice: the
+first root and the first combination of PCRs in label order. It is one
+realisation of the design, not an average.</p>
+<p><strong>Why <span class="math inline">\(T = 4{,}000\)</span> reads
+per plant, and how this differs from rarefaction.</strong> The thinning
+to <span class="math inline">\(T\)</span> is part of building the
+datasets, not of analysing them. It exists because at native depth a
+design with more PCRs also has more reads (about 19,000 reads per plant
+with 1 root × 1 PCR and 178,000 with the full design), so the effect of
+adding PCRs or roots cannot be separated from the effect of adding
+reads. The control gives every design the same number of reads per
+plant. <span class="math inline">\(T\)</span> has to be a depth that
+every design can supply from its real reads, and the shallowest plant
+cannot serve: some PCRs have no reads at all (five in the variant
+without pooling), so the lowest depth of a 1 root × 1 PCR plant is zero.
+<span class="math inline">\(T\)</span> was instead set from the real
+library yields. The reach of design <span
+class="math inline">\(d\)</span> at depth <span
+class="math inline">\(T\)</span> is the share of its possible libraries
+that hold enough reads,</p>
+<p><span class="math display">\[ \rho_d(T) = \frac{1}{LPR} \sum_{p, r}
+\binom{M}{k_d}^{-1} \sum_{\mu \,:\, |\mu| = k_d} \mathbf{1}\left[\,
+\sum_{m \in \mu} N_{prm} \ge T / R_d \right], \]</span></p>
+<p>taken as the lowest of the six variants. Of the depths examined
+(2,000, doubling up to 64,000), <span class="math inline">\(T =
+4{,}000\)</span> is the largest with <span
+class="math inline">\(\rho_d(T) \ge 0.90\)</span> in every design; the
+limiting design is 1 root × 1 PCR, with <span class="math inline">\(\rho
+= 0.900\)</span> at 4,000 and <span class="math inline">\(0.773\)</span>
+at 8,000. In a test run on one variant the redraw of step 3 was needed
+for 10.3% of libraries with 1 root × 1 PCR, 3.8% with 2 roots × 1 PCR
+each, 0.4% with 1 root × 2 PCRs and for none in the other designs. The
+4,000-read runs therefore under-represent weak and failed PCRs in the
+thinnest designs, which is why plants lost are reported at native depth
+(Section 10).</p>
+<p>The rarefaction used in the analysis is a separate step and does use
+the shallowest plant. Under rarefied Bray-Curtis every simulated
+dataset, at native depth and at 4,000 reads alike, is rarefied to the
+depth of its own shallowest plant, <span class="math inline">\(c =
+\min_{p \in S_{i,n}} \sum_{j} z_{pj}\)</span> (plants with no reads are
+dropped first, and no result is produced if <span
+class="math inline">\(c &lt; 100\)</span>): <span
+class="math inline">\(c\)</span> reads are drawn without replacement
+from each plant, giving <span class="math inline">\(z^{*}_{pj}\)</span>
+with <span class="math inline">\(\sum_j z^{*}_{pj} = c\)</span>. The
+dissimilarity between plants <span class="math inline">\(p\)</span> and
+<span class="math inline">\(q\)</span> is then</p>
+<p><span class="math display">\[ \mathrm{BC}_{pq} = 1 - \frac{2 \sum_{j}
+\min\left(z^{*}_{pj}, z^{*}_{qj}\right)}{\sum_{j} \left(z^{*}_{pj} +
+z^{*}_{qj}\right)} = 1 - \frac{1}{c} \sum_{j} \min\left(z^{*}_{pj},
+z^{*}_{qj}\right). \]</span></p>
+<p>The Sørensen dissimilarity used in Section 8 is the same expression
+on presence and absence: with <span class="math inline">\(A_p = \{j :
+z^{*}_{pj} &gt; 0\}\)</span>,</p>
+<p><span class="math display">\[ \mathrm{SOR}_{pq} = 1 - \frac{2 \left|
+A_p \cap A_q \right|}{\left| A_p \right| + \left| A_q \right|}.
+\]</span></p>
+<p><strong>Tagged and untagged.</strong> A study without PCR tags
+observes only the library totals <span class="math inline">\(\sum_{m \in
+\mathcal{M}_{pr}} x_{prmj}\)</span>, and a tagged study also observes
+each <span class="math inline">\(x_{prmj}\)</span>. With no filter, both
+give the same <span class="math inline">\(z_{pj}\)</span>, so no test
+run on <span class="math inline">\(\mathbf{Z}\)</span> can differ
+between them. Tags change a result only where an analysis uses the <span
+class="math inline">\(x_{prmj}\)</span> themselves: in the four filtered
+designs, in the nested models of Section 17, and in measuring PCR-to-PCR
+variation (Section 8).</p>
+<p><strong>PCR-level tables.</strong> For analyses that treat PCRs as
+replicates, the table of <span
+class="math inline">\(\tilde{x}_{prmj}\)</span> with one row per PCR is
+kept next to <span class="math inline">\(\mathbf{Z}\)</span>: for every
+dataset of the full design, and, for <span class="math inline">\(n =
+P\)</span>, for the first 50 draws and the point estimate of the seven
+unfiltered designs with more than one PCR per plant.</p>
+<p><em>Scripts: <code>Monte_Carlo_Generation_realreads_v2.R</code>
+builds the datasets; <code>Monte_Carlo_diagnostics_realreads_v2.R</code>
+runs the tests; <code>Monte_Carlo_summarise_realreads_v1.R</code> makes
+the tables; <code>Monte_Carlo_scenarios_realreads_v1.R</code> and
+<code>Monte_Carlo_gllvm_realreads_v3.R</code> produce Sections 16 and
+17; <code>PCR_level_variation_v3.R</code> produces the PCR-level tables
+of Section 8.</em></p>
+<h3 id="the-12-designs">The 12 designs</h3>
+<p>Each design is named by what is done at the bench. The code in the
+last column is what appears in the output files and is used nowhere else
+in this document.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Roots</th>
+<th>PCRs per root</th>
+<th>Occurrence filter (needs PCR tags)</th>
+<th>Code in output files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>1</td>
+<td>1</td>
+<td>none</td>
+<td><code>a</code></td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>1</td>
+<td>2</td>
+<td>none</td>
+<td><code>pool_1r_2p</code></td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>1</td>
+<td>3</td>
+<td>none</td>
+<td><code>pool_1r_3p</code></td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>1</td>
+<td>4</td>
+<td>none</td>
+<td><code>pool_1r_4p</code></td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>1</td>
+<td>2</td>
+<td>in both PCRs</td>
+<td><code>b</code></td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>2</td>
+<td>1</td>
+<td>none</td>
+<td><code>a1</code></td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>2</td>
+<td>2</td>
+<td>none</td>
+<td><code>lpr_2r_2p</code></td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>2</td>
+<td>3</td>
+<td>none</td>
+<td><code>lpr_2r_3p</code></td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each (the full design)</td>
+<td>2</td>
+<td>4</td>
+<td>none</td>
+<td><code>d</code></td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>2</td>
+<td>1</td>
+<td>in both roots</td>
+<td><code>b1</code></td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>2</td>
+<td>4</td>
+<td>in at least 2 of the 4 PCRs of a root</td>
+<td><code>c</code></td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>2</td>
+<td>4</td>
+<td>in at least 2 of the plant’s 8 PCRs</td>
+<td><code>c2</code></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="two-analytical-choices-that-every-community-test-is-run-under">Two
+analytical choices that every community test is run under</h3>
+<ul>
+<li><strong>Distance family.</strong> <em>Rarefied Bray-Curtis</em>:
+every plant is randomly subsampled to the read number of the shallowest
+plant in that dataset, then Bray-Curtis dissimilarity. No result is
+produced if the shallowest plant has fewer than 100 reads. <em>rclr</em>
+(robust Aitchison): robust centred log-ratio transform, then Euclidean
+distance, on all reads.</li>
+<li><strong>Singletons</strong> kept or removed (OTUs with one read in
+total in the dataset).</li>
+</ul>
+<h3 id="the-tests">The tests</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PERMANOVA (habitat, site, elevation)</td>
+<td>Do group centroids differ, or does composition change along
+elevation?</td>
+</tr>
+<tr>
+<td>Conditioned ordination (habitat given site, elevation given
+site)</td>
+<td>Is there a habitat or elevation effect after removing site?</td>
+</tr>
+<tr>
+<td>Dispersion (habitat)</td>
+<td>Do habitats differ in how variable their communities are?</td>
+</tr>
+<tr>
+<td>Mantel (elevation)</td>
+<td>Does community distance track elevation distance?</td>
+</tr>
+<tr>
+<td>Distance to site centroid ~ habitat × site</td>
+<td>The centroid model of the original paper</td>
+</tr>
+<tr>
+<td>Hill numbers (q0, q1, q2) per plant and per habitat</td>
+<td>Richness and diversity</td>
+</tr>
+<tr>
+<td>Hill number ~ habitat × site</td>
+<td>The diversity-decline and parallelism test of the original
+paper</td>
+</tr>
+<tr>
+<td>Indicator OTUs per habitat</td>
+<td>Which OTUs are associated with a habitat</td>
+</tr>
+<tr>
+<td>Order relative abundance ~ elevation</td>
+<td>The lineage regressions of the original paper</td>
+</tr>
+<tr>
+<td>Detection consistency (full design only)</td>
+<td>In how many PCRs of a root, and how many roots of a plant, is an OTU
+seen</td>
+</tr>
+<tr>
+<td>Soil against root (variants with soil only)</td>
+<td>Do soil and root communities differ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>p-values.</strong> The tests are permutation tests with <span
+class="math inline">\(B = 199\)</span> permutations. With <span
+class="math inline">\(F_{\text{obs}}\)</span> the statistic of the
+simulated dataset and <span class="math inline">\(F^{*}_{b}\)</span> the
+statistic of permutation <span class="math inline">\(b\)</span>,</p>
+<p><span class="math display">\[ p_{v,d,i,n} = \frac{1 + \#\left\{ b :
+F^{*}_{b} \ge F_{\text{obs}} \right\}}{B + 1}, \]</span></p>
+<p>so the smallest possible p-value is <span class="math inline">\(1/200
+= 0.005\)</span>.</p>
+<p><strong>Detection rate</strong> is the share of simulated datasets in
+which a test gave <span class="math inline">\(p &lt; \alpha\)</span>,
+with <span class="math inline">\(\alpha = 0.05\)</span>. For design
+<span class="math inline">\(d\)</span> and <span
+class="math inline">\(n\)</span> plants per location,</p>
+<p><span class="math display">\[ \mathrm{DR}(d, n) = \frac{1}{\left|
+\mathcal{I}_{d,n} \right|} \sum_{(v, i) \in \mathcal{I}_{d,n}}
+\mathbf{1}\left[ p_{v,d,i,n} &lt; \alpha \right], \]</span></p>
+<p>where <span class="math inline">\(\mathcal{I}_{d,n}\)</span> is the
+set of variant-by-draw combinations in which the test gave a result (at
+most <span class="math inline">\(V \times I = 1{,}200\)</span>).</p>
+<p><strong>Disagreement between two designs</strong> (Section 4) is the
+share of datasets, built on the same plants, in which a design <span
+class="math inline">\(d\)</span> and the full design <span
+class="math inline">\(d^{*}\)</span> fall on different sides of <span
+class="math inline">\(\alpha\)</span>:</p>
+<p><span class="math display">\[ \mathrm{FR}(d, d^{*}, n) =
+\frac{1}{\left| \mathcal{I} \right|} \sum_{(v, i) \in \mathcal{I}}
+\mathbf{1}\Big[ \mathbf{1}\left[ p_{v,d,i,n} &lt; \alpha \right] \ne
+\mathbf{1}\left[ p_{v,d^{*},i,n} &lt; \alpha \right] \Big], \qquad
+\mathcal{I} = \mathcal{I}_{d,n} \cap \mathcal{I}_{d^{*},n}.
+\]</span></p>
+<hr />
+<h2 id="executive-summary">Executive summary</h2>
+<ol type="1">
+<li><strong>The number of plants per location decides whether
+abundance-weighted community tests detect an effect. Roots matter less
+for that, and the number of PCRs hardly at all.</strong> With rarefied
+Bray-Curtis the habitat effect is detected in 3 to 4% of datasets with
+one plant per location, 55 to 87% with two, 96 to 100% with three, and
+always with four or five, in every design. Plants per location explain
+52% of the variation in habitat detection; roots, PCRs and filters
+together explain under 1% (Section 2).</li>
+<li><strong>A second root helps most when plants are few.</strong> With
+two plants per location and no filter, the habitat effect is detected in
+60 to 67% of datasets with one root and 82 to 87% with two. Going from
+one to four PCRs adds at most 7 percentage points (Section 2).</li>
+<li><strong>With all plants and rarefied Bray-Curtis, every design gives
+the same answer.</strong> Habitat, site, elevation, both conditioned
+tests and the Mantel test are significant in every dataset that gives a
+result, in every design, at native depth and at 4,000 reads. (The
+thinnest designs sometimes give no result because a plant has too few
+reads to rarefy; Section 10.) In unfiltered designs habitat R² is 0.056
+to 0.057 with one root and 0.061 to 0.062 with two, whatever the number
+of PCRs (Section 1).</li>
+<li><strong>rclr distances are not stable on these data.</strong> At
+native depth the habitat effect is detected in 23 to 94% of datasets
+depending on design, and in the full design in 0% of datasets for one
+bioinformatic variant and 97% for another. Site R² climbs from 0.23 to
+0.49 as reads per plant go from 19,000 to 178,000. At 4,000 reads the
+same designs give a habitat R² of 0.11 to 0.16 with one root and 0.28 to
+0.30 with two (Sections 1, 3, 5, 12).</li>
+<li><strong>Occurrence filters cost a great deal and buy nothing for
+community tests.</strong> They remove 56 to 83% of the OTUs per plant,
+leave some plants with no reads, and do not change detection under
+rarefied Bray-Curtis (Sections 6, 10).</li>
+<li><strong>Richness mostly measures effort.</strong> OTUs per plant
+rise from 101 to 373 across designs at native depth, and still from 85
+to 145 when every plant has 4,000 reads. Diversity of common OTUs (q1)
+is unaffected by the number of PCRs but is 40 to 50% higher with two
+roots. Asymptotic richness estimates are 2.2 to 3.2 times the observed
+value and grow with effort, so they are not estimating a fixed total
+(Section 6).</li>
+<li><strong>PCR-to-PCR variation is large in which OTUs are detected and
+small in where the reads go.</strong> In the full design 56% of a root’s
+OTUs occur in only one of its four PCRs, 44% in at least two and 19% in
+all four. In the variant without pooling, the single-PCR OTUs hold a
+median of 1.6% of the root’s reads and the OTUs found in at least two
+PCRs 98%. Two PCRs of the same root, at 2,000 reads each, have a
+Sørensen (presence/absence) dissimilarity of 0.40 and a Bray-Curtis
+dissimilarity of 0.13; two roots of the same plant 0.69 and 0.74; two
+plants of the same location 0.89 and 0.96. PCRs within roots carry 4% of
+the abundance-weighted variation among PCRs and 14% of the
+presence/absence variation; roots within plants carry 25% and 19%
+(Section 8).</li>
+<li><strong>So the number of PCRs changes what depends on rare OTUs and
+not what depends on abundant ones.</strong> From one to four PCRs on one
+root, at equal depth, OTUs per plant rise from 85 to 111 and the overlap
+of the indicator list with the full design’s from 0.37 to 0.42, while q1
+goes only from 14.0 to 14.8 and habitat R² and detection by rarefied
+Bray-Curtis do not move. With two roots, 7 of the full design’s 10.5
+habitat-associated genera are recovered with two PCRs per root and 9
+with three. No community test on a presence/absence distance was run, so
+the conclusion about community tests is limited to abundance-weighted
+ones (Sections 1, 6, 7, 8, 17).</li>
+<li><strong>The diversity decline with habitat and its parallelism
+across sites are robust to design.</strong> The habitat effect on q1 is
+detected in at least 98% of datasets in every design and the habitat ×
+site interaction in at most 10% (Section 14).</li>
+<li><strong>Weakening the contrast does not change the ranking of
+designs.</strong> Within a single habitat or a single site (15 to 25
+plants), site, habitat and elevation effects are still detected in at
+least 99% of datasets in every design under rarefied Bray-Curtis, with
+one exception. That exception, elevation within site NV, is detected in
+85 to 91% of datasets with one root and always with two, in unfiltered
+designs (Section 16).</li>
+<li><strong>For habitat effects on individual genera, PCR tags only help
+if the model nests PCR in root within plant for each genus.</strong>
+That model holds its error rate (0.04 to 0.06 with at least three PCRs
+per root). The commonly specified joint GLLVM calls 35 genera
+significant with the real labels and 27 with shuffled labels. A rank
+test on rclr-transformed genus abundances is unstable and should not be
+used (Sections 16, 17).</li>
+</ol>
+<hr />
+<h2 id="what-every-design-recovers-with-all-plants">1. What every design
+recovers with all plants</h2>
+<p>Native depth, all 60 plants, six variants pooled (1,200 datasets per
+design):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Median reads per plant</th>
+<th>Rarefied: datasets with a result (of 1,200)</th>
+<th>Rarefied: habitat detected</th>
+<th>Rarefied: habitat R²</th>
+<th>Rarefied: site R²</th>
+<th>rclr: habitat detected</th>
+<th>rclr: habitat R²</th>
+<th>rclr: site R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>19,355</td>
+<td>344</td>
+<td>1.00</td>
+<td>0.056</td>
+<td>0.107</td>
+<td>0.37</td>
+<td>0.068</td>
+<td>0.230</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>38,583</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.057</td>
+<td>0.110</td>
+<td>0.44</td>
+<td>0.073</td>
+<td>0.302</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>60,263</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.057</td>
+<td>0.110</td>
+<td>0.39</td>
+<td>0.069</td>
+<td>0.340</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>80,036</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.057</td>
+<td>0.110</td>
+<td>0.32</td>
+<td>0.064</td>
+<td>0.373</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>36,071</td>
+<td>847</td>
+<td>1.00</td>
+<td>0.056</td>
+<td>0.108</td>
+<td>0.32</td>
+<td>0.063</td>
+<td>0.148</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>42,515</td>
+<td>1,116</td>
+<td>1.00</td>
+<td>0.061</td>
+<td>0.119</td>
+<td>0.65</td>
+<td>0.099</td>
+<td>0.347</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>87,551</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.062</td>
+<td>0.122</td>
+<td>0.51</td>
+<td>0.085</td>
+<td>0.457</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>131,292</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.062</td>
+<td>0.122</td>
+<td>0.38</td>
+<td>0.074</td>
+<td>0.485</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>178,034</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.062</td>
+<td>0.122</td>
+<td>0.36</td>
+<td>0.078</td>
+<td>0.494</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>25,912</td>
+<td>772</td>
+<td>1.00</td>
+<td>0.058</td>
+<td>0.104</td>
+<td>0.23</td>
+<td>0.061</td>
+<td>0.126</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>164,284</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.062</td>
+<td>0.123</td>
+<td>0.94</td>
+<td>0.166</td>
+<td>0.282</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>164,752</td>
+<td>1,200</td>
+<td>1.00</td>
+<td>0.063</td>
+<td>0.123</td>
+<td>0.87</td>
+<td>0.142</td>
+<td>0.344</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Rarefied Bray-Curtis:</strong> habitat is detected in every
+dataset that gives a result, as are site, elevation, both conditioned
+tests and the Mantel test. R² depends on the number of roots only
+(habitat 0.056 to 0.057 with one root, 0.061 to 0.063 with two, the
+both-roots filter excepted at 0.058) and not on the number of PCRs.</li>
+<li><strong>Rarefied Bray-Curtis fails to give a result in thin
+designs.</strong> Rarefying needs every plant to have at least 100
+reads. With one root × one PCR only 344 of 1,200 datasets met that,
+because one weak PCR is enough to stop the analysis. The two thinnest
+filtered designs lose 29 to 36% of datasets for the same reason.</li>
+<li><strong>rclr:</strong> detection of habitat ranges from 0.23 to
+0.94, R² for site doubles from the thinnest to the deepest design, and
+the two eight-PCR filter designs behave quite differently from the same
+data unfiltered (habitat R² 0.142 to 0.166 against 0.078).</li>
+</ul>
+<p>rclr detection rates for each test, native depth:</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Habitat</th>
+<th>Site</th>
+<th>Elevation</th>
+<th>Habitat given site</th>
+<th>Elevation given site</th>
+<th>Habitat dispersion</th>
+<th>Mantel, elevation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.37</td>
+<td>0.87</td>
+<td>0.63</td>
+<td>0.39</td>
+<td>0.12</td>
+<td>0.33</td>
+<td>0.42</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.44</td>
+<td>0.95</td>
+<td>0.86</td>
+<td>0.53</td>
+<td>0.22</td>
+<td>0.39</td>
+<td>0.64</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.39</td>
+<td>0.97</td>
+<td>0.93</td>
+<td>0.51</td>
+<td>0.25</td>
+<td>0.37</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.32</td>
+<td>0.99</td>
+<td>0.98</td>
+<td>0.47</td>
+<td>0.30</td>
+<td>0.34</td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.32</td>
+<td>0.63</td>
+<td>0.33</td>
+<td>0.31</td>
+<td>0.10</td>
+<td>0.27</td>
+<td>0.31</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.65</td>
+<td>0.95</td>
+<td>0.82</td>
+<td>0.80</td>
+<td>0.44</td>
+<td>0.40</td>
+<td>0.46</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.51</td>
+<td>1.00</td>
+<td>0.96</td>
+<td>0.80</td>
+<td>0.53</td>
+<td>0.41</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.38</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.79</td>
+<td>0.47</td>
+<td>0.38</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.36</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.89</td>
+<td>0.35</td>
+<td>0.08</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.23</td>
+<td>0.51</td>
+<td>0.24</td>
+<td>0.28</td>
+<td>0.15</td>
+<td>0.17</td>
+<td>0.23</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.94</td>
+<td>1.00</td>
+<td>0.94</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>0.69</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.87</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>0.67</td>
+<td>0.83</td>
+</tr>
+</tbody>
+</table>
+<p>The same at 4,000 reads per plant:</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Habitat</th>
+<th>Site</th>
+<th>Elevation</th>
+<th>Habitat given site</th>
+<th>Elevation given site</th>
+<th>Habitat dispersion</th>
+<th>Mantel, elevation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.67</td>
+<td>0.95</td>
+<td>0.66</td>
+<td>0.68</td>
+<td>0.42</td>
+<td>0.47</td>
+<td>0.29</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.79</td>
+<td>0.96</td>
+<td>0.78</td>
+<td>0.83</td>
+<td>0.56</td>
+<td>0.38</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.82</td>
+<td>0.98</td>
+<td>0.85</td>
+<td>0.87</td>
+<td>0.59</td>
+<td>0.36</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.82</td>
+<td>0.99</td>
+<td>0.88</td>
+<td>0.88</td>
+<td>0.60</td>
+<td>0.31</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.25</td>
+<td>0.78</td>
+<td>0.35</td>
+<td>0.21</td>
+<td>0.16</td>
+<td>0.25</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.94</td>
+<td>1.00</td>
+<td>0.94</td>
+<td>0.64</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.98</td>
+<td>1.00</td>
+<td>0.96</td>
+<td>0.55</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>1.00</td>
+<td>0.98</td>
+<td>0.52</td>
+<td>0.31</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>0.49</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.10</td>
+<td>0.76</td>
+<td>0.25</td>
+<td>0.13</td>
+<td>0.09</td>
+<td>0.12</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.90</td>
+<td>0.94</td>
+<td>0.71</td>
+<td>0.95</td>
+<td>0.91</td>
+<td>0.73</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.96</td>
+<td>0.96</td>
+<td>0.81</td>
+<td>0.98</td>
+<td>0.94</td>
+<td>0.69</td>
+<td>0.38</td>
+</tr>
+</tbody>
+</table>
+<p>Effect sizes at 4,000 reads per plant, where every design has the
+same depth:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Rarefied: habitat R²</th>
+<th>Rarefied: site R²</th>
+<th>rclr: habitat detected</th>
+<th>rclr: habitat R²</th>
+<th>rclr: site R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.056</td>
+<td>0.109</td>
+<td>0.67</td>
+<td>0.113</td>
+<td>0.251</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.057</td>
+<td>0.110</td>
+<td>0.79</td>
+<td>0.145</td>
+<td>0.263</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.057</td>
+<td>0.110</td>
+<td>0.82</td>
+<td>0.161</td>
+<td>0.264</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.057</td>
+<td>0.109</td>
+<td>0.82</td>
+<td>0.161</td>
+<td>0.280</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.056</td>
+<td>0.108</td>
+<td>0.25</td>
+<td>0.055</td>
+<td>0.187</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.065</td>
+<td>0.129</td>
+<td>1.00</td>
+<td>0.279</td>
+<td>0.255</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.065</td>
+<td>0.129</td>
+<td>1.00</td>
+<td>0.301</td>
+<td>0.241</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.065</td>
+<td>0.130</td>
+<td>1.00</td>
+<td>0.298</td>
+<td>0.239</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.065</td>
+<td>0.129</td>
+<td>1.00</td>
+<td>0.287</td>
+<td>0.247</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.058</td>
+<td>0.112</td>
+<td>0.10</td>
+<td>0.037</td>
+<td>0.187</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.064</td>
+<td>0.129</td>
+<td>0.90</td>
+<td>0.155</td>
+<td>0.180</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.065</td>
+<td>0.130</td>
+<td>0.96</td>
+<td>0.171</td>
+<td>0.183</td>
+</tr>
+</tbody>
+</table>
+<p>With depth equal, rarefied R² is unchanged (it rarefies anyway). In
+unfiltered designs rclr R² for habitat is two to five times the rarefied
+value and splits cleanly by number of roots. The data do not say which
+family is closer to the truth. What they do say is that the rclr answer
+changes with read depth, with filtering and with the number of roots at
+equal depth, and the rarefied answer does not.</p>
+<p><strong>Point estimates.</strong> With a fixed choice of roots and
+PCRs, the share of the six variants giving p &lt; 0.05 under rclr at
+native depth:</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Habitat</th>
+<th>Site</th>
+<th>Elevation</th>
+<th>Habitat given site</th>
+<th>Elevation given site</th>
+<th>Habitat dispersion</th>
+<th>Mantel, elevation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.33</td>
+<td>1.00</td>
+<td>0.83</td>
+<td>0.17</td>
+<td>0.17</td>
+<td>0.17</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.33</td>
+<td>0.33</td>
+<td>0.00</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.17</td>
+<td>0.00</td>
+<td>0.17</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.17</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.17</td>
+<td>0.17</td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.17</td>
+<td>0.83</td>
+<td>0.33</td>
+<td>0.50</td>
+<td>0.50</td>
+<td>0.00</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.17</td>
+<td>0.50</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.67</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>0.17</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.50</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.33</td>
+<td>0.00</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.33</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.83</td>
+<td>0.33</td>
+<td>0.00</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.17</td>
+<td>0.50</td>
+<td>0.17</td>
+<td>0.67</td>
+<td>0.50</td>
+<td>0.33</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>0.83</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.83</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.67</td>
+<td>0.67</td>
+<td>0.83</td>
+</tr>
+</tbody>
+</table>
+<p>Under rarefied Bray-Curtis every point estimate is significant for
+every test except dispersion (never significant), for all designs that
+gave a result (one root × one PCR gave none, because a plant fell under
+100 reads).</p>
+<h3 id="figures-for-this-section">Figures for this section</h3>
+<p><em>In the figure titles, “depth_native” is native read depth,
+“depth_004000” is 4,000 reads per plant, “rarefied” is rarefied
+Bray-Curtis and “dbRDA” is the conditioned ordination test.</em></p>
+<figure>
+<img src="Figures/realreads_native_rarefied_detection_matrix.png"
+alt="Detection rate of every test by design, all plants, native depth, rarefied Bray-Curtis." />
+<figcaption aria-hidden="true">Detection rate of every test by design,
+all plants, native depth, rarefied Bray-Curtis.</figcaption>
+</figure>
+<figure>
+<img src="Figures/realreads_native_rclr_detection_matrix.png"
+alt="Detection rate of every test by design, all plants, native depth, rclr." />
+<figcaption aria-hidden="true">Detection rate of every test by design,
+all plants, native depth, rclr.</figcaption>
+</figure>
+<figure>
+<img src="Figures/realreads_4000reads_rclr_detection_matrix.png"
+alt="Detection rate of every test by design, all plants, 4,000 reads per plant, rclr." />
+<figcaption aria-hidden="true">Detection rate of every test by design,
+all plants, 4,000 reads per plant, rclr.</figcaption>
+</figure>
+<hr />
+<h2 id="which-design-dimension-matters">2. Which design dimension
+matters</h2>
+<p>Detection of the habitat effect by plants per location, rarefied
+Bray-Curtis, native depth:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>1 per location</th>
+<th>2 per location</th>
+<th>3 per location</th>
+<th>4 per location</th>
+<th>5 per location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.04</td>
+<td>0.60</td>
+<td>0.98</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.03</td>
+<td>0.65</td>
+<td>0.98</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.04</td>
+<td>0.66</td>
+<td>0.99</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.04</td>
+<td>0.67</td>
+<td>0.99</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.03</td>
+<td>0.55</td>
+<td>0.97</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.03</td>
+<td>0.82</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.03</td>
+<td>0.85</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.04</td>
+<td>0.85</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.03</td>
+<td>0.87</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.04</td>
+<td>0.61</td>
+<td>0.96</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.03</td>
+<td>0.87</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.03</td>
+<td>0.87</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>One plant per location (12 plants) detects habitat no more often
+than chance.</li>
+<li>Two per location is where designs differ: 0.60 to 0.67 with one root
+and 0.82 to 0.87 with two, with the two thin filtered designs lower
+(0.55 and 0.61).</li>
+<li>Three per location is enough for every design (0.96 or more).</li>
+<li>PCR number moves detection by at most 0.07 (one root: 0.60 with one
+PCR, 0.67 with four).</li>
+</ul>
+<p>The other tests follow the same pattern under rarefied Bray-Curtis.
+With two plants per location, elevation is detected in 0.79 to 0.98 of
+datasets, habitat given site in 0.72 to 0.95 and the Mantel test in 0.74
+to 0.94; with three, all are at 0.97 or above. Site is the easiest
+effect: with one plant per location it is already detected in 0.46 to
+0.82 of datasets.</p>
+<p>The same table under rclr:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>1 per location</th>
+<th>2 per location</th>
+<th>3 per location</th>
+<th>4 per location</th>
+<th>5 per location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.03</td>
+<td>0.09</td>
+<td>0.17</td>
+<td>0.24</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.03</td>
+<td>0.10</td>
+<td>0.15</td>
+<td>0.27</td>
+<td>0.44</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.03</td>
+<td>0.06</td>
+<td>0.16</td>
+<td>0.25</td>
+<td>0.39</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.02</td>
+<td>0.06</td>
+<td>0.13</td>
+<td>0.24</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.03</td>
+<td>0.09</td>
+<td>0.14</td>
+<td>0.21</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.03</td>
+<td>0.09</td>
+<td>0.25</td>
+<td>0.46</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.01</td>
+<td>0.09</td>
+<td>0.25</td>
+<td>0.41</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.01</td>
+<td>0.07</td>
+<td>0.18</td>
+<td>0.30</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.01</td>
+<td>0.07</td>
+<td>0.14</td>
+<td>0.24</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.03</td>
+<td>0.07</td>
+<td>0.14</td>
+<td>0.19</td>
+<td>0.23</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.02</td>
+<td>0.10</td>
+<td>0.38</td>
+<td>0.76</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.01</td>
+<td>0.06</td>
+<td>0.28</td>
+<td>0.67</td>
+<td>0.87</td>
+</tr>
+</tbody>
+</table>
+<p>Under rclr the habitat effect is detected in a minority of datasets
+for most designs even with all plants, and the two eight-PCR filter
+designs stand apart.</p>
+<p>Share of the variation in detection explained by each design
+dimension (linear model on the per-dataset outcome, terms entered in the
+order total PCRs, roots, plants, filter):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Family</th>
+<th>Test</th>
+<th>Plants per location</th>
+<th>Total PCRs per plant</th>
+<th>Roots (after PCRs)</th>
+<th>Occurrence filter</th>
+<th>Unexplained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rarefied</td>
+<td>Elevation</td>
+<td>38.9</td>
+<td>0.4</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>60.7</td>
+</tr>
+<tr>
+<td>rarefied</td>
+<td>Elevation given site</td>
+<td>45.8</td>
+<td>0.7</td>
+<td>0.0</td>
+<td>0.1</td>
+<td>53.4</td>
+</tr>
+<tr>
+<td>rarefied</td>
+<td>Habitat</td>
+<td>51.6</td>
+<td>0.6</td>
+<td>0.1</td>
+<td>0.0</td>
+<td>47.7</td>
+</tr>
+<tr>
+<td>rarefied</td>
+<td>Habitat dispersion</td>
+<td>16.5</td>
+<td>0.8</td>
+<td>0.2</td>
+<td>0.1</td>
+<td>82.4</td>
+</tr>
+<tr>
+<td>rarefied</td>
+<td>Habitat given site</td>
+<td>44.8</td>
+<td>0.4</td>
+<td>0.0</td>
+<td>0.1</td>
+<td>54.6</td>
+</tr>
+<tr>
+<td>rarefied</td>
+<td>Mantel, elevation</td>
+<td>48.8</td>
+<td>0.3</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>50.8</td>
+</tr>
+<tr>
+<td>rarefied</td>
+<td>Site</td>
+<td>13.4</td>
+<td>0.8</td>
+<td>0.0</td>
+<td>0.1</td>
+<td>85.6</td>
+</tr>
+<tr>
+<td>rclr</td>
+<td>Elevation</td>
+<td>27.2</td>
+<td>5.4</td>
+<td>0.1</td>
+<td>5.5</td>
+<td>61.9</td>
+</tr>
+<tr>
+<td>rclr</td>
+<td>Elevation given site</td>
+<td>8.5</td>
+<td>2.0</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>88.5</td>
+</tr>
+<tr>
+<td>rclr</td>
+<td>Habitat</td>
+<td>16.2</td>
+<td>1.5</td>
+<td>0.2</td>
+<td>0.3</td>
+<td>81.8</td>
+</tr>
+<tr>
+<td>rclr</td>
+<td>Habitat dispersion</td>
+<td>7.7</td>
+<td>2.2</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>90.1</td>
+</tr>
+<tr>
+<td>rclr</td>
+<td>Habitat given site</td>
+<td>23.1</td>
+<td>4.1</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>71.9</td>
+</tr>
+<tr>
+<td>rclr</td>
+<td>Mantel, elevation</td>
+<td>15.7</td>
+<td>2.9</td>
+<td>0.4</td>
+<td>1.0</td>
+<td>79.9</td>
+</tr>
+<tr>
+<td>rclr</td>
+<td>Site</td>
+<td>27.0</td>
+<td>4.1</td>
+<td>0.1</td>
+<td>5.6</td>
+<td>63.2</td>
+</tr>
+</tbody>
+</table>
+<p>Because total PCRs is entered before roots, the roots column is what
+roots add beyond PCR number. Under rarefied Bray-Curtis only plants per
+location matters for whether an effect is detected. Section 8 shows why
+the number of PCRs cannot: PCRs of the same root differ little in where
+their reads go. Under rclr the design terms matter more, for the reasons
+in Section 5.</p>
+<h3 id="figures-for-this-section-1">Figures for this section</h3>
+<p><em>In the figure titles, “depth_native” is native read depth,
+“depth_004000” is 4,000 reads per plant, “rarefied” is rarefied
+Bray-Curtis and “dbRDA” is the conditioned ordination test.</em></p>
+<figure>
+<img src="Figures/realreads_native_rarefied_detection_by_plants.png"
+alt="Detection rate by plants per location for every test and design, native depth, rarefied Bray-Curtis." />
+<figcaption aria-hidden="true">Detection rate by plants per location for
+every test and design, native depth, rarefied Bray-Curtis.</figcaption>
+</figure>
+<figure>
+<img src="Figures/realreads_native_rclr_detection_by_plants.png"
+alt="Detection rate by plants per location for every test and design, native depth, rclr." />
+<figcaption aria-hidden="true">Detection rate by plants per location for
+every test and design, native depth, rclr.</figcaption>
+</figure>
+<hr />
+<h2 id="bioinformatic-variant-design">3. Bioinformatic variant ×
+design</h2>
+<p>Under rarefied Bray-Curtis the variant makes no difference: DADA2
+pooling explains 0.0% of the variation in detection for every community
+test, and habitat R² differs by at most 0.007 between variants within a
+design:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>No pooling</th>
+<th>Pooled</th>
+<th>Pseudo-pooled</th>
+<th>No pooling, soil in run</th>
+<th>Pooled, soil in run</th>
+<th>Pseudo-pooled, soil in run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.054</td>
+<td>0.055</td>
+<td>0.055</td>
+<td>0.057</td>
+<td>0.057</td>
+<td>0.057</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.055</td>
+<td>0.055</td>
+<td>0.056</td>
+<td>0.058</td>
+<td>0.059</td>
+<td>0.059</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.055</td>
+<td>0.055</td>
+<td>0.056</td>
+<td>0.059</td>
+<td>0.059</td>
+<td>0.059</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.054</td>
+<td>0.055</td>
+<td>0.055</td>
+<td>0.058</td>
+<td>0.059</td>
+<td>0.059</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.055</td>
+<td>0.055</td>
+<td>0.056</td>
+<td>0.058</td>
+<td>0.058</td>
+<td>0.057</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.058</td>
+<td>0.059</td>
+<td>0.059</td>
+<td>0.062</td>
+<td>0.064</td>
+<td>0.063</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.059</td>
+<td>0.060</td>
+<td>0.060</td>
+<td>0.063</td>
+<td>0.065</td>
+<td>0.064</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.059</td>
+<td>0.060</td>
+<td>0.060</td>
+<td>0.063</td>
+<td>0.065</td>
+<td>0.064</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.060</td>
+<td>0.060</td>
+<td>0.060</td>
+<td>0.064</td>
+<td>0.065</td>
+<td>0.064</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.056</td>
+<td>0.054</td>
+<td>0.057</td>
+<td>0.061</td>
+<td>0.060</td>
+<td>0.061</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.060</td>
+<td>0.061</td>
+<td>0.061</td>
+<td>0.064</td>
+<td>0.066</td>
+<td>0.065</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.060</td>
+<td>0.061</td>
+<td>0.061</td>
+<td>0.065</td>
+<td>0.066</td>
+<td>0.065</td>
+</tr>
+</tbody>
+</table>
+<p>Under rclr the variant can reverse the conclusion. Detection of the
+habitat effect, native depth, all plants:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>No pooling</th>
+<th>Pooled</th>
+<th>Pseudo-pooled</th>
+<th>No pooling, soil in run</th>
+<th>Pooled, soil in run</th>
+<th>Pseudo-pooled, soil in run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.27</td>
+<td>0.51</td>
+<td>0.21</td>
+<td>0.33</td>
+<td>0.52</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.23</td>
+<td>0.58</td>
+<td>0.36</td>
+<td>0.34</td>
+<td>0.55</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.26</td>
+<td>0.55</td>
+<td>0.30</td>
+<td>0.23</td>
+<td>0.48</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.24</td>
+<td>0.45</td>
+<td>0.20</td>
+<td>0.12</td>
+<td>0.42</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.23</td>
+<td>0.39</td>
+<td>0.18</td>
+<td>0.33</td>
+<td>0.60</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.49</td>
+<td>0.71</td>
+<td>0.61</td>
+<td>0.55</td>
+<td>0.79</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.32</td>
+<td>0.69</td>
+<td>0.46</td>
+<td>0.47</td>
+<td>0.59</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.23</td>
+<td>0.71</td>
+<td>0.24</td>
+<td>0.20</td>
+<td>0.38</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.00</td>
+<td>0.97</td>
+<td>0.03</td>
+<td>0.00</td>
+<td>0.41</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.25</td>
+<td>0.34</td>
+<td>0.28</td>
+<td>0.12</td>
+<td>0.26</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.63</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.24</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<p>In the full design the habitat effect is never detected without
+pooling and almost always with pooling. Since the plants, roots, PCRs
+and reads are the same, this difference comes from how DADA2 pooling
+changes the rare OTUs, which rclr is sensitive to.</p>
+<hr />
+<h2 id="do-two-designs-disagree-on-the-same-plants">4. Do two designs
+disagree on the same plants?</h2>
+<p>With all plants and rarefied Bray-Curtis there is nothing to disagree
+about (every design is significant every time). With two plants per
+location, each design against the full design on the same plant
+draw:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Paired datasets</th>
+<th>Both significant</th>
+<th>Only this design</th>
+<th>Only the full design</th>
+<th>Neither</th>
+<th>Disagree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>730</td>
+<td>0.58</td>
+<td>0.03</td>
+<td>0.30</td>
+<td>0.10</td>
+<td>0.33</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>1,200</td>
+<td>0.63</td>
+<td>0.03</td>
+<td>0.25</td>
+<td>0.10</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>1,200</td>
+<td>0.64</td>
+<td>0.03</td>
+<td>0.23</td>
+<td>0.10</td>
+<td>0.26</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>1,200</td>
+<td>0.63</td>
+<td>0.04</td>
+<td>0.24</td>
+<td>0.09</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>1,038</td>
+<td>0.53</td>
+<td>0.02</td>
+<td>0.33</td>
+<td>0.12</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>1,171</td>
+<td>0.80</td>
+<td>0.02</td>
+<td>0.07</td>
+<td>0.10</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>1,200</td>
+<td>0.82</td>
+<td>0.03</td>
+<td>0.05</td>
+<td>0.10</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>1,200</td>
+<td>0.84</td>
+<td>0.02</td>
+<td>0.04</td>
+<td>0.11</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>992</td>
+<td>0.59</td>
+<td>0.02</td>
+<td>0.27</td>
+<td>0.11</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>1,200</td>
+<td>0.84</td>
+<td>0.03</td>
+<td>0.03</td>
+<td>0.10</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>1,200</td>
+<td>0.85</td>
+<td>0.03</td>
+<td>0.03</td>
+<td>0.10</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+<p>One-root designs reach a different conclusion from the full design in
+26 to 35% of draws, almost always because the full design is significant
+and the one-root design is not. Two-root unfiltered designs disagree in
+5 to 10%.</p>
+<hr />
+<h2 id="effect-sizes-and-read-depth">5. Effect sizes and read depth</h2>
+<p>The three tables of Section 1 hold the effect sizes. The pattern that
+matters:</p>
+<ul>
+<li><strong>Rarefied Bray-Curtis</strong> gives the same habitat R² at
+native depth (0.056 to 0.063) and at 4,000 reads (0.056 to 0.065).</li>
+<li><strong>rclr at native depth</strong> gives a habitat R² of 0.064 to
+0.099 in unfiltered designs and a site R² that rises with reads per
+plant: 0.230 at 19,000 reads (one root × one PCR), 0.373 at 80,000 (one
+root × four PCRs), 0.494 at 178,000 (the full design).</li>
+<li><strong>rclr at 4,000 reads</strong> gives a site R² of 0.239 to
+0.280 and a habitat R² of 0.113 to 0.161 with one root and 0.279 to
+0.301 with two, in unfiltered designs.</li>
+</ul>
+<p>Two-dimensional NMDS stress points the same way (Section 11): in
+unfiltered designs 0.03 to 0.06 under rclr against 0.23 to 0.26 under
+rarefied Bray-Curtis. A stress that low means the rclr distances are
+dominated by one or two gradients. A plausible reading is that those
+gradients are read depth at native depth and the number of OTUs per
+plant at equal depth, both of which differ among sites and habitats.
+That has not been tested directly here.</p>
+<h3 id="figures-for-this-section-2">Figures for this section</h3>
+<p><em>In the figure titles, “depth_native” is native read depth,
+“depth_004000” is 4,000 reads per plant, “rarefied” is rarefied
+Bray-Curtis and “dbRDA” is the conditioned ordination test.</em></p>
+<figure>
+<img src="Figures/realreads_native_rarefied_habitat_R2.png"
+alt="Habitat R² by design and bioinformatic variant, all plants, native depth, rarefied Bray-Curtis." />
+<figcaption aria-hidden="true">Habitat R² by design and bioinformatic
+variant, all plants, native depth, rarefied Bray-Curtis.</figcaption>
+</figure>
+<figure>
+<img src="Figures/realreads_native_rclr_habitat_R2.png"
+alt="Habitat R² by design and bioinformatic variant, all plants, native depth, rclr." />
+<figcaption aria-hidden="true">Habitat R² by design and bioinformatic
+variant, all plants, native depth, rclr.</figcaption>
+</figure>
+<figure>
+<img src="Figures/realreads_4000reads_rclr_habitat_R2.png"
+alt="Habitat R² by design and bioinformatic variant, all plants, 4,000 reads per plant, rclr." />
+<figcaption aria-hidden="true">Habitat R² by design and bioinformatic
+variant, all plants, 4,000 reads per plant, rclr.</figcaption>
+</figure>
+<hr />
+<h2 id="alpha-and-gamma-diversity">6. Alpha and gamma diversity</h2>
+<p>Per plant (medians over plants and datasets):</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Native: reads per plant</th>
+<th>Native: OTUs (q0)</th>
+<th>Native: q1</th>
+<th>Native: q2</th>
+<th>4,000 reads: OTUs (q0)</th>
+<th>4,000 reads: q1</th>
+<th>4,000 reads: q2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>19,355</td>
+<td>101</td>
+<td>14.0</td>
+<td>7.3</td>
+<td>85</td>
+<td>14.0</td>
+<td>7.4</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>38,583</td>
+<td>147</td>
+<td>14.8</td>
+<td>7.6</td>
+<td>99</td>
+<td>14.5</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>60,263</td>
+<td>185</td>
+<td>14.9</td>
+<td>7.7</td>
+<td>106</td>
+<td>14.6</td>
+<td>7.7</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>80,036</td>
+<td>218</td>
+<td>15.1</td>
+<td>7.8</td>
+<td>111</td>
+<td>14.8</td>
+<td>7.8</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>36,071</td>
+<td>55</td>
+<td>12.1</td>
+<td>6.8</td>
+<td>39</td>
+<td>11.5</td>
+<td>6.6</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>42,515</td>
+<td>178</td>
+<td>19.5</td>
+<td>9.5</td>
+<td>120</td>
+<td>20.9</td>
+<td>10.2</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>87,551</td>
+<td>261</td>
+<td>21.0</td>
+<td>10.1</td>
+<td>135</td>
+<td>21.3</td>
+<td>10.3</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>131,292</td>
+<td>325</td>
+<td>21.6</td>
+<td>10.4</td>
+<td>141</td>
+<td>21.7</td>
+<td>10.4</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>178,034</td>
+<td>373</td>
+<td>22.4</td>
+<td>10.5</td>
+<td>145</td>
+<td>22.0</td>
+<td>10.5</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>25,912</td>
+<td>31</td>
+<td>8.5</td>
+<td>5.4</td>
+<td>23</td>
+<td>8.0</td>
+<td>5.3</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>164,284</td>
+<td>156</td>
+<td>19.1</td>
+<td>9.8</td>
+<td>67</td>
+<td>17.3</td>
+<td>9.4</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>164,752</td>
+<td>164</td>
+<td>19.5</td>
+<td>9.9</td>
+<td>70</td>
+<td>17.8</td>
+<td>9.7</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Richness (q0) follows reads.</strong> At native depth it
+rises from 101 to 373 across unfiltered designs as reads rise from
+19,000 to 178,000.</li>
+<li><strong>At equal depth richness still rises with PCRs and
+roots</strong>: 85 to 111 OTUs from one to four PCRs on one root, 120 to
+145 on two roots. More PCRs and a second root sample different
+molecules, not only more reads.</li>
+<li><strong>q1 and q2 do not depend on PCR number</strong>, at either
+depth, and are about 40 to 50% higher with two roots (q1: 14.0 to 15.1
+with one root, 19.5 to 22.4 with two, native depth).</li>
+<li><strong>Filters remove most of the OTUs.</strong> At native depth
+the both-roots filter leaves 31 OTUs per plant against 178 unfiltered,
+the both-PCRs filter 55 against 147, and the two eight-PCR filters 156
+and 164 against 373. q1 falls much less (for the eight-PCR filters 19.1
+and 19.5 against 22.4), because what is removed is rare.</li>
+</ul>
+<p>Per habitat, all plants of a habitat pooled (observed richness, and
+the asymptotic estimate for forest):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Native: forest</th>
+<th>Native: subparamo</th>
+<th>Native: paramo</th>
+<th>Native: forest, asymptotic estimate</th>
+<th>4,000 reads: forest</th>
+<th>4,000 reads: subparamo</th>
+<th>4,000 reads: paramo</th>
+<th>4,000 reads: forest, asymptotic estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>2,492</td>
+<td>1,420</td>
+<td>856</td>
+<td>6,855</td>
+<td>1,928</td>
+<td>1,186</td>
+<td>729</td>
+<td>5,489</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>3,511</td>
+<td>2,042</td>
+<td>1,244</td>
+<td>9,675</td>
+<td>2,158</td>
+<td>1,407</td>
+<td>843</td>
+<td>6,135</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>4,285</td>
+<td>2,496</td>
+<td>1,572</td>
+<td>11,961</td>
+<td>2,302</td>
+<td>1,541</td>
+<td>934</td>
+<td>6,550</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>5,016</td>
+<td>2,899</td>
+<td>1,982</td>
+<td>14,233</td>
+<td>2,412</td>
+<td>1,625</td>
+<td>1,000</td>
+<td>6,872</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>1,258</td>
+<td>725</td>
+<td>448</td>
+<td>3,339</td>
+<td>871</td>
+<td>526</td>
+<td>336</td>
+<td>2,518</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>3,892</td>
+<td>2,286</td>
+<td>1,408</td>
+<td>10,145</td>
+<td>2,432</td>
+<td>1,608</td>
+<td>985</td>
+<td>6,479</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>5,486</td>
+<td>3,234</td>
+<td>2,216</td>
+<td>14,710</td>
+<td>2,663</td>
+<td>1,826</td>
+<td>1,125</td>
+<td>7,047</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>6,674</td>
+<td>3,978</td>
+<td>2,750</td>
+<td>19,736</td>
+<td>2,779</td>
+<td>1,952</td>
+<td>1,196</td>
+<td>7,475</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>7,682</td>
+<td>4,670</td>
+<td>3,194</td>
+<td>24,375</td>
+<td>2,860</td>
+<td>2,030</td>
+<td>1,238</td>
+<td>7,839</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>784</td>
+<td>412</td>
+<td>245</td>
+<td>2,050</td>
+<td>556</td>
+<td>317</td>
+<td>177</td>
+<td>1,558</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>2,808</td>
+<td>1,772</td>
+<td>1,034</td>
+<td>6,427</td>
+<td>1,298</td>
+<td>865</td>
+<td>518</td>
+<td>3,225</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>2,970</td>
+<td>1,887</td>
+<td>1,086</td>
+<td>6,617</td>
+<td>1,367</td>
+<td>906</td>
+<td>543</td>
+<td>3,367</td>
+</tr>
+</tbody>
+</table>
+<p>Habitat richness triples from the thinnest to the full design at
+native depth and still rises by half at equal depth. The asymptotic
+estimate is 2.2 to 3.2 times the observed value at native depth and
+keeps growing with effort, so it does not identify a total that designs
+could be judged against. The ordering of habitats (forest &gt; subparamo
+&gt; paramo) is the same in every design.</p>
+<hr />
+<h2 id="indicator-otus">7. Indicator OTUs</h2>
+<p>Median number of OTUs with p &lt; 0.05 as indicators of each habitat,
+and how far the list overlaps with the full design’s (mean Jaccard index
+over the three habitats, same plant draw):</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Native: forest</th>
+<th>Native: subparamo</th>
+<th>Native: paramo</th>
+<th>Native: share of OTUs tested</th>
+<th>Native: overlap with full design</th>
+<th>4,000 reads: forest</th>
+<th>4,000 reads: subparamo</th>
+<th>4,000 reads: paramo</th>
+<th>4,000 reads: share of OTUs tested</th>
+<th>4,000 reads: overlap with full design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>50</td>
+<td>17</td>
+<td>41</td>
+<td>0.026</td>
+<td>0.31</td>
+<td>37</td>
+<td>15</td>
+<td>35</td>
+<td>0.026</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>81</td>
+<td>27</td>
+<td>61</td>
+<td>0.029</td>
+<td>0.37</td>
+<td>44</td>
+<td>20</td>
+<td>42</td>
+<td>0.027</td>
+<td>0.39</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>102</td>
+<td>34</td>
+<td>76</td>
+<td>0.030</td>
+<td>0.41</td>
+<td>45</td>
+<td>22</td>
+<td>45</td>
+<td>0.027</td>
+<td>0.41</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>119</td>
+<td>42</td>
+<td>88</td>
+<td>0.030</td>
+<td>0.44</td>
+<td>46</td>
+<td>24</td>
+<td>48</td>
+<td>0.027</td>
+<td>0.42</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>29</td>
+<td>9</td>
+<td>25</td>
+<td>0.029</td>
+<td>0.26</td>
+<td>16</td>
+<td>7</td>
+<td>16</td>
+<td>0.025</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>108</td>
+<td>39</td>
+<td>85</td>
+<td>0.036</td>
+<td>0.45</td>
+<td>62</td>
+<td>28</td>
+<td>61</td>
+<td>0.034</td>
+<td>0.52</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>160</td>
+<td>62</td>
+<td>120</td>
+<td>0.038</td>
+<td>0.56</td>
+<td>67</td>
+<td>35</td>
+<td>69</td>
+<td>0.035</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>204</td>
+<td>80</td>
+<td>146</td>
+<td>0.038</td>
+<td>0.70</td>
+<td>69</td>
+<td>39</td>
+<td>72</td>
+<td>0.035</td>
+<td>0.59</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>232</td>
+<td>96</td>
+<td>166</td>
+<td>0.037</td>
+<td>–</td>
+<td>71</td>
+<td>42</td>
+<td>74</td>
+<td>0.035</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>16</td>
+<td>5</td>
+<td>11</td>
+<td>0.025</td>
+<td>0.22</td>
+<td>11</td>
+<td>5</td>
+<td>9</td>
+<td>0.026</td>
+<td>0.24</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>126</td>
+<td>38</td>
+<td>86</td>
+<td>0.052</td>
+<td>0.47</td>
+<td>38</td>
+<td>18</td>
+<td>37</td>
+<td>0.040</td>
+<td>0.48</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>136</td>
+<td>42</td>
+<td>93</td>
+<td>0.053</td>
+<td>0.49</td>
+<td>41</td>
+<td>19</td>
+<td>41</td>
+<td>0.041</td>
+<td>0.49</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The number of indicator OTUs scales with effort: in unfiltered
+designs 50 to 232 for forest at native depth and 37 to 71 at 4,000
+reads.</li>
+<li>The lists overlap only partly with the full design’s: 0.31 to 0.70
+at native depth for unfiltered designs, rising with roots and PCRs.</li>
+<li><strong>These counts are not corrected for multiple
+testing.</strong> The significant OTUs are 2.5 to 5.3% of the OTUs
+tested, which is at or below the 5% expected with no real association.
+They should be read as “about as many as chance”, not as lists of
+indicators, until a corrected analysis is run.</li>
+</ul>
+<hr />
+<h2 id="pcr-to-pcr-and-root-to-root-variation">8. PCR-to-PCR and
+root-to-root variation</h2>
+<h3 id="how-consistently-an-otu-is-detected">How consistently an OTU is
+detected</h3>
+<p>Full design, all OTUs detected in a root (for PCRs) or a plant (for
+roots), all six variants. The PCR classes are cumulative, as an
+occurrence filter is: “at least 2” includes the OTUs found in 3 and in
+all 4.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Share of a root’s OTUs found in</th>
+<th>Native depth (%)</th>
+<th>4,000 reads per plant (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly 1 of the root’s 4 PCRs</td>
+<td>56.2</td>
+<td>53.2</td>
+</tr>
+<tr>
+<td>At least 2 of 4</td>
+<td>43.8</td>
+<td>46.8</td>
+</tr>
+<tr>
+<td>At least 3 of 4</td>
+<td>29.9</td>
+<td>32.0</td>
+</tr>
+<tr>
+<td>All 4</td>
+<td>18.5</td>
+<td>20.0</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Share of a plant’s OTUs found in</th>
+<th>Native depth (%)</th>
+<th>4,000 reads per plant (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly 1 of the plant’s 2 roots</td>
+<td>81.3</td>
+<td>79.7</td>
+</tr>
+<tr>
+<td>Both roots</td>
+<td>18.7</td>
+<td>20.3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>More than half of the OTUs in a root are found in only one of its
+four PCRs, 44% in at least two, 30% in at least three and fewer than a
+fifth in all four.</li>
+<li>Four fifths of a plant’s OTUs are found in only one of its two
+roots.</li>
+<li>The figures barely change when depth is equalised, so this is not a
+depth effect. Without DADA2 pooling the share of single-PCR OTUs is
+higher (63% against 52% with pooling, native depth).</li>
+<li>Split into exclusive classes the same figures are 56% in exactly one
+PCR, 14% in exactly two, 11% in exactly three and 19% in all four. There
+are more OTUs in all four than in exactly two or exactly three because
+OTUs fall into two groups: abundant ones that every PCR picks up, and
+rare ones that a PCR picks up only occasionally. Few OTUs are abundant
+enough to be found in about half of the PCRs.</li>
+</ul>
+<h3 id="how-many-reads-those-otus-hold">How many reads those OTUs
+hold</h3>
+<p>The three tables that follow are calculated on the 480 PCR rows of
+the full design in the variant without pooling (the variant with the
+most single-PCR OTUs), one root at a time. Medians over the 120 roots,
+with the interquartile range in brackets.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>An OTU is found in</th>
+<th>Share of the root’s OTUs (%)</th>
+<th>Share of the root’s reads (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly 1 of the root’s 4 PCRs</td>
+<td>61.4 (56.0 to 64.8)</td>
+<td>1.6 (0.9 to 2.8)</td>
+</tr>
+<tr>
+<td>At least 2 of 4</td>
+<td>38.6 (35.2 to 44.0)</td>
+<td>98.4 (97.2 to 99.1)</td>
+</tr>
+<tr>
+<td>At least 3 of 4</td>
+<td>26.3 (22.3 to 32.2)</td>
+<td>97.0 (94.3 to 98.3)</td>
+</tr>
+<tr>
+<td>All 4</td>
+<td>17.3 (12.2 to 22.9)</td>
+<td>93.6 (82.8 to 96.4)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The OTUs found in a single PCR are 61% of a root’s OTUs and hold
+1.6% of its reads. The OTUs found in at least two PCRs are 39% of the
+OTUs and hold 98% of the reads; those found in all four are 17% and hold
+94%.</li>
+<li>This is what an occurrence filter does: keeping the OTUs found in at
+least 2 of a root’s 4 PCRs removes about 60% of the root’s OTUs and
+about 2% of its reads.</li>
+<li>An OTU found in one PCR of a root has a median of 6 reads there; 69%
+have 10 reads or fewer and 5% have more than 100. An OTU found in all
+four has a median of 451 reads in the root.</li>
+<li>Equal depth does not change this. With every PCR rarefied to 2,000
+reads (102 roots whose four PCRs all reach that depth), single-PCR OTUs
+are 55% of a root’s OTUs and hold 1.8% of its reads; OTUs in at least
+two PCRs are 45% and hold 98%; OTUs in all four are 24% and hold
+94%.</li>
+<li>The means are less extreme than the medians (single-PCR OTUs 4.4% of
+reads, all-four OTUs 79%) because of the roots with a failed PCR, where
+no OTU can occur in all four.</li>
+</ul>
+<h3 id="how-different-two-pcrs-two-roots-and-two-plants-are">How
+different two PCRs, two roots and two plants are</h3>
+<p>Pairwise dissimilarity between PCRs, by how the two PCRs are related.
+The 461 PCRs with at least 2,000 reads, each rarefied to 2,000 reads;
+mean of 20 rarefactions. Bray-Curtis is weighted by abundance; Sørensen
+uses presence and absence only.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>The two PCRs come from</th>
+<th>Pairs</th>
+<th>Bray-Curtis, median (interquartile range)</th>
+<th>Sørensen, median (interquartile range)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The same root</td>
+<td>664</td>
+<td>0.13 (0.10 to 0.18)</td>
+<td>0.40 (0.35 to 0.46)</td>
+</tr>
+<tr>
+<td>The two roots of one plant</td>
+<td>885</td>
+<td>0.74 (0.51 to 0.88)</td>
+<td>0.69 (0.61 to 0.79)</td>
+</tr>
+<tr>
+<td>Two plants of one location</td>
+<td>7,084</td>
+<td>0.96 (0.88 to 0.99)</td>
+<td>0.89 (0.85 to 0.93)</td>
+</tr>
+<tr>
+<td>Two locations of one habitat</td>
+<td>28,001</td>
+<td>1.00 (0.99 to 1.00)</td>
+<td>0.98 (0.96 to 0.99)</td>
+</tr>
+<tr>
+<td>Two habitats</td>
+<td>69,396</td>
+<td>1.00 (0.99 to 1.00)</td>
+<td>0.98 (0.97 to 1.00)</td>
+</tr>
+</tbody>
+</table>
+<p>Share of the total variation among the same 461 PCRs at each level of
+the design (sequential sums of squares of the distance matrix; habitat,
+then location, plant and root, with what is left being PCRs within
+roots):</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Bray-Curtis (%)</th>
+<th>Sørensen (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat</td>
+<td>4.5</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>Location within habitat</td>
+<td>19.8</td>
+<td>20.7</td>
+</tr>
+<tr>
+<td>Plant within location</td>
+<td>46.3</td>
+<td>40.4</td>
+</tr>
+<tr>
+<td>Root within plant</td>
+<td>25.1</td>
+<td>19.4</td>
+</tr>
+<tr>
+<td>PCR within root</td>
+<td>4.3</td>
+<td>14.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-this-means">What this means</h3>
+<ul>
+<li><strong>PCR-to-PCR variation is large in the list of OTUs.</strong>
+Two PCRs from the same root extract, at the same depth, have a Sørensen
+dissimilarity of 0.40, and PCRs within roots carry 14% of the
+presence/absence variation.</li>
+<li><strong>It is small in abundance.</strong> The same two PCRs have a
+Bray-Curtis dissimilarity of 0.13, and PCRs within roots carry 4% of the
+abundance-weighted variation. The OTUs that come and go between PCRs are
+the ones with a handful of reads.</li>
+<li><strong>Under both measures PCRs are the smallest source of
+variation</strong>, below roots within plants (25% and 19%) and far
+below plants within locations (46% and 40%). The PCR shares include the
+random subsampling to 2,000 reads, so they are upper limits.</li>
+<li><strong>This is why the number of PCRs does not move
+abundance-weighted community tests.</strong> Those tests compare plants.
+Two plants of the same location differ by 0.96 in Bray-Curtis; a plant’s
+profile built from one PCR differs from the profile built from another
+PCR of the same root by about 0.13. Adding PCRs refines something that
+is already small against the differences being tested.</li>
+<li><strong>It is also why a second root matters.</strong> Two roots of
+the same plant differ by 0.74 in Bray-Curtis, most of the way to two
+different plants. One root is a poor sample of a plant; one PCR is a
+fair sample of a root’s abundant fungi.</li>
+<li><strong>Where rare OTUs are counted, PCR number matters</strong>:
+richness and gamma richness (Section 6), indicator lists (Section 7),
+how many genera can be tested and which are called (Section 17), and
+what an occurrence filter removes.</li>
+<li><strong>Limits.</strong> These three tables come from one variant.
+None of the community tests in Sections 1 to 5 uses a presence/absence
+distance, so whether PCR number affects such tests has not been tested
+(Section 20).</li>
+</ul>
+<p><em>Source of the three PCR-level tables:
+<code>PCR_level_variation_v3.R</code>, run on the PCR rows of the full
+design, variant without pooling.</em></p>
+<hr />
+<h2 id="soil-against-root">9. Soil against root</h2>
+<p>This test exists only under rclr and only for the three variants that
+include soil samples.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Native, detected: no pooling</th>
+<th>Native, detected: pooled</th>
+<th>Native, detected: pseudo-pooled</th>
+<th>Native, R²: no pooling</th>
+<th>Native, R²: pooled</th>
+<th>Native, R²: pseudo-pooled</th>
+<th>4,000 reads, R²: no pooling</th>
+<th>4,000 reads, R²: pooled</th>
+<th>4,000 reads, R²: pseudo-pooled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.044</td>
+<td>0.068</td>
+<td>0.098</td>
+<td>0.056</td>
+<td>0.102</td>
+<td>0.104</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.91</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.039</td>
+<td>0.047</td>
+<td>0.080</td>
+<td>0.054</td>
+<td>0.099</td>
+<td>0.102</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.85</td>
+<td>0.97</td>
+<td>1.00</td>
+<td>0.037</td>
+<td>0.043</td>
+<td>0.066</td>
+<td>0.055</td>
+<td>0.098</td>
+<td>0.099</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.58</td>
+<td>0.94</td>
+<td>1.00</td>
+<td>0.031</td>
+<td>0.040</td>
+<td>0.059</td>
+<td>0.059</td>
+<td>0.098</td>
+<td>0.098</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.060</td>
+<td>0.093</td>
+<td>0.119</td>
+<td>0.070</td>
+<td>0.130</td>
+<td>0.125</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.79</td>
+<td>0.98</td>
+<td>1.00</td>
+<td>0.034</td>
+<td>0.038</td>
+<td>0.072</td>
+<td>0.053</td>
+<td>0.094</td>
+<td>0.104</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.38</td>
+<td>0.56</td>
+<td>0.82</td>
+<td>0.023</td>
+<td>0.029</td>
+<td>0.041</td>
+<td>0.054</td>
+<td>0.091</td>
+<td>0.100</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.17</td>
+<td>0.04</td>
+<td>0.58</td>
+<td>0.020</td>
+<td>0.020</td>
+<td>0.029</td>
+<td>0.054</td>
+<td>0.088</td>
+<td>0.098</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.09</td>
+<td>0.00</td>
+<td>0.90</td>
+<td>0.025</td>
+<td>0.016</td>
+<td>0.032</td>
+<td>0.055</td>
+<td>0.087</td>
+<td>0.097</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.065</td>
+<td>0.109</td>
+<td>0.123</td>
+<td>0.074</td>
+<td>0.133</td>
+<td>0.135</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>1.00</td>
+<td>0.99</td>
+<td>1.00</td>
+<td>0.044</td>
+<td>0.035</td>
+<td>0.087</td>
+<td>0.069</td>
+<td>0.126</td>
+<td>0.120</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>1.00</td>
+<td>0.97</td>
+<td>1.00</td>
+<td>0.043</td>
+<td>0.033</td>
+<td>0.081</td>
+<td>0.068</td>
+<td>0.125</td>
+<td>0.120</td>
+</tr>
+</tbody>
+</table>
+<p>At 4,000 reads per plant soil and root communities differ in every
+dataset of every design (R² 0.053 to 0.135). At native depth detection
+collapses in exactly the designs with the most root reads (two roots ×
+two to four PCRs) and depends on the variant: for the full design 0.09
+without pooling, 0.00 with pooling and 0.90 with pseudo-pooling. Soil
+libraries have a median of about 64,000 reads, so root plants in the
+deepest designs have up to nearly three times the soil depth. This is
+the same depth sensitivity of rclr as in Section 5, and it means the
+soil-against-root result should be taken from the equal-depth runs.</p>
+<hr />
+<h2 id="plants-and-datasets-lost">10. Plants and datasets lost</h2>
+<p>Native depth, all plants:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Plants with no reads (%)</th>
+<th>Datasets losing at least one plant (share)</th>
+<th>Lowest reads in any plant</th>
+<th>Rarefied result obtained, 5 per location (share)</th>
+<th>Rarefied result obtained, 2 per location (share)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.57</td>
+<td>0.30</td>
+<td>1</td>
+<td>0.29</td>
+<td>0.61</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>2,366</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>5,149</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>8,393</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>2.51</td>
+<td>0.76</td>
+<td>2</td>
+<td>0.71</td>
+<td>0.86</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>32</td>
+<td>0.93</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>8,626</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>15,648</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>29,567</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>3.08</td>
+<td>0.84</td>
+<td>2</td>
+<td>0.64</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>27,218</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>28,588</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A single PCR can fail outright: with one root × one PCR 0.57% of
+plants have no reads, so 30% of 60-plant datasets lose at least one
+plant.</li>
+<li>The two thin filters do worse: 2.5 to 3.1% of plants are left with
+no OTU that passes, and 76 to 84% of datasets lose at least one
+plant.</li>
+<li>Rarefied Bray-Curtis needs every plant above 100 reads, so the
+thinnest designs often give no rarefied result: one was obtained in only
+29% of 60-plant datasets with one root × one PCR, 64 to 71% with the two
+thin filters and 93% with two roots × one PCR each. From two PCRs per
+root upward, without a filter, nothing is lost.</li>
+</ul>
+<hr />
+<h2 id="nmds-stress">11. NMDS stress</h2>
+<p>Median stress of a two-dimensional NMDS, all plants:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Rarefied, native</th>
+<th>Rarefied, 4,000 reads</th>
+<th>rclr, native</th>
+<th>rclr, 4,000 reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.231</td>
+<td>0.246</td>
+<td>0.050</td>
+<td>0.044</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.252</td>
+<td>0.250</td>
+<td>0.050</td>
+<td>0.041</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.258</td>
+<td>0.252</td>
+<td>0.043</td>
+<td>0.041</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.260</td>
+<td>0.253</td>
+<td>0.038</td>
+<td>0.043</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.205</td>
+<td>0.172</td>
+<td>0.041</td>
+<td>0.032</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.259</td>
+<td>0.258</td>
+<td>0.058</td>
+<td>0.039</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.264</td>
+<td>0.260</td>
+<td>0.042</td>
+<td>0.038</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.263</td>
+<td>0.261</td>
+<td>0.036</td>
+<td>0.039</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.263</td>
+<td>0.262</td>
+<td>0.032</td>
+<td>0.039</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.145</td>
+<td>0.143</td>
+<td>0.022</td>
+<td>0.023</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.260</td>
+<td>0.247</td>
+<td>0.076</td>
+<td>0.052</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.263</td>
+<td>0.250</td>
+<td>0.078</td>
+<td>0.053</td>
+</tr>
+</tbody>
+</table>
+<p>Under rarefied Bray-Curtis stress is above 0.2 in unfiltered designs,
+which is poor for two dimensions and typical of communities this
+diverse. Under rclr it is 0.03 to 0.06. That is not a better ordination;
+it means almost all of the rclr distance lies along one or two axes
+(Section 5).</p>
+<hr />
+<h2 id="distance-family-and-singletons">12. Distance family and
+singletons</h2>
+<p>Family is the dominant analytical choice; Sections 1, 3 and 5 show
+it. Singleton removal changes nothing under rarefied Bray-Curtis, and
+nothing under rclr at native depth. At 4,000 reads it lowers rclr effect
+sizes and detection in the unfiltered designs:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Native, rclr habitat R²: singletons kept</th>
+<th>Native: removed</th>
+<th>4,000 reads, rclr habitat R²: kept</th>
+<th>4,000 reads: removed</th>
+<th>4,000 reads, rclr elevation detected: kept</th>
+<th>4,000 reads: removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.068</td>
+<td>0.069</td>
+<td>0.113</td>
+<td>0.108</td>
+<td>0.66</td>
+<td>0.56</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.073</td>
+<td>0.075</td>
+<td>0.145</td>
+<td>0.135</td>
+<td>0.78</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.069</td>
+<td>0.069</td>
+<td>0.161</td>
+<td>0.147</td>
+<td>0.85</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.064</td>
+<td>0.064</td>
+<td>0.161</td>
+<td>0.150</td>
+<td>0.88</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.063</td>
+<td>0.063</td>
+<td>0.055</td>
+<td>0.055</td>
+<td>0.35</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.099</td>
+<td>0.101</td>
+<td>0.279</td>
+<td>0.230</td>
+<td>0.94</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.085</td>
+<td>0.085</td>
+<td>0.301</td>
+<td>0.248</td>
+<td>0.98</td>
+<td>0.86</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.074</td>
+<td>0.074</td>
+<td>0.298</td>
+<td>0.246</td>
+<td>0.99</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.078</td>
+<td>0.078</td>
+<td>0.287</td>
+<td>0.243</td>
+<td>1.00</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.061</td>
+<td>0.061</td>
+<td>0.037</td>
+<td>0.037</td>
+<td>0.25</td>
+<td>0.26</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.166</td>
+<td>0.166</td>
+<td>0.155</td>
+<td>0.155</td>
+<td>0.71</td>
+<td>0.73</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.142</td>
+<td>0.142</td>
+<td>0.171</td>
+<td>0.171</td>
+<td>0.81</td>
+<td>0.82</td>
+</tr>
+</tbody>
+</table>
+<p>At equal depth, removing singletons takes about a sixth off the rclr
+habitat R² of the two-root designs (0.287 to 0.243 in the full design)
+and cuts detection of the elevation gradient from 1.00 to 0.88. Filtered
+designs are unaffected because the filters have already removed
+singletons.</p>
+<hr />
+<h2 id="distance-to-site-centroid-habitat-site">13. Distance to site
+centroid ~ habitat × site</h2>
+<p>The original paper reported habitat F = 14.7 (p &lt; 0.001), site F =
+3.6 (p = 0.020) and a non-significant interaction (p = 0.29), read as
+parallel turnover across sites. Share of datasets with p &lt; 0.05 for
+each term, native depth, all plants:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Rarefied: habitat</th>
+<th>Rarefied: site</th>
+<th>Rarefied: habitat × site</th>
+<th>Rarefied: median F, habitat</th>
+<th>Rarefied: median F, site</th>
+<th>rclr: habitat</th>
+<th>rclr: site</th>
+<th>rclr: habitat × site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.54</td>
+<td>0.99</td>
+<td>0.28</td>
+<td>3.4</td>
+<td>9.1</td>
+<td>0.22</td>
+<td>0.27</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.38</td>
+<td>1.00</td>
+<td>0.28</td>
+<td>2.6</td>
+<td>8.9</td>
+<td>0.21</td>
+<td>0.31</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.32</td>
+<td>1.00</td>
+<td>0.26</td>
+<td>2.4</td>
+<td>8.7</td>
+<td>0.17</td>
+<td>0.22</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.29</td>
+<td>1.00</td>
+<td>0.26</td>
+<td>2.1</td>
+<td>8.5</td>
+<td>0.16</td>
+<td>0.18</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.41</td>
+<td>0.93</td>
+<td>0.17</td>
+<td>2.7</td>
+<td>6.4</td>
+<td>0.23</td>
+<td>0.21</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.39</td>
+<td>1.00</td>
+<td>0.20</td>
+<td>2.7</td>
+<td>10.0</td>
+<td>0.19</td>
+<td>0.28</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.31</td>
+<td>1.00</td>
+<td>0.17</td>
+<td>2.4</td>
+<td>9.6</td>
+<td>0.10</td>
+<td>0.20</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.25</td>
+<td>1.00</td>
+<td>0.14</td>
+<td>2.2</td>
+<td>9.5</td>
+<td>0.07</td>
+<td>0.13</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.17</td>
+<td>1.00</td>
+<td>0.08</td>
+<td>2.0</td>
+<td>9.4</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.03</td>
+<td>0.97</td>
+<td>0.01</td>
+<td>1.2</td>
+<td>6.6</td>
+<td>0.17</td>
+<td>0.19</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.20</td>
+<td>1.00</td>
+<td>0.33</td>
+<td>2.3</td>
+<td>9.9</td>
+<td>0.17</td>
+<td>0.17</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.17</td>
+<td>1.00</td>
+<td>0.33</td>
+<td>2.3</td>
+<td>9.9</td>
+<td>0.00</td>
+<td>0.17</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The non-significant interaction is mostly
+reproduced</strong>: it is significant in 1 to 33% of datasets under
+rarefied Bray-Curtis and 0 to 17% under rclr.</li>
+<li><strong>The main effects are not reproduced in the paper’s
+form.</strong> Under rarefied Bray-Curtis site is significant almost
+always (median F 6.4 to 10.0) and habitat in a minority of datasets
+(median F 1.2 to 3.4), the reverse of the paper’s ordering. Under rclr
+neither is significant in most datasets. Detection of habitat also falls
+as PCRs and roots are added (0.54 with one root × one PCR, 0.17 in the
+full design).</li>
+<li>This analysis is sensitive to how the distance to centroid is
+computed, and it has not been checked here against the paper’s own code.
+It should be before anything is concluded from the difference.</li>
+</ul>
+<hr />
+<h2 id="hill-numbers-habitat-site">14. Hill numbers ~ habitat ×
+site</h2>
+<p>The paper reported a habitat effect on diversity (p = 0.017 for q1)
+with a non-significant habitat × site interaction (p = 0.21). Share of
+datasets with p &lt; 0.05, native depth, all plants:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>q1: habitat</th>
+<th>q1: site</th>
+<th>q1: habitat × site</th>
+<th>q1: median F, habitat</th>
+<th>q0: habitat</th>
+<th>q0: habitat × site</th>
+<th>q2: habitat</th>
+<th>q2: habitat × site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.98</td>
+<td>0.02</td>
+<td>0.06</td>
+<td>7.6</td>
+<td>0.88</td>
+<td>0.02</td>
+<td>0.84</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.99</td>
+<td>0.03</td>
+<td>0.08</td>
+<td>7.8</td>
+<td>0.90</td>
+<td>0.01</td>
+<td>0.89</td>
+<td>0.07</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.99</td>
+<td>0.05</td>
+<td>0.10</td>
+<td>7.3</td>
+<td>0.96</td>
+<td>0.01</td>
+<td>0.89</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.98</td>
+<td>0.06</td>
+<td>0.10</td>
+<td>6.6</td>
+<td>0.99</td>
+<td>0.01</td>
+<td>0.88</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.99</td>
+<td>0.00</td>
+<td>0.01</td>
+<td>8.4</td>
+<td>1.00</td>
+<td>0.03</td>
+<td>0.87</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.03</td>
+<td>9.3</td>
+<td>0.97</td>
+<td>0.00</td>
+<td>0.99</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.02</td>
+<td>10.0</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.01</td>
+<td>10.3</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>10.2</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>9.0</td>
+<td>1.00</td>
+<td>0.03</td>
+<td>0.99</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>12.0</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>11.9</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+</tr>
+</tbody>
+</table>
+<p>The habitat effect on q1 is detected in 98 to 100% of datasets in
+every design and the interaction in at most 10%. Two-root designs give a
+larger habitat effect (median F 9.0 to 12.0 against 6.6 to 8.4 with one
+root) and essentially never a significant interaction. This result does
+not depend on the design. At 4,000 reads the picture is the same for q1
+and q2; for richness (q0) a site effect appears in the deeper two-root
+designs (significant in 58% of datasets for the full design), which
+native depth does not show.</p>
+<hr />
+<h2 id="order-relative-abundance-elevation">15. Order relative abundance
+~ elevation</h2>
+<p>The paper reported Helotiales increasing with elevation (p = 0.016)
+and Sebacinales decreasing (p = 0.033). Share of datasets in which the
+slope is significant, and in which it has the paper’s direction, native
+depth, all plants:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Helotiales: significant</th>
+<th>Helotiales: slope positive</th>
+<th>Sebacinales: significant</th>
+<th>Sebacinales: slope negative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.043</td>
+<td>0.85</td>
+<td>0.027</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.041</td>
+<td>0.86</td>
+<td>0.017</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.033</td>
+<td>0.85</td>
+<td>0.011</td>
+<td>0.73</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.030</td>
+<td>0.86</td>
+<td>0.013</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.031</td>
+<td>0.80</td>
+<td>0.014</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>0.000</td>
+<td>0.91</td>
+<td>0.000</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>0.000</td>
+<td>0.99</td>
+<td>0.000</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>0.000</td>
+<td>1.00</td>
+<td>0.000</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>0.000</td>
+<td>1.00</td>
+<td>0.000</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.003</td>
+<td>0.71</td>
+<td>0.007</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>0.000</td>
+<td>1.00</td>
+<td>0.000</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>0.000</td>
+<td>1.00</td>
+<td>0.000</td>
+<td>0.67</td>
+</tr>
+</tbody>
+</table>
+<p>The direction agrees with the paper: the Helotiales slope is positive
+in 71 to 100% of datasets and the Sebacinales slope negative in 65 to
+75%. But neither is significant in more than 4% of datasets in any
+design, and never in the two-root unfiltered designs. Either the
+regression as coded here differs from the paper’s, or the paper’s
+significance does not survive this re-analysis. That needs checking
+against the paper’s code before it is reported.</p>
+<hr />
+<h2 id="reduced-contrast-scenarios-and-a-genus-level-rank-test">16.
+Reduced-contrast scenarios and a genus-level rank test</h2>
+<h3 id="what-was-run">What was run</h3>
+<p>Every simulated dataset with all plants (200 draws × 6 variants per
+design) was analysed again on four subsets in which one factor is held
+constant, to see whether the design conclusions depend on the strong
+habitat contrast of the full dataset. Soil samples were excluded. Each
+subset gets the tests that still have something to compare. Elevation
+given site cannot be estimated within subparamo, and elevation given
+habitat cannot be estimated within site DOM, because there each site (or
+habitat) has a single elevation.</p>
+<h3 id="community-tests">Community tests</h3>
+<p>Lowest and highest detection rate, and lowest and highest median R²,
+across the 12 designs, native depth:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Subset</th>
+<th>Test</th>
+<th>Rarefied: detection, lowest to highest design</th>
+<th>Rarefied: R², lowest to highest design</th>
+<th>rclr: detection, lowest to highest design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All plants (60)</td>
+<td>Habitat</td>
+<td>1.00 to 1.00</td>
+<td>0.056 to 0.063</td>
+<td>0.23 to 0.93</td>
+</tr>
+<tr>
+<td>All plants (60)</td>
+<td>Site</td>
+<td>1.00 to 1.00</td>
+<td>0.104 to 0.123</td>
+<td>0.51 to 1.00</td>
+</tr>
+<tr>
+<td>All plants (60)</td>
+<td>Elevation</td>
+<td>1.00 to 1.00</td>
+<td>0.034 to 0.040</td>
+<td>0.25 to 1.00</td>
+</tr>
+<tr>
+<td>All plants (60)</td>
+<td>Habitat given site</td>
+<td>1.00 to 1.00</td>
+<td>–</td>
+<td>0.26 to 1.00</td>
+</tr>
+<tr>
+<td>All plants (60)</td>
+<td>Elevation given site</td>
+<td>1.00 to 1.00</td>
+<td>–</td>
+<td>0.10 to 0.67</td>
+</tr>
+<tr>
+<td>All plants (60)</td>
+<td>Mantel, elevation</td>
+<td>1.00 to 1.00</td>
+<td>–</td>
+<td>0.22 to 0.83</td>
+</tr>
+<tr>
+<td>Forest only (25 plants, 3 sites)</td>
+<td>Site</td>
+<td>1.00 to 1.00</td>
+<td>0.145 to 0.166</td>
+<td>0.44 to 1.00</td>
+</tr>
+<tr>
+<td>Forest only (25 plants, 3 sites)</td>
+<td>Elevation</td>
+<td>1.00 to 1.00</td>
+<td>0.070 to 0.082</td>
+<td>0.55 to 1.00</td>
+</tr>
+<tr>
+<td>Forest only (25 plants, 3 sites)</td>
+<td>Elevation given site</td>
+<td>1.00 to 1.00</td>
+<td>–</td>
+<td>0.00 to 0.45</td>
+</tr>
+<tr>
+<td>Forest only (25 plants, 3 sites)</td>
+<td>Mantel, elevation</td>
+<td>1.00 to 1.00</td>
+<td>–</td>
+<td>0.59 to 1.00</td>
+</tr>
+<tr>
+<td>Subparamo only (20 plants, 4 sites)</td>
+<td>Site</td>
+<td>1.00 to 1.00</td>
+<td>0.262 to 0.292</td>
+<td>0.54 to 1.00</td>
+</tr>
+<tr>
+<td>Subparamo only (20 plants, 4 sites)</td>
+<td>Elevation</td>
+<td>1.00 to 1.00</td>
+<td>0.094 to 0.104</td>
+<td>0.30 to 1.00</td>
+</tr>
+<tr>
+<td>Subparamo only (20 plants, 4 sites)</td>
+<td>Mantel, elevation</td>
+<td>1.00 to 1.00</td>
+<td>–</td>
+<td>0.34 to 1.00</td>
+</tr>
+<tr>
+<td>Site DOM only (15 plants, 3 habitats)</td>
+<td>Habitat</td>
+<td>0.99 to 1.00</td>
+<td>0.226 to 0.257</td>
+<td>0.48 to 1.00</td>
+</tr>
+<tr>
+<td>Site DOM only (15 plants, 3 habitats)</td>
+<td>Elevation</td>
+<td>0.99 to 1.00</td>
+<td>0.126 to 0.150</td>
+<td>0.36 to 1.00</td>
+</tr>
+<tr>
+<td>Site DOM only (15 plants, 3 habitats)</td>
+<td>Mantel, elevation</td>
+<td>1.00 to 1.00</td>
+<td>–</td>
+<td>0.41 to 1.00</td>
+</tr>
+<tr>
+<td>Site NV only (20 plants, 3 habitats)</td>
+<td>Habitat</td>
+<td>1.00 to 1.00</td>
+<td>0.182 to 0.206</td>
+<td>0.12 to 0.80</td>
+</tr>
+<tr>
+<td>Site NV only (20 plants, 3 habitats)</td>
+<td>Elevation</td>
+<td>0.65 to 1.00</td>
+<td>0.077 to 0.086</td>
+<td>0.00 to 0.21</td>
+</tr>
+<tr>
+<td>Site NV only (20 plants, 3 habitats)</td>
+<td>Elevation given habitat</td>
+<td>0.95 to 1.00</td>
+<td>–</td>
+<td>0.34 to 1.00</td>
+</tr>
+<tr>
+<td>Site NV only (20 plants, 3 habitats)</td>
+<td>Mantel, elevation</td>
+<td>0.98 to 1.00</td>
+<td>–</td>
+<td>0.00 to 0.29</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Under rarefied Bray-Curtis the subsets behave like the full
+dataset.</strong> With 15 to 25 plants, site, habitat and elevation
+effects are detected in at least 99% of datasets in every design, in
+three of the four subsets. Effects are larger within a subset than
+overall (site R² 0.145 to 0.166 within forest and 0.262 to 0.292 within
+subparamo, against 0.104 to 0.123 overall; habitat R² 0.226 to 0.257
+within DOM and 0.182 to 0.206 within NV, against 0.056 to 0.063
+overall).</li>
+<li><strong>The one weak effect separates designs by number of
+roots.</strong> Elevation within site NV:</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Elevation detected</th>
+<th>Elevation R²</th>
+<th>Elevation given habitat detected</th>
+<th>Habitat detected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.85</td>
+<td>0.078</td>
+<td>0.99</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>0.89</td>
+<td>0.078</td>
+<td>0.99</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>0.90</td>
+<td>0.079</td>
+<td>0.99</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>0.91</td>
+<td>0.078</td>
+<td>0.99</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>0.77</td>
+<td>0.081</td>
+<td>0.95</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>1.00</td>
+<td>0.084</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>1.00</td>
+<td>0.085</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>1.00</td>
+<td>0.086</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>1.00</td>
+<td>0.086</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>0.65</td>
+<td>0.077</td>
+<td>0.96</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>1.00</td>
+<td>0.085</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>1.00</td>
+<td>0.086</td>
+<td>1.00</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<p>One-root designs detect it in 85 to 91% of datasets, two-root
+unfiltered designs always, and the two thin filtered designs in 65 and
+77%. The number of PCRs changes detection by at most 6 points. -
+<strong>Under rclr detection varies widely among designs in every
+subset</strong>, as in the full dataset.</p>
+<h3 id="genus-level-rank-test">Genus-level rank test</h3>
+<p>For each genus occurring in at least 3 plants: Kruskal-Wallis test of
+rclr-transformed genus abundance among habitats (or sites), one row per
+plant, Benjamini-Hochberg correction across genera. Full dataset:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Native: genera tested</th>
+<th>Native, habitat: median significant</th>
+<th>Native, habitat: middle half of datasets</th>
+<th>Native, site: median significant</th>
+<th>4,000 reads: genera tested</th>
+<th>4,000 reads, habitat: median significant</th>
+<th>4,000 reads, habitat: middle half of datasets</th>
+<th>4,000 reads, site: median significant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>214</td>
+<td>0.0</td>
+<td>0 to 42</td>
+<td>64.0</td>
+<td>174</td>
+<td>0.0</td>
+<td>0 to 60</td>
+<td>52.0</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs</td>
+<td>284</td>
+<td>9.5</td>
+<td>0 to 87</td>
+<td>124.0</td>
+<td>194</td>
+<td>0.0</td>
+<td>0 to 80</td>
+<td>66.0</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs</td>
+<td>327</td>
+<td>42.0</td>
+<td>0 to 117</td>
+<td>160.0</td>
+<td>206</td>
+<td>0.0</td>
+<td>0 to 91</td>
+<td>72.0</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs</td>
+<td>359</td>
+<td>67.0</td>
+<td>0 to 147</td>
+<td>192.0</td>
+<td>214</td>
+<td>0.0</td>
+<td>0 to 86</td>
+<td>77.0</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs, OTU kept if in both PCRs</td>
+<td>126</td>
+<td>0.0</td>
+<td>0 to 21</td>
+<td>0.0</td>
+<td>82</td>
+<td>0.0</td>
+<td>0 to 0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>311</td>
+<td>98.0</td>
+<td>28 to 163</td>
+<td>168.0</td>
+<td>226</td>
+<td>54.0</td>
+<td>0 to 157</td>
+<td>113.0</td>
+</tr>
+<tr>
+<td>2 roots × 2 PCRs each</td>
+<td>387</td>
+<td>131.0</td>
+<td>60 to 224</td>
+<td>235.0</td>
+<td>246</td>
+<td>67.0</td>
+<td>0 to 172</td>
+<td>127.0</td>
+</tr>
+<tr>
+<td>2 roots × 3 PCRs each</td>
+<td>433</td>
+<td>134.0</td>
+<td>53 to 234</td>
+<td>297.0</td>
+<td>255</td>
+<td>73.5</td>
+<td>0 to 176</td>
+<td>134.0</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each</td>
+<td>466</td>
+<td>128.5</td>
+<td>79 to 275</td>
+<td>333.0</td>
+<td>261</td>
+<td>74.0</td>
+<td>0 to 176</td>
+<td>138.5</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each, OTU kept if in both roots</td>
+<td>72</td>
+<td>0.0</td>
+<td>0 to 15</td>
+<td>0.0</td>
+<td>46</td>
+<td>0.0</td>
+<td>0 to 0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of a root’s 4 PCRs</td>
+<td>283</td>
+<td>39.0</td>
+<td>20 to 110</td>
+<td>160.0</td>
+<td>135</td>
+<td>0.0</td>
+<td>0 to 4</td>
+<td>27.0</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs each, OTU kept if in ≥2 of the 8 PCRs</td>
+<td>294</td>
+<td>56.5</td>
+<td>0 to 102</td>
+<td>158.0</td>
+<td>142</td>
+<td>0.0</td>
+<td>0 to 4</td>
+<td>50.0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The result is all-or-nothing.</strong> For most designs a
+quarter of datasets have no significant genus at all while another
+quarter have a third to two thirds of all tested genera significant
+(full design, 4,000 reads: median 74 of 261 genera, middle half of
+datasets 0 to 176).</li>
+<li><strong>The counts are implausibly high where they are not
+zero.</strong> In the full design at native depth 333 of 465.5 genera
+(72%) differ among sites.</li>
+<li><strong>Within a single site or habitat the median is zero for most
+designs.</strong> For habitat within DOM it is 0 in nine designs and 40
+to 117.5 in the three unfiltered two-root designs with two or more
+PCRs.</li>
+</ul>
+<p>A test that returns nothing or most of the genera, depending on the
+draw, is not behaving as a genus-by-genus test. The rclr transform
+centres every plant on its own average, so anything that shifts a whole
+plant, such as its read depth or its number of OTUs, moves all of its
+genera together; that would produce exactly this pattern, although it
+has not been tested directly here. This test should not be used for
+genus-level inference on data like these. Section 17 gives an
+alternative that holds its error rate.</p>
+<hr />
+<h2
+id="habitat-effects-on-genera-when-pcrs-are-tagged-the-usual-joint-model-against-a-correctly-nested-one">17.
+Habitat effects on genera when PCRs are tagged: the usual joint model
+against a correctly nested one</h2>
+<p><em>All 60 plants, native read depth.</em></p>
+<h3 id="what-was-run-1">What was run</h3>
+<ul>
+<li><strong>Data.</strong> All 60 plants, native read depth, six
+bioinformatic variants (three DADA2 pooling options, each with and
+without the soil samples in the run). Seven designs that keep PCR-level
+rows: 2 roots x 4, 3, 2 or 1 PCR each, and 1 root x 4, 3 or 2 PCRs. The
+full design (2 roots x 4 PCRs) has no random element, so it is fitted
+once per variant; every other design is fitted on its point estimate and
+20 random draws per variant. In total 1,398 datasets-by-tag-use
+combinations with the real habitat labels and 780 with shuffled labels,
+each fitted with both models (4,356 fits, none failed).</li>
+<li><strong>PCR tags used or not used.</strong> The same libraries
+analysed two ways: one row per PCR (tags used), or the PCR rows summed
+within each root library (tags not used), which is what an untagged
+library gives.</li>
+<li><strong>Joint model.</strong> The GLLVM as it is commonly specified:
+all genera in one negative binomial model, habitat as predictor, one
+latent variable, read-depth offset, and random effects for plant and
+root within plant. In the gllvm package these random effects are one
+value per plant and per root shared by all genera.</li>
+<li><strong>Per-genus model.</strong> The same negative binomial model
+fitted to one genus at a time, so that the plant and root-within-plant
+effects are estimated for each genus. This is the analysis in which PCR
+is nested in root within plant for each genus’s habitat test. It has no
+latent variable, so it is not a joint model.</li>
+<li><strong>Which contrasts are tested.</strong> The 100 most abundant
+genera are modelled. A genus is tested for a habitat contrast (paramo
+against forest, subparamo against forest) only if it occurs in at least
+3 plants in each of the two habitats. In the full design of one variant
+(DADA2 without pooling), half of these 100 genera occur in 16 or fewer
+of the 60 plants and 22 are missing from at least one habitat. Between
+44.5 and 68 genera are tested per contrast (medians, by design).
+Significance is at 0.05 after Benjamini-Hochberg correction within a fit
+and contrast.</li>
+<li><strong>Null check.</strong> For every design and variant, the
+habitat labels were shuffled among whole plants 10 times (each plant
+keeps all its rows) and both models refitted. No habitat effect exists
+in those data, so about 5% of tests should have p below 0.05, and the
+genera called significant are what that design, model and tag use
+produce by chance.</li>
+</ul>
+<h3
+id="result-1.-only-the-per-genus-model-with-tags-used-holds-its-error-rate">Result
+1. Only the per-genus model with tags used holds its error rate</h3>
+<p>Share of tests with p below 0.05 when habitat labels are shuffled
+(expected 0.05; 60 shuffles and 6,716 to 9,366 tests per cell):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Joint, tags used</th>
+<th>Joint, tags not used</th>
+<th>Per genus, tags used</th>
+<th>Per genus, tags not used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots x 4 PCRs each</td>
+<td>0.442</td>
+<td>0.254</td>
+<td>0.051</td>
+<td>0.097</td>
+</tr>
+<tr>
+<td>2 roots x 3 PCRs each</td>
+<td>0.410</td>
+<td>0.243</td>
+<td>0.058</td>
+<td>0.096</td>
+</tr>
+<tr>
+<td>2 roots x 2 PCRs each</td>
+<td>0.336</td>
+<td>0.231</td>
+<td>0.080</td>
+<td>0.094</td>
+</tr>
+<tr>
+<td>2 roots x 1 PCR each</td>
+<td>0.195</td>
+<td>(same rows)</td>
+<td>0.089</td>
+<td>(same rows)</td>
+</tr>
+<tr>
+<td>1 root x 4 PCRs</td>
+<td>0.376</td>
+<td>0.163</td>
+<td>0.039</td>
+<td>0.234</td>
+</tr>
+<tr>
+<td>1 root x 3 PCRs</td>
+<td>0.326</td>
+<td>0.158</td>
+<td>0.041</td>
+<td>0.218</td>
+</tr>
+<tr>
+<td>1 root x 2 PCRs</td>
+<td>0.246</td>
+<td>0.140</td>
+<td>0.046</td>
+<td>0.195</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The joint model is badly miscalibrated everywhere, and worst where
+there are most PCR rows: 44% of null tests are significant in the full
+design with tags used. Its plant and root effects do not protect the
+genus-level tests, because they are shared across genera; each PCR is
+treated as close to an independent observation of habitat.</li>
+<li>The per-genus model with tags used is at or near 5% whenever each
+root has at least 3 PCR rows (0.039 to 0.058), and somewhat above it
+with 2 or 1 PCR per root on two roots (0.080 and 0.089).</li>
+<li>Without tags the per-genus model is about double the nominal rate
+with two roots (0.094 to 0.097) and four times with one root (0.195 to
+0.234). With one root and no tags there is a single row per plant and no
+random effect can be fitted. An independent check with a standard
+negative binomial regression (MASS::glm.nb, one root per plant, 40
+shuffles, one variant) gave 0.294 among the fits that converged (11% did
+not), so this is a property of the negative binomial test on one sparse
+row per plant, not of the fitting code. A quasi-Poisson t-test on the
+same rows gave 0.077.</li>
+</ul>
+<h3
+id="result-2.-most-of-what-the-joint-model-calls-significant-is-what-it-produces-with-no-habitat-effect">Result
+2. Most of what the joint model calls significant is what it produces
+with no habitat effect</h3>
+<p>Median number of genera called significant per habitat contrast:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>PCR tags</th>
+<th>Joint: real labels</th>
+<th>Joint: shuffled</th>
+<th>Per genus: real labels</th>
+<th>Per genus: shuffled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots x 4 PCRs each</td>
+<td>used</td>
+<td>35</td>
+<td>27</td>
+<td>10.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 roots x 4 PCRs each</td>
+<td>not used</td>
+<td>24</td>
+<td>9</td>
+<td>15</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2 roots x 3 PCRs each</td>
+<td>used</td>
+<td>32</td>
+<td>23</td>
+<td>11</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 roots x 3 PCRs each</td>
+<td>not used</td>
+<td>21</td>
+<td>8</td>
+<td>15</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 roots x 2 PCRs each</td>
+<td>used</td>
+<td>23</td>
+<td>14</td>
+<td>11</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 roots x 2 PCRs each</td>
+<td>not used</td>
+<td>16</td>
+<td>6</td>
+<td>12</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 roots x 1 PCR each</td>
+<td>used</td>
+<td>10.5</td>
+<td>3</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1 root x 4 PCRs</td>
+<td>used</td>
+<td>24</td>
+<td>16</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 root x 4 PCRs</td>
+<td>not used</td>
+<td>12</td>
+<td>1</td>
+<td>18</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1 root x 3 PCRs</td>
+<td>used</td>
+<td>19</td>
+<td>10</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 root x 3 PCRs</td>
+<td>not used</td>
+<td>9</td>
+<td>1</td>
+<td>14</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1 root x 2 PCRs</td>
+<td>used</td>
+<td>11</td>
+<td>5</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 root x 2 PCRs</td>
+<td>not used</td>
+<td>6</td>
+<td>1</td>
+<td>8.5</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In the full design with tags used the joint model calls 35 genera
+significant per contrast with the real labels and 27 with shuffled
+labels. The per-genus model calls 10.5 and 1.</li>
+<li>On identical data the per-genus standard errors are about twice the
+joint model’s with tags used (median ratio 1.99 in the full design) and
+the joint model has a median of 22 significant genera that the per-genus
+model does not.</li>
+<li>In the joint model the number of significant genera follows the
+number of rows, with real and with shuffled labels alike. That is the
+signature of pseudo-replication, and it means tagging PCRs makes this
+model worse, not better.</li>
+</ul>
+<h3
+id="result-3.-with-the-correctly-nested-model-the-second-root-matters-more-than-the-number-of-pcrs">Result
+3. With the correctly nested model, the second root matters more than
+the number of PCRs</h3>
+<p>Per-genus model, tags used, compared with the same model on the full
+design (medians over fits and both contrasts; the full design has a
+median of 10 to 10.5 significant genera per contrast):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Design</th>
+<th>Genera tested</th>
+<th>Significant</th>
+<th>Of the full design’s significant genera, recovered</th>
+<th>Significant but not in the full design</th>
+<th>Standard error relative to full design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots x 4 PCRs each</td>
+<td>64.5</td>
+<td>10.5</td>
+<td>10.5</td>
+<td>0</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots x 3 PCRs each</td>
+<td>62</td>
+<td>11</td>
+<td>9</td>
+<td>1</td>
+<td>1.03</td>
+</tr>
+<tr>
+<td>2 roots x 2 PCRs each</td>
+<td>59</td>
+<td>11</td>
+<td>7</td>
+<td>3</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>2 roots x 1 PCR each</td>
+<td>51</td>
+<td>7</td>
+<td>3.5</td>
+<td>3</td>
+<td>1.19</td>
+</tr>
+<tr>
+<td>1 root x 4 PCRs</td>
+<td>54</td>
+<td>5</td>
+<td>4</td>
+<td>0</td>
+<td>1.27</td>
+</tr>
+<tr>
+<td>1 root x 3 PCRs</td>
+<td>51</td>
+<td>5</td>
+<td>4</td>
+<td>0</td>
+<td>1.34</td>
+</tr>
+<tr>
+<td>1 root x 2 PCRs</td>
+<td>44.5</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>1.39</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Dropping the second root halves the number of significant genera
+(10.5 to 5) and recovers 4 of the full design’s 10, whatever the number
+of PCRs on the remaining root.</li>
+<li>With two roots, going from 4 to 2 PCRs per root keeps the count (11)
+but changes which genera are called: 7 of the full design’s are
+recovered and 3 are new. One PCR per root loses about a third of the
+count and recovers 3.5.</li>
+<li>Fewer PCRs and fewer roots also reduce how many genera can be tested
+at all (64.5 down to 44.5), because fewer genera reach 3 plants per
+habitat.</li>
+<li>Where a full-design significant genus is also tested in a reduced
+design, the direction of the effect agrees (median sign agreement 1.0 in
+every design).</li>
+</ul>
+<h3 id="what-this-means-for-the-design-questions">What this means for
+the design questions</h3>
+<ul>
+<li><strong>PCR tags are only useful for genus-level habitat tests if
+the model nests PCR in root within plant for each genus.</strong> Used
+that way, with at least 3 PCRs per root, the tests hold their stated
+error rate. Used in the commonly specified joint model, tags inflate
+false positives.</li>
+<li><strong>Without tags the same per-genus analysis is less
+trustworthy</strong> (about 10% false positives with two roots, about
+20% with one), and it calls more genera significant than the tagged
+analysis does (15 against 10.5 in the full design), so part of that
+difference is likely to be false positives.</li>
+<li><strong>A second root buys more than extra PCRs</strong> for
+detecting habitat-associated genera, as it does for most other analyses
+in this synthesis.</li>
+</ul>
+<h3 id="limits">Limits</h3>
+<ul>
+<li>The per-genus model is not a GLLVM: it has no latent variables and
+tests each genus on its own. Putting genus-specific plant and root
+effects into gllvm itself was tried and was not feasible (it estimates
+one variance per plant rather than per genus, and, in a test on 10
+genera with plant and root terms, had not finished after 9
+minutes).</li>
+<li>The threshold of 3 plants per habitat was set from shuffled-label
+fits of a single variant, where it brought the false-positive rate from
+0.11 to 0.047. The rates reported above come from all six variants and
+all designs.</li>
+<li>The number of significant genera in the full design varies widely
+among the six bioinformatic variants (3 to 20 per contrast, per-genus
+model, tags used). The medians above hide that.</li>
+<li>The shuffle check treats plants as exchangeable. Plants are grouped
+in sites, and forest and paramo do not occur at every site, so a habitat
+effect with the real labels cannot be fully separated from a site effect
+by any of these models.</li>
+<li>Wald tests are used throughout. The remaining excess in the
+per-genus model with 1 or 2 PCRs per root (0.080 to 0.089) has not been
+investigated further.</li>
+</ul>
+<p><em>Source: <code>Monte_Carlo_gllvm_realreads_v3.R</code>, outputs in
+<code>Processed_data/MonteCarlo_realreads_v1/gllvm_v3/</code>
+(<code>gllvm_real_vs_shuffled.csv</code>,
+<code>gllvm_null_check.csv</code>, <code>gllvm_vs_reference.csv</code>,
+<code>gllvm_joint_vs_per_genus.csv</code>).</em></p>
+<hr />
+<h2 id="synthesis-answers-to-the-design-questions">18. Synthesis:
+answers to the design questions</h2>
+<p><strong>How many plants per location?</strong> This is the decision
+that matters most for community-level questions. Three plants per
+location were enough for every design to detect habitat, elevation and
+site effects in at least 96% of datasets under rarefied Bray-Curtis; two
+were enough in 55 to 87%; one was not enough for habitat at all. No
+amount of root or PCR replication compensates for too few plants. With
+five plants per location the same holds within a single habitat or site
+(Section 16).</p>
+<p><strong>One root or two per plant?</strong> Two. The second root
+raises detection by about 20 percentage points when plants are few (two
+per location), raises habitat R² slightly (0.057 to 0.062), raises the
+diversity of common OTUs by 40 to 50%, roughly doubles the number of
+genera with a detectable habitat effect in the correctly nested model (5
+to 10.5), and removes the plants lost to a failed PCR. Four fifths of a
+plant’s OTUs are found in only one of its two roots.</p>
+<p><strong>How many PCRs per root?</strong> It depends on what will be
+analysed. PCR-to-PCR variation is large in which OTUs are detected (56%
+of a root’s OTUs turn up in one of its four PCRs) and small in where the
+reads go (those OTUs hold about 2% of the reads; Section 8).</p>
+<ul>
+<li><em>Abundance-weighted community tests</em> (PERMANOVA, conditioned
+ordination and Mantel tests on rarefied Bray-Curtis; q1 and q2): the
+number of PCRs makes almost no difference. At most 7 percentage points
+in detection with two plants per location, and no change in R² to three
+decimals.</li>
+<li><em>Anything that counts or lists OTUs or taxa</em>: it matters. At
+equal depth OTUs per plant rise from 85 to 111 from one to four PCRs on
+one root. Indicator lists overlap more with the full design’s as PCRs
+are added. In the nested per-genus model with two roots, 9 of the full
+design’s 10.5 habitat-associated genera are recovered with three PCRs
+per root, 7 with two and 3.5 with one.</li>
+<li><em>Robustness</em>: one root × one PCR is the only unfiltered
+design that loses plants outright to a failed PCR. Two PCRs per root is
+the minimum at which no plant falls below 100 reads.</li>
+<li><em>Modelling PCRs as replicates</em>: the nested per-genus model
+holds its error rate with three or four PCRs per root and is somewhat
+liberal with one or two.</li>
+<li><em>Not tested</em>: community tests on a presence/absence distance,
+where PCRs within roots carry 14% of the variation instead of 4%.</li>
+</ul>
+<p><strong>Are PCR tags worth having?</strong> A tagged and an untagged
+study of the same design have the same reads per plant, so tags cannot
+change any test run on plant-level data; they matter only where an
+analysis uses them. Not for occurrence filters: they remove 56 to 83% of
+OTUs, lose plants, and change nothing in community tests under rarefied
+Bray-Curtis. Yes for genus-level tests, but only with a model that nests
+PCR in root within plant for each genus; the commonly specified joint
+GLLVM is made worse by tags (Section 17). Tags are also the only way to
+measure PCR-to-PCR variation in a study (Section 8).</p>
+<p><strong>Which distance?</strong> On these data rarefied Bray-Curtis
+gave the same answer across designs, depths and bioinformatic variants,
+and rclr did not. rclr results changed with read depth, with DADA2
+pooling, with filtering and with singleton removal. Any conclusion about
+design drawn under rclr here is partly a conclusion about rclr.</p>
+<p><strong>Does read depth matter?</strong> Not for community tests
+under rarefied Bray-Curtis: 4,000 reads per plant gave the same
+detection and the same R² as 19,000 to 178,000. It matters for richness,
+for the number of indicator OTUs and for anything computed under
+rclr.</p>
+<hr />
+<h2 id="recommendations">19. Recommendations</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Recommendation</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plants per location</td>
+<td>At least 3; more if the expected contrast is weaker than habitat
+here</td>
+<td>Section 2</td>
+</tr>
+<tr>
+<td>Roots per plant</td>
+<td>2</td>
+<td>Sections 2, 6, 8, 17</td>
+</tr>
+<tr>
+<td>PCRs per root</td>
+<td>2 as a minimum for community comparisons; 3 if PCRs will be modelled
+as replicates; as many as affordable if the aim is a list of OTUs or
+taxa</td>
+<td>Sections 2, 6, 8, 10, 17</td>
+</tr>
+<tr>
+<td>Tagging PCRs</td>
+<td>Only if a nested per-genus analysis is planned</td>
+<td>Sections 6, 10, 17</td>
+</tr>
+<tr>
+<td>Occurrence filters</td>
+<td>Do not use for community-level analysis</td>
+<td>Sections 1, 6, 10</td>
+</tr>
+<tr>
+<td>Distance for community tests</td>
+<td>Rarefied Bray-Curtis as primary; report rclr only with an
+equal-depth check</td>
+<td>Sections 1, 3, 5, 12</td>
+</tr>
+<tr>
+<td>Richness</td>
+<td>Compare only at equal depth; do not use asymptotic estimates as
+totals</td>
+<td>Section 6</td>
+</tr>
+<tr>
+<td>Indicator OTUs</td>
+<td>Correct for multiple testing before reporting lists</td>
+<td>Section 7</td>
+</tr>
+<tr>
+<td>Genus-level habitat tests</td>
+<td>Per-genus model with plant and root-within-plant effects; test a
+genus only where it occurs in at least 3 plants per habitat. Not a rank
+test on rclr-transformed abundances, and not the joint GLLVM with shared
+plant and root effects</td>
+<td>Sections 16, 17</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="open-issues">20. Open issues</h2>
+<ul>
+<li><strong>Why rclr behaves this way</strong> has not been tested
+directly. The evidence (dependence on reads per plant, on roots at equal
+depth, on DADA2 pooling; very low NMDS stress) points to read depth and
+OTU number per plant driving the distances, but a direct test, such as
+regressing the first rclr axis on reads and richness, has not been
+done.</li>
+<li><strong>The centroid model and the order-level regressions</strong>
+(Sections 13 and 15) do not reproduce the paper’s significance. Both
+need checking against the paper’s code.</li>
+<li><strong>Indicator OTUs</strong> need a multiple-testing correction
+before the counts mean anything.</li>
+<li><strong>Site and habitat are partly confounded</strong> (forest and
+paramo do not occur at every site). Habitat effects in every section are
+tested with plants as independent units.</li>
+<li><strong>4,000 reads per plant</strong> is the only equal-depth
+control. It was chosen so that almost every design could supply it; a
+second, higher depth would show whether the equal-depth results
+hold.</li>
+<li><strong>The per-genus model</strong> leaves a false-positive rate of
+0.08 to 0.09 with one or two PCRs per root, not yet investigated.</li>
+<li><strong>No community test uses a presence/absence distance.</strong>
+PCRs within roots carry 14% of the presence/absence variation among PCRs
+against 4% of the abundance-weighted variation (Section 8), so a
+presence/absence test is where the number of PCRs would be expected to
+matter most. The turnover and nestedness components of Sørensen
+dissimilarity were calculated for every simulated dataset but have not
+been summarised.</li>
+<li><strong>The PCR-level tables of Section 8</strong> come from the
+variant without pooling only.</li>
+</ul>
+<!-- Injected via: pandoc --include-after-body after.html -->
+<div id="zoom-overlay"><img alt="enlarged figure" /></div>
+<script>
+(function(){
+  // click-to-zoom for every figure image
+  var ov=document.getElementById('zoom-overlay');
+  var ovImg=ov.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function(im){
+    im.addEventListener('click',function(){
+      ovImg.src=im.currentSrc||im.src; ov.classList.add('open');
+    });
+  });
+  ov.addEventListener('click',function(){ov.classList.remove('open');ovImg.src='';});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ov.classList.remove('open');ovImg.src='';}
+  });
+
+  // scroll-spy: highlight the current section in the TOC
+  var links=Array.prototype.slice.call(document.querySelectorAll('#TOC a[href^="#"]'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};
+  links.forEach(function(a){
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    var t=document.getElementById(id);
+    if(t)map[id]=a;
+  });
+  var visible=new Set();
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting)visible.add(en.target.id);
+      else visible.delete(en.target.id);
+    });
+    links.forEach(function(a){a.classList.remove('toc-active');});
+    var first=null,top=Infinity;
+    visible.forEach(function(id){
+      var r=document.getElementById(id).getBoundingClientRect().top;
+      if(r<top){top=r;first=id;}
+    });
+    if(first&&map[first])map[first].classList.add('toc-active');
+  },{rootMargin:'0px 0px -75% 0px',threshold:0});
+  Object.keys(map).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

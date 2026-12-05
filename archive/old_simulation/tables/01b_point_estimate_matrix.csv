@@ -1,0 +1,16 @@
+"rule_label","Habitat composition (PERMANOVA)","Site composition (PERMANOVA)","Elevation gradient (PERMANOVA)","Habitat | site (dbRDA)","Elevation | site (dbRDA)","Habitat dispersion","Mantel: community ~ elevation","Soil vs root (PERMANOVA)"
+"1 root x 1 PCR",1,1,1,1,1,1,0.166666666666667,1
+"2 roots x 1 PCR each",1,1,1,1,1,1,1,1
+"1 root x 2 PCRs (>=2/2 filter)",1,1,1,1,1,0.833333333333333,0,1
+"2 roots x 1 PCR each (both-roots filter)",0.833333333333333,1,1,0.666666666666667,0.666666666666667,1,0.166666666666667,1
+"2 roots x 4 PCRs (>=2/4 within-root)",1,1,1,1,1,1,0.166666666666667,1
+"2 roots x 4 PCRs (>=2/8 pooled)",1,1,1,1,1,1,0.166666666666667,1
+"2 roots x 4 PCRs (no filter)",1,1,1,1,1,1,1,1
+"2 roots x 2 PCRs each (lab-pooled, 1/root)",1,1,1,1,1,1,0.333333333333333,1
+"2 roots x 3 PCRs each (lab-pooled, 1/root)",1,1,1,1,1,1,0.5,1
+"2 roots x 4 PCRs each (lab-pooled, 1/root)",1,1,1,1,1,1,0.166666666666667,1
+"1 root x 2 PCRs (lab-pooled, 1/plant)",1,1,1,1,1,1,1,1
+"1 root x 3 PCRs (lab-pooled, 1/plant)",1,1,1,0.833333333333333,0.833333333333333,1,0.166666666666667,1
+"1 root x 4 PCRs (lab-pooled, 1/plant)",1,1,1,0.5,0.833333333333333,1,0,1
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)",0.833333333333333,1,1,0.5,0.666666666666667,1,0,1
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)",0.333333333333333,1,1,0.166666666666667,0.333333333333333,1,0,1

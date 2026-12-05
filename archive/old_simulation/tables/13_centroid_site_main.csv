@@ -1,0 +1,91 @@
+"rule_label","pooling","has_soil","family","p_site_detected","median_F","n_iter"
+"1 root x 1 PCR","nopool",FALSE,"rclr",0.07,0.886429488534551,200
+"1 root x 1 PCR","nopool",TRUE,"rclr",0.1,1.14491180659877,200
+"1 root x 1 PCR","pool",FALSE,"rclr",0.095,0.980649311540653,200
+"1 root x 1 PCR","pool",TRUE,"rclr",0.07,1.07837170009411,200
+"1 root x 1 PCR","pspool",FALSE,"rclr",0.13,1.02637160036439,200
+"1 root x 1 PCR","pspool",TRUE,"rclr",0.085,1.04975466787811,200
+"1 root x 2 PCRs (>=2/2 filter)","nopool",FALSE,"rclr",0.07,1.16508525059889,200
+"1 root x 2 PCRs (>=2/2 filter)","nopool",TRUE,"rclr",0.105,1.11407221840948,200
+"1 root x 2 PCRs (>=2/2 filter)","pool",FALSE,"rclr",0.055,0.883569398939328,200
+"1 root x 2 PCRs (>=2/2 filter)","pool",TRUE,"rclr",0.125,1.19250207287878,200
+"1 root x 2 PCRs (>=2/2 filter)","pspool",FALSE,"rclr",0.08,1.01317220193446,200
+"1 root x 2 PCRs (>=2/2 filter)","pspool",TRUE,"rclr",0.105,1.03545233571236,200
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"rclr",0.045,0.874216197060256,200
+"1 root x 2 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"rclr",0.055,0.765347683600195,200
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",FALSE,"rclr",0.07,0.789164033608481,200
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pool",TRUE,"rclr",0.035,0.768771200991858,200
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"rclr",0.065,1.05247753087685,200
+"1 root x 2 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"rclr",0.08,0.888373370640185,200
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"rclr",0.03,0.806509711377652,200
+"1 root x 3 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"rclr",0.035,0.864965374732479,200
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",FALSE,"rclr",0.02,0.796458827975788,200
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pool",TRUE,"rclr",0.01,0.818729448891229,200
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"rclr",0.035,0.789216981809791,200
+"1 root x 3 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"rclr",0.085,0.853136220373492,200
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",FALSE,"rclr",0.08,0.998543484385796,200
+"1 root x 4 PCRs (lab-pooled, 1/plant)","nopool",TRUE,"rclr",0.07,0.941310880840738,200
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",FALSE,"rclr",0.05,0.753448123462461,200
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pool",TRUE,"rclr",0.015,0.778448454830862,200
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",FALSE,"rclr",0.035,0.83836315991716,200
+"1 root x 4 PCRs (lab-pooled, 1/plant)","pspool",TRUE,"rclr",0.05,0.928251142961668,200
+"2 roots x 1 PCR each","nopool",FALSE,"rclr",0.09,1.06236751769503,200
+"2 roots x 1 PCR each","nopool",TRUE,"rclr",0.06,0.989908298079494,200
+"2 roots x 1 PCR each","pool",FALSE,"rclr",0.02,0.851418718359646,200
+"2 roots x 1 PCR each","pool",TRUE,"rclr",0.02,0.775582630071006,200
+"2 roots x 1 PCR each","pspool",FALSE,"rclr",0.085,0.90966662652555,200
+"2 roots x 1 PCR each","pspool",TRUE,"rclr",0.065,0.981716893171325,200
+"2 roots x 1 PCR each (both-roots filter)","nopool",FALSE,"rclr",0.085,0.95862539205623,200
+"2 roots x 1 PCR each (both-roots filter)","nopool",TRUE,"rclr",0.085,1.1549384049518,200
+"2 roots x 1 PCR each (both-roots filter)","pool",FALSE,"rclr",0.075,0.955385262472423,200
+"2 roots x 1 PCR each (both-roots filter)","pool",TRUE,"rclr",0.105,1.19036641590008,200
+"2 roots x 1 PCR each (both-roots filter)","pspool",FALSE,"rclr",0.055,0.898869584067403,200
+"2 roots x 1 PCR each (both-roots filter)","pspool",TRUE,"rclr",0.095,1.05189940681531,200
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"rclr",0.045,0.748966789853244,200
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"rclr",0.025,0.848213384874024,200
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"rclr",0.035,0.631844842824514,200
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"rclr",0.025,0.590760121672038,200
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"rclr",0.055,0.876959932818588,200
+"2 roots x 2 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"rclr",0.025,0.78250033298712,200
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"rclr",0.03,0.834628758733596,200
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"rclr",0.015,0.791286948048676,200
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",FALSE,"rclr",0.04,0.821581611042173,200
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pool",TRUE,"rclr",0.005,0.593614699026742,200
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"rclr",0.04,0.863894704678779,200
+"2 roots x 2 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"rclr",0.01,0.835782546088223,200
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",FALSE,"rclr",0.055,1.0556526558454,200
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","nopool",TRUE,"rclr",0.05,1.06173236052335,200
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",FALSE,"rclr",0.04,0.809232380228263,200
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pool",TRUE,"rclr",0.035,0.877035803297675,200
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",FALSE,"rclr",0.065,0.929801541052691,200
+"2 roots x 3 PCRs each (lab-pooled, 1/plant)","pspool",TRUE,"rclr",0.07,0.963430690879489,200
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"rclr",0.035,0.8140914776003,200
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"rclr",0.025,0.892664638295554,200
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",FALSE,"rclr",0.01,0.820851969079133,200
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pool",TRUE,"rclr",0,0.704788333773845,200
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"rclr",0.01,0.849069237039718,200
+"2 roots x 3 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"rclr",0.05,0.776441223181348,200
+"2 roots x 4 PCRs (no filter)","nopool",FALSE,"rclr",0.01,1.62846978655811,200
+"2 roots x 4 PCRs (no filter)","nopool",TRUE,"rclr",0,1.42520396651001,200
+"2 roots x 4 PCRs (no filter)","pool",FALSE,"rclr",0,1.14620031066797,200
+"2 roots x 4 PCRs (no filter)","pool",TRUE,"rclr",0,0.418420099532216,200
+"2 roots x 4 PCRs (no filter)","pspool",FALSE,"rclr",0.01,1.39872830707077,200
+"2 roots x 4 PCRs (no filter)","pspool",TRUE,"rclr",0,0.846727826949458,200
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",FALSE,"rclr",0.105,0.935932904754956,200
+"2 roots x 4 PCRs (>=2/4 within-root)","nopool",TRUE,"rclr",0.09,1.06082841038728,200
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",FALSE,"rclr",0.055,0.728447529387903,200
+"2 roots x 4 PCRs (>=2/4 within-root)","pool",TRUE,"rclr",0.05,0.820346432758614,200
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",FALSE,"rclr",0.08,0.898850595776867,200
+"2 roots x 4 PCRs (>=2/4 within-root)","pspool",TRUE,"rclr",0.06,0.984885494528009,200
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",FALSE,"rclr",0.075,0.954851893087648,200
+"2 roots x 4 PCRs (>=2/8 pooled)","nopool",TRUE,"rclr",0.075,1.184481035858,200
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",FALSE,"rclr",0.05,0.658290091980262,200
+"2 roots x 4 PCRs (>=2/8 pooled)","pool",TRUE,"rclr",0.03,0.897447018291641,200
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",FALSE,"rclr",0.07,0.876594130680709,200
+"2 roots x 4 PCRs (>=2/8 pooled)","pspool",TRUE,"rclr",0.08,0.96607830651422,200
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",FALSE,"rclr",0.01,0.650427291887399,200
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","nopool",TRUE,"rclr",0.005,0.577276496491813,200
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",FALSE,"rclr",0.01,0.517982582068042,200
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pool",TRUE,"rclr",0,0.501075119451611,200
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",FALSE,"rclr",0.005,0.615162130145544,200
+"2 roots x 4 PCRs each (lab-pooled, 1/root)","pspool",TRUE,"rclr",0,0.514973019957829,200

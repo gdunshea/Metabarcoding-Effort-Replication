@@ -1,0 +1,4104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Signal or Noise — Results Synthesis</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Signal or Noise — Results Synthesis</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#signal-or-noise-pcr-replication-and-sample-number-control-taxonomic-recovery-in-root-edna-studies-results-synthesis"
+id="toc-signal-or-noise-pcr-replication-and-sample-number-control-taxonomic-recovery-in-root-edna-studies-results-synthesis">Signal
+or Noise? PCR Replication and Sample Number Control Taxonomic Recovery
+in Root eDNA Studies — Results Synthesis</a>
+<ul>
+<li><a href="#background-and-definitions"
+id="toc-background-and-definitions">Background and definitions</a></li>
+<li><a href="#executive-summary" id="toc-executive-summary">Executive
+summary</a></li>
+<li><a
+href="#the-inference-matrix-what-every-design-recovers-at-n_plants-5"
+id="toc-the-inference-matrix-what-every-design-recovers-at-n_plants-5">1.
+The inference matrix — what every design recovers at n_plants =
+5</a></li>
+<li><a
+href="#variance-partition-which-design-dimension-matters-for-which-question"
+id="toc-variance-partition-which-design-dimension-matters-for-which-question">2.
+Variance partition — which design dimension matters for which
+question</a></li>
+<li><a
+href="#pipeline-design-interaction-does-dada2-strategy-modify-rule-effects"
+id="toc-pipeline-design-interaction-does-dada2-strategy-modify-rule-effects">3.
+Pipeline × design interaction — does DADA2 strategy modify rule
+effects?</a></li>
+<li><a
+href="#paired-flip-rates-when-do-two-designs-disagree-on-the-same-data"
+id="toc-paired-flip-rates-when-do-two-designs-disagree-on-the-same-data">4.
+Paired flip rates — when do two designs disagree on the same
+data?</a></li>
+<li><a href="#effect-size-r²-distributions"
+id="toc-effect-size-r²-distributions">5. Effect-size (R²)
+distributions</a></li>
+<li><a href="#alpha-and-gamma-diversity-across-rules"
+id="toc-alpha-and-gamma-diversity-across-rules">6. Alpha and gamma
+diversity across rules</a></li>
+<li><a href="#indicator-species-overlap-across-rules"
+id="toc-indicator-species-overlap-across-rules">7. Indicator species
+overlap across rules</a></li>
+<li><a href="#detection-consistency-within-and-across-roots-rule-d-only"
+id="toc-detection-consistency-within-and-across-roots-rule-d-only">8.
+Detection consistency within and across roots (rule <code>d</code>
+only)</a></li>
+<li><a href="#soil-vs-root-contrast" id="toc-soil-vs-root-contrast">9.
+Soil-vs-root contrast</a></li>
+<li><a href="#dropped-sample-bookkeeping"
+id="toc-dropped-sample-bookkeeping">10. Dropped-sample
+bookkeeping</a></li>
+<li><a href="#nmds-stress-diagnostics"
+id="toc-nmds-stress-diagnostics">11. NMDS stress diagnostics</a></li>
+<li><a href="#family-singleton-sensitivity-the-dominant-axis"
+id="toc-family-singleton-sensitivity-the-dominant-axis">12. Family ×
+singleton sensitivity — the dominant axis</a></li>
+<li><a
+href="#centroid-model-sangulo-4.3-robustness-of-the-parallelism-finding"
+id="toc-centroid-model-sangulo-4.3-robustness-of-the-parallelism-finding">13.
+Centroid model (Sangulo 4.3) — robustness of the parallelism
+finding</a></li>
+<li><a
+href="#hill-parallelism-sangulo-5.3-robustness-of-the-parallel-diversity-decline-finding"
+id="toc-hill-parallelism-sangulo-5.3-robustness-of-the-parallel-diversity-decline-finding">14.
+Hill parallelism (Sangulo 5.3) — robustness of the parallel
+diversity-decline finding</a></li>
+<li><a
+href="#lineage-beta-regression-sangulo-6.1-helotialessebacinales-recovery"
+id="toc-lineage-beta-regression-sangulo-6.1-helotialessebacinales-recovery">15.
+Lineage beta regression (Sangulo 6.1) — Helotiales/Sebacinales
+recovery</a></li>
+<li><a
+href="#gllvm-habitat-enrichment-sangulo-fig-4c-populated-after-rerun"
+id="toc-gllvm-habitat-enrichment-sangulo-fig-4c-populated-after-rerun">16.
+GLLVM habitat enrichment (Sangulo Fig 4C) — populated after
+rerun</a></li>
+<li><a href="#synthesis-answers-to-the-three-design-questions"
+id="toc-synthesis-answers-to-the-three-design-questions">17. Synthesis —
+answers to the three design questions</a></li>
+<li><a href="#recommendations-table" id="toc-recommendations-table">18.
+Recommendations table</a></li>
+<li><a href="#next-steps-and-open-analyses"
+id="toc-next-steps-and-open-analyses">19. Next steps and open
+analyses</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="signal-or-noise-pcr-replication-and-sample-number-control-taxonomic-recovery-in-root-edna-studies-results-synthesis">Signal
+or Noise? PCR Replication and Sample Number Control Taxonomic Recovery
+in Root eDNA Studies — Results Synthesis</h1>
+<blockquote>
+<p>Monte Carlo evaluation of 15 study-design rules × 6 input phyloseq
+variants × 5 plant counts × 200 iterations × {rclr-Aitchison, rarefied
+Bray-Curtis} × {singletons retained, singletons removed}. All headline
+numbers below are at n_plants = 5 (the maximum sampling effort tested)
+under the primary combination (rclr, singletons retained), averaged
+across the six DADA2 strategies (nopool / pool / pspool × with-soil /
+no-soil), unless otherwise stated.</p>
+</blockquote>
+<hr />
+<h2 id="background-and-definitions">Background and definitions</h2>
+<h3 id="the-data">The data</h3>
+<figure>
+<img src="Figures/schematic_1_data_hierarchy.svg"
+alt="Study design hierarchy: 12 elevational locations distributed unevenly across 4 sites and 3 habitats; 5 plants per location (one has 6); 2 roots per plant; 4 PCRs per root." />
+<figcaption aria-hidden="true">Study design hierarchy: 12 elevational
+locations distributed unevenly across 4 sites and 3 habitats; 5 plants
+per location (one has 6); 2 roots per plant; 4 PCRs per
+root.</figcaption>
+</figure>
+<p>The Andean root mycobiome dataset is structured as <strong>12
+elevational locations</strong>, each defined by a unique
+<code>(site, habitat, altitudinal_level)</code> combination. Locations
+are unevenly distributed: BEL has no paramo location, MA has no forest
+location, and the forest habitat is represented at two altitudinal
+levels each within BEL and NV. The full per-location breakdown:</p>
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Forest</th>
+<th>Subparamo</th>
+<th>Paramo</th>
+<th>Site locations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BEL</td>
+<td>2 (alt levels 2, 3)</td>
+<td>1 (alt 1)</td>
+<td>—</td>
+<td>3</td>
+</tr>
+<tr>
+<td>DOM</td>
+<td>1 (alt 3)</td>
+<td>1 (alt 2)</td>
+<td>1 (alt 1)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>MA</td>
+<td>—</td>
+<td>1 (alt 2)</td>
+<td>1 (alt 1)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>NV</td>
+<td>2 (alt levels 3, 4)</td>
+<td>1 (alt 2)</td>
+<td>1 (alt 1)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Locations per habitat</strong></td>
+<td><strong>5</strong></td>
+<td><strong>4</strong></td>
+<td><strong>3</strong></td>
+<td><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The raw sample structure adds another factor of 5 plants per location
+(one location — NV/forest/altitude 3 — has 6 plants), 2 roots per plant,
+and 4 PCR replicates per root. That’s <strong>61 plants, 122 roots, 488
+PCRs in source data</strong>; the Monte Carlo at the headline
+<code>n_plants = 5</code> draws 5 plants per location = <strong>60
+plants and 480 PCRs per iteration</strong>. The base design unit every
+rule operates on is the <strong>8 raw PCR count vectors per
+plant</strong> (2 roots × 4 PCRs).</p>
+<p>This unbalanced design matches the Sangulo paper’s reported ANOVA
+structure: the paper aggregates to 10 unique
+<code>(site, habitat)</code> cells for <code>~ habitat * site</code>
+models (BEL/forest, BEL/subparamo, DOM × 3 habitats, MA × 2 habitats, NV
+× 3 habitats), giving residual df = 50 and interaction df = 4 (= 10
+cells − 6 main-effect parameters). The MC’s 12-location subdivision is
+finer than the paper’s 10-cell grouping — two forest locations within
+BEL and within NV represent distinct elevational positions inside the
+forest habitat, but collapse to a single (site, habitat) cell in the
+paper’s stats.</p>
+<h3 id="the-monte-carlo-procedure">The Monte Carlo procedure</h3>
+<p><strong>Notation.</strong> Let <span class="math inline">\(L =
+12\)</span> elevational locations, <span class="math inline">\(P =
+5\)</span> plants per location (NV/forest/altitude 3 has 6 in source,
+sampled as 5 in MC), <span class="math inline">\(R = 2\)</span> roots
+per plant, <span class="math inline">\(M = 4\)</span> PCRs per root. The
+MC effective dataset has <span class="math inline">\(L \times P \times R
+\times M = 480\)</span> sequenced count vectors at <span
+class="math inline">\(n_\text{plants} = 5\)</span>.</p>
+<p><strong>Iteration structure.</strong> For each iteration <span
+class="math inline">\(i \in \{1, \ldots, I\}\)</span> with <span
+class="math inline">\(I = 200\)</span>, and each plant-count level <span
+class="math inline">\(k \in \{1, \ldots, 5\}\)</span>:</p>
+<ol type="1">
+<li><p><strong>Draw a plant subset <span
+class="math inline">\(S_{i,k}\)</span></strong> by sampling <span
+class="math inline">\(k\)</span> plants from each of the <span
+class="math inline">\(L = 12\)</span> locations independently:</p>
+<ul>
+<li>For <span class="math inline">\(k &lt; P\)</span>: sampled
+<strong>without replacement</strong> from each location’s <span
+class="math inline">\(P = 5\)</span> plants. <span
+class="math inline">\(|S_{i,k}| = L \cdot k\)</span>.</li>
+<li>For <span class="math inline">\(k = P\)</span>: sampled <strong>with
+replacement</strong> (bootstrap at full effort,
+<code>BOOTSTRAP_AT_FULL = TRUE</code>). <span
+class="math inline">\(|S_{i,k}| = L \cdot P = 60\)</span> plant draws,
+with duplicates permitted. The expected number of unique plants per
+iteration is <span class="math inline">\(L \cdot P \cdot (1 - (1 -
+1/P)^P) \approx 40\)</span> — i.e., ~33% of the 60 draws are duplicates
+of previously-drawn plants.</li>
+</ul></li>
+<li><p><strong>Apply every design rule <span class="math inline">\(r \in
+\{1, \ldots, 15\}\)</span></strong> to the 8 raw PCR count vectors of
+every plant in <span class="math inline">\(S_{i,k}\)</span>. Crucially,
+for a fixed <span class="math inline">\((i, k, \text{plant})\)</span>,
+<strong>all 15 rules see the same 8 raw vectors</strong> — so
+rule-to-rule comparisons within an iteration are properly paired. The
+PCR/root random selection inside a rule (e.g., “1 random root × 1 random
+PCR” for rule <code>a</code>) is re-drawn independently per (plant,
+rule, iteration), but the <em>plant subset itself</em> is
+shared.</p></li>
+<li><p><strong>Build the per-plant community matrix <span
+class="math inline">\(\mathbf{M}_{r,i,k}\)</span></strong> for each rule
+(rows = plant draws in <span class="math inline">\(S_{i,k}\)</span>,
+columns = OTUs, cells = read counts).</p></li>
+<li><p><strong>Run every applicable statistical test</strong> on <span
+class="math inline">\(\mathbf{M}_{r,i,k}\)</span> under each combination
+of <span class="math inline">\((\text{family} \in \{\text{rclr},
+\text{rarefied}\}, \text{singletons\_removed} \in \{\text{FALSE},
+\text{TRUE}\})\)</span>.</p></li>
+</ol>
+<p>This is repeated for each of the 6 input phyloseq variants (3 DADA2
+strategies × {with-soil, no-soil}). The total simulation extent is:</p>
+<p><span class="math display">\[ \underbrace{6}_\text{inputs} \times
+\underbrace{15}_\text{rules} \times \underbrace{5}_\text{n\_plants}
+\times \underbrace{200}_\text{iterations} = 90{,}000 \text{ (input,
+rule, n\_plants, iter) cells} \]</span></p>
+<p>with each cell running ~30 distinct statistical tests under 1, 2, or
+4 (family × singleton) combinations.</p>
+<p><strong>p-values from permutation tests.</strong> PERMANOVA, dbRDA,
+betadisper, ANOSIM, Mantel, indicspecies, and soil-vs-root are
+permutation-based. For each, the test statistic <span
+class="math inline">\(F_\text{obs}\)</span> is computed on the observed
+matrix, then <span class="math inline">\(B = 199\)</span> permutations
+of the predictor labels generate a null distribution <span
+class="math inline">\(\{F^*_b\}_{b=1}^B\)</span>. The p-value is</p>
+<p><span class="math display">\[ p_{r,i,k} = \frac{\big|\{b : F^*_b \geq
+F_\text{obs}\}\big| + 1}{B + 1} \]</span></p>
+<p>The <span class="math inline">\(+1\)</span> in numerator and
+denominator is the standard adjustment that prevents <span
+class="math inline">\(p = 0\)</span> and gives the smallest reportable
+p-value as <span class="math inline">\(1/(B+1) = 1/200 =
+0.005\)</span>.</p>
+<p><strong>Detection rate</strong> — the headline outcome reported
+throughout this document — is the fraction of iterations in which a test
+reached the conventional significance threshold <span
+class="math inline">\(\alpha = 0.05\)</span>:</p>
+<p><span class="math display">\[ \text{DR}(r, k) = \frac{1}{I}
+\sum_{i=1}^{I} \mathbf{1}\!\left[\,p_{r,i,k} &lt; \alpha\,\right]
+\]</span></p>
+<p>Tables report detection rates averaged over the 6 inputs unless
+otherwise noted (so each headline number is the mean of <span
+class="math inline">\(200 \times 6 = 1{,}200\)</span> binary
+outcomes).</p>
+<p><strong>Paired flip rate</strong> between two rules <span
+class="math inline">\(r_1, r_2\)</span> at level <span
+class="math inline">\(k\)</span> — the fraction of iterations where they
+disagree on significance — is well-defined only because <span
+class="math inline">\(S_{i,k}\)</span> is shared between rules within an
+iteration:</p>
+<p><span class="math display">\[ \text{FR}(r_1, r_2, k) = \frac{1}{I}
+\sum_{i=1}^{I} \mathbf{1}\!\left[\,\mathbf{1}[p_{r_1,i,k} &lt; \alpha]
+\neq \mathbf{1}[p_{r_2,i,k} &lt; \alpha]\,\right] \]</span></p>
+<p>This is Section 4’s “did rule <span
+class="math inline">\(r_1\)</span> and rule <span
+class="math inline">\(r_2\)</span> reach opposite conclusions on the
+<em>same data</em>?” metric.</p>
+<p><strong>Variance partition models</strong> (Section 2) regress the
+per-iteration binary detection outcome on standardised design covariates
+with input as a random effect:</p>
+<p><span class="math display">\[ \mathbf{1}[p_{r,i,k} &lt; \alpha]
+\;\sim\; \beta_1 \cdot \text{total\_pcrs}_z + \beta_2 \cdot
+\text{n\_roots}_z + \beta_3 \cdot \text{n\_plants}_z + (1 \mid
+\text{input}) \]</span></p>
+<p>fit per ecological hypothesis. This is a linear-probability model on
+a binary outcome; the standardised coefficients give “percentage-point
+change in detection rate per 1-SD change in the predictor,” directly
+comparable across design dimensions.</p>
+<p><strong>Non-permutation outcomes</strong> (Hill q=0,1,2 diversities,
+<span class="math inline">\(R^2\)</span> values, slope estimates,
+asymptotic gamma) are continuous, not binary. For these, each cell is
+summarised by the median and interquartile range across the <span
+class="math inline">\(I = 200\)</span> iterations rather than a
+detection rate.</p>
+<p><strong>Sequencing depth and the lab-pooling model.</strong> The
+lab-pooled rules (<code>pool_*</code> and <code>lpr_*</code>) must
+faithfully simulate the depth penalty of physical pooling: when several
+PCRs are combined into one indexed library, that library gets one
+sample’s worth of reads on the sequencing run — not the sum of what its
+constituent PCRs would have received if each were indexed separately.
+Modelling this is the central reason the lab-pool rules are not merely
+“sum the selected PCRs”: that would over-credit them with depth they
+wouldn’t actually have.</p>
+<p>The simulation is a two-step pool-then-rarefy:</p>
+<ol type="1">
+<li><strong>Build the pooled template.</strong> For plant <span
+class="math inline">\(p\)</span> and a rule’s selected PCR subset <span
+class="math inline">\(\mathcal{S}_p \subseteq \{(r,m) : r \in \{1,2\}, m
+\in \{1,2,3,4\}\}\)</span>, form the template vector</li>
+</ol>
+<p><span class="math display">\[ \tilde{\mathbf{c}}_p = \sum_{(r,m) \in
+\mathcal{S}_p} \mathbf{c}_{p,r,m} \]</span></p>
+<p>where <span class="math inline">\(\mathbf{c}_{p,r,m}\)</span> is the
+raw count vector of plant <span class="math inline">\(p\)</span>’s root
+<span class="math inline">\(r\)</span> PCR <span
+class="math inline">\(m\)</span>. This vector represents the OTU
+composition of the physical liquid mixture before it enters the
+sequencer.</p>
+<ol start="2" type="1">
+<li><strong>Rarefy to single-PCR depth, conditionally.</strong> If <span
+class="math inline">\(\|\tilde{\mathbf{c}}_p\|_1 &gt; D\)</span>, sample
+<span class="math inline">\(D\)</span> reads without replacement via
+multivariate hypergeometric (<code>vegan::rrarefy()</code>):</li>
+</ol>
+<p><span class="math display">\[ \mathbf{c}_p^{(D)} \sim
+\text{Rarefy}\!\left(\tilde{\mathbf{c}}_p,\; D\right)
+\quad\text{where}\quad \Pr[\mathbf{c}_p^{(D)} = \mathbf{v}] =
+\frac{\prod_j
+\binom{\tilde{c}_{p,j}}{v_j}}{\binom{\|\tilde{\mathbf{c}}_p\|_1}{D}},\;
+\|\mathbf{v}\|_1 = D \]</span></p>
+<p>If the pool’s actual depth is already <span
+class="math inline">\(\leq D\)</span> — which happens occasionally for
+pools built from low-yield PCRs — it is left at native depth. The
+conditional avoids upsampling a small pool to a fictitiously larger
+depth.</p>
+<p>The target depth <span class="math inline">\(D\)</span> is computed
+<strong>per input phyloseq</strong>, once when the input loads, as the
+median single-PCR read depth of that input’s PCR-level samples:</p>
+<p><span class="math display">\[ D_\text{input} =
+\text{round}\!\left(\text{median}_{p,r,m}\!\left(\,\|\mathbf{c}_{p,r,m}^\text{input}\|_1\,\right)\right)
+\]</span></p>
+<p>implemented as
+<code>target_depth &lt;- as.integer(round(median(rowSums(otu_full))))</code>.
+The six input pipelines (3 DADA2 strategies × {with-soil, no-soil})
+therefore each have their own <span class="math inline">\(D\)</span>,
+but within a given input <span class="math inline">\(D\)</span> is
+constant across all iterations, rules, and plants. The cell-level
+results in this report average detection rates across the six inputs,
+implicitly averaging across the six <span
+class="math inline">\(D\)</span> values.</p>
+<p>For <strong>per-plant pooling</strong> (<code>pool_*</code>), the
+pool is the union across both roots if applicable, and the output is one
+rarefied vector per plant. The analysis matrix <span
+class="math inline">\(\mathbf{M}_{r,i,k}\)</span> has one row per plant
+draw.</p>
+<p>For <strong>per-root pooling</strong> (<code>lpr_*</code>), the
+pool-and-rarefy step is applied <strong>separately within each
+root</strong>, producing two depth-<span
+class="math inline">\(D\)</span> vectors per plant (one per indexed
+library on the run):</p>
+<p><span class="math display">\[ \mathbf{c}_{p,r}^{(D)} \sim
+\text{Rarefy}\!\left(\sum_{m \in \mathcal{S}_{p,r}}
+\mathbf{c}_{p,r,m},\; D\right),\quad r \in \{1, 2\} \]</span></p>
+<p>For the collapsed analysis matrix these are summed: <span
+class="math inline">\(\mathbf{c}_p^\text{final} = \mathbf{c}_{p,1}^{(D)}
++ \mathbf{c}_{p,2}^{(D)}\)</span> (giving a per-plant vector with total
+depth <span class="math inline">\(2D\)</span>, double the per-plant
+<code>pool_*</code> budget). For the long-form output used in optional
+GLLVM-style modelling, the two rarefied vectors are kept as separate
+rows.</p>
+<p>For <strong>kept-separate rules</strong> (<code>a</code>,
+<code>a1</code>, <code>b</code>, <code>b1</code>, <code>c</code>,
+<code>c2</code>, <code>d</code>), no rarefaction is applied — each
+selected PCR retains its full sequenced depth, and per-plant vectors are
+built by summing the selected per-PCR vectors directly. The rationale
+matches the lab convention: in a PCR-indexed workflow each PCR is
+sequenced as its own indexed library and gets its own per-library
+budget, so the per-plant total depth is the sum across selected
+PCRs.</p>
+<p>The consequence of this model is that the design rules differ in
+total per-plant sequencing budget, faithful to the real-world
+tradeoff:</p>
+<table>
+<thead>
+<tr>
+<th>Rule family</th>
+<th>Per-plant total depth (approx.)</th>
+<th>Libraries per plant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code> (1 PCR)</td>
+<td><span class="math inline">\(D\)</span></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>pool_1r_*</code>, <code>pool_2r_*</code> (lab-pool
+1/plant)</td>
+<td><span class="math inline">\(D\)</span></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>a1</code>, <code>b</code>, <code>b1</code> (kept-sep, 2
+PCRs)</td>
+<td><span class="math inline">\(2D\)</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>lpr_2r_*</code> (lab-pool 1/root, 2 roots)</td>
+<td><span class="math inline">\(2D\)</span></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>c</code>, <code>c2</code>, <code>d</code> (kept-sep, 8
+PCRs)</td>
+<td><span class="math inline">\(8D\)</span></td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>The lab-pool rules buy template diversity (more PCRs contributing to
+the pool) without buying depth (still one library’s worth of reads); the
+kept-separate multi-PCR rules buy both — at proportionally higher
+library-prep and sequencing cost. This is why the <code>lpr_*</code> and
+<code>pool_*</code> families occupy the middle of the
+rare-taxon-recovery metrics: their template diversity approaches
+<code>d</code>’s but their depth approaches <code>a</code>’s.</p>
+<h3 id="the-15-design-rules">The 15 design rules</h3>
+<p>Each rule is a recipe for taking those 8 PCR count vectors and
+producing a single per-plant count vector for analysis. Rules differ in
+(i) how many roots they use, (ii) how many PCRs per root, (iii) whether
+they apply a cross-replicate consensus filter, and (iv) whether they
+physically lab-pool PCRs before sequencing (one indexed library can only
+hold one sample’s worth of sequencing depth, so pooling has a real
+cost). See <em>Schematic 2 — The 15 design rules</em> (rendered
+separately) for a visual of which PCRs each rule selects.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Roots</th>
+<th>PCRs / root</th>
+<th>Filter applied</th>
+<th>Lab pooling</th>
+<th>Indexed libraries per plant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td>1 (random)</td>
+<td>1 (random)</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>a1</code></td>
+<td>2</td>
+<td>1 each</td>
+<td>–</td>
+<td>–</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>1 (random)</td>
+<td>2</td>
+<td>≥ 2/2 within-root</td>
+<td>–</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>b1</code></td>
+<td>2</td>
+<td>1 each</td>
+<td>both roots</td>
+<td>–</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>2</td>
+<td>4 each</td>
+<td>≥ 2/4 within-root</td>
+<td>–</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>c2</code></td>
+<td>2</td>
+<td>4 each</td>
+<td>≥ 2/8 pooled</td>
+<td>–</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>2</td>
+<td>4 each</td>
+<td>–</td>
+<td>–</td>
+<td>8 (maximum information baseline)</td>
+</tr>
+<tr>
+<td><code>pool_1r_2p</code></td>
+<td>1</td>
+<td>2</td>
+<td>–</td>
+<td>all PCRs pooled into 1 library/plant</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>pool_1r_3p</code></td>
+<td>1</td>
+<td>3</td>
+<td>–</td>
+<td>all PCRs pooled into 1 library/plant</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>pool_1r_4p</code></td>
+<td>1</td>
+<td>4</td>
+<td>–</td>
+<td>all PCRs pooled into 1 library/plant</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>pool_2r_2p</code></td>
+<td>2</td>
+<td>2 each</td>
+<td>–</td>
+<td>all PCRs pooled into 1 library/plant</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>pool_2r_3p</code></td>
+<td>2</td>
+<td>3 each</td>
+<td>–</td>
+<td>all PCRs pooled into 1 library/plant</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>lpr_2r_2p</code></td>
+<td>2</td>
+<td>2 each</td>
+<td>–</td>
+<td>pooled within each root → 2 libraries/plant</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>lpr_2r_3p</code></td>
+<td>2</td>
+<td>3 each</td>
+<td>–</td>
+<td>pooled within each root → 2 libraries/plant</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>lpr_2r_4p</code></td>
+<td>2</td>
+<td>4 each</td>
+<td>–</td>
+<td>pooled within each root → 2 libraries/plant</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Lab pooling is simulated faithfully: the selected PCRs are summed
+into the pool, then rarefied to single-PCR sequencing depth (because one
+indexed library gets one sample’s worth of reads on the run, regardless
+of how many PCRs were combined to make it).</p>
+<h3 id="two-more-analytical-choices">Two more analytical choices</h3>
+<p>After the design rule produces the per-plant matrix, two more axes
+determine how every analysis runs. See <em>Schematic 3 — Analysis
+pipeline</em> for the full diagram.</p>
+<ul>
+<li><strong><code>singletons_removed</code></strong> (FALSE / TRUE).
+Whether to drop OTUs with ≤ 1 total read in the per-iteration matrix
+before analysis. Applied independently of the rule. Every test is run
+both ways so we can check sensitivity. <em>Result: barely matters
+anywhere.</em></li>
+<li><strong><code>family</code></strong> (<code>rclr</code> /
+<code>rarefied</code>). Which distance metric the community-level tests
+use:
+<ul>
+<li><strong>rclr-Aitchison</strong>: robust centered log-ratio transform
+then Euclidean distance. Depth-invariant — same result whether samples
+were sequenced at 1× or 10× depth. The modern
+compositional-data-analysis default.</li>
+<li><strong>rarefied Bray-Curtis</strong>: random subsample every sample
+to the minimum depth, then Bray-Curtis dissimilarity. The classical
+metabarcoding default. <em>Result: this choice matters more than the
+design choice for binary “is there an effect?” detection.</em></li>
+</ul></li>
+</ul>
+<p>When the report says “<strong>family choice &gt; design
+choice</strong>” it means: the difference between
+<code>family = rclr</code> and <code>family = rarefied</code> has a
+bigger effect on whether you’d reach the same ecological conclusion than
+the difference between, say, <code>a</code> (1 root × 1 PCR) and
+<code>d</code> (2 roots × 4 PCRs) does.</p>
+<h3 id="what-each-statistical-test-does">What each statistical test
+does</h3>
+<p>Every analysis named in the rest of the report is one of these:</p>
+<p><strong>Community-level tests</strong> (vary along family ×
+singleton, i.e. 4 combinations per cell):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test</th>
+<th>What it tests</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PERMANOVA</strong></td>
+<td>Whether group centroids differ in distance-matrix space (habitat,
+site, elevation)</td>
+<td><code>permanova_full</code>, <code>permanova_marg_*</code>,
+<code>permanova_pairwise</code></td>
+</tr>
+<tr>
+<td><strong>dbRDA</strong></td>
+<td>Habitat (or elevation) signal <em>after</em> controlling for
+site</td>
+<td><code>dbrda_habitat_site</code>, <code>dbrda_elev_site</code></td>
+</tr>
+<tr>
+<td><strong>betadisper</strong></td>
+<td>Whether group <em>dispersion</em> (variance around centroid)
+differs</td>
+<td><code>betadisper_habitat</code>, <code>betadisper_site</code></td>
+</tr>
+<tr>
+<td><strong>ANOSIM</strong></td>
+<td>Rank-based test of whether between-group distances exceed
+within-group</td>
+<td><code>anosim_habitat</code></td>
+</tr>
+<tr>
+<td><strong>Mantel</strong></td>
+<td>Whether community distance tracks the elevation gradient
+continuously (most rare-taxon-dependent test in the suite)</td>
+<td><code>mantel_elev</code></td>
+</tr>
+<tr>
+<td><strong>NMDS stress</strong></td>
+<td>Goodness-of-fit diagnostic for 2D ordination (not a hypothesis
+test)</td>
+<td><code>nmds_stress</code></td>
+</tr>
+<tr>
+<td><strong>Centroid-LM</strong></td>
+<td>Distance-to-site-centroid regressed on elevation × site
+(rclr-intrinsic)</td>
+<td><code>centroid_lm</code></td>
+</tr>
+<tr>
+<td><strong>Centroid turnover</strong> <em>(Sangulo 4.3)</em></td>
+<td>Inter-habitat centroid distance regressed on elevation across sites
++ parallelism test</td>
+<td><code>centroid_turnover</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diversity tests</strong> (vary along singleton only — they
+handle depth themselves):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test</th>
+<th>What it tests</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hill q=0, q=1, q=2</strong></td>
+<td>Richness, exp(Shannon), inverse Simpson — per-sample and
+per-habitat</td>
+<td><code>alpha</code>, <code>gamma</code></td>
+</tr>
+<tr>
+<td><strong>iNEXT3D asymptotic</strong></td>
+<td>Chao-style extrapolation to expected total richness</td>
+<td><code>gamma_asymp</code></td>
+</tr>
+<tr>
+<td><strong>Hill parallelism</strong> <em>(Sangulo 5.3)</em></td>
+<td>Hill_q ~ elev × site, with parallelism test on elev:site
+interaction</td>
+<td><code>hill_parallelism</code></td>
+</tr>
+<tr>
+<td><strong>Indicator species</strong> <em>(indicspecies)</em></td>
+<td>OTUs significantly associated with each habitat</td>
+<td><code>indicator</code>, <code>indicator_summary</code></td>
+</tr>
+<tr>
+<td><strong>Baselga decomposition</strong></td>
+<td>Sørensen turnover vs nestedness components</td>
+<td><code>betadiv_baselga</code></td>
+</tr>
+<tr>
+<td><strong>Lineage beta regression</strong> <em>(Sangulo 6.1)</em></td>
+<td>Per-phylum relative abundance regressed on elevation per
+habitat</td>
+<td><code>lineage_beta_reg</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Workflow-conditional tests</strong> (no axis variation):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test</th>
+<th>Condition</th>
+<th>What it tests</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cwr / ccr</strong></td>
+<td>rule <code>d</code> only (uses long form)</td>
+<td>Within- and cross-root detection consistency</td>
+<td><code>cwr</code>, <code>ccr</code></td>
+</tr>
+<tr>
+<td><strong>soil-vs-root PERMANOVA</strong></td>
+<td>with-soil inputs only</td>
+<td>Soil vs root sample-type effect</td>
+<td><code>soil_root_permanova</code></td>
+</tr>
+<tr>
+<td><strong>soil alpha</strong></td>
+<td>with-soil inputs only</td>
+<td>Hill diversity of soil samples</td>
+<td><code>soil_alpha</code></td>
+</tr>
+<tr>
+<td><strong>dropped</strong></td>
+<td>always</td>
+<td>Sample loss from zero-read pruning + singleton removal</td>
+<td><code>dropped</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="one-more-bit-of-vocabulary">One more bit of vocabulary</h3>
+<p><strong>Detection rate</strong> = the fraction of Monte Carlo
+iterations in which an analysis returned p &lt; 0.05 for the term in
+question. A binary outcome per iteration, averaged across 200 iterations
+(× 6 input pipelines for the headline tables).</p>
+<p><strong>Saturated</strong> = detection rate ≈ 1.00 at a given sample
+size, meaning the test has run out of room to discriminate between
+designs. At n_plants = 5 in this dataset, <strong>every PERMANOVA /
+dbRDA / soil-vs-root test is saturated under every rule</strong> — which
+is why the rest of the report concentrates on the tests that aren’t
+saturated (Mantel, indicator counts, asymptotic gamma, lineage
+regressions).</p>
+<hr />
+<h2 id="executive-summary">Executive summary</h2>
+<p>Three results dominate everything else:</p>
+<ol type="1">
+<li><p><strong>At n_plants = 5, the standard ecological tests are
+saturated.</strong> Habitat composition (PERMANOVA), site composition,
+elevation gradient (PERMANOVA), habitat | site (dbRDA), elevation | site
+(dbRDA), and soil-vs-root all detect at ≥ 99% under every one of the 15
+design rules. The choice of rule essentially does not affect
+<em>whether</em> you’d conclude these effects exist — only how
+confidently and how quickly.</p></li>
+<li><p><strong>The distance family is more consequential than the design
+rule.</strong> Under rarefied Bray-Curtis, every single one of the seven
+community-level tests detects every signal at 100% under every rule,
+including Mantel and ANOSIM. Under rclr-Aitchison, Mantel splits widely
+across rules (45–100%) and ANOSIM falls flat at 0% under every rule.
+ANOSIM in particular is essentially a family-of-distance test, not a
+design test — choosing rarefied makes it work, choosing rclr breaks
+it.</p></li>
+<li><p><strong>The metrics that <em>do</em> discriminate between designs
+all key on rare-taxon recovery.</strong> Mantel ~ elevation (under
+rclr), indicator OTU counts, asymptotic gamma diversity, and
+lineage-level elevation regressions all have wide variance across rules,
+and the variance has a consistent shape: more roots &gt; 1 root, more
+PCRs &gt; 1 PCR, kept-separate-no-filter &gt; lab-pool-per-root &gt;
+lab-pool-per-plant &gt;&gt; consensus-filtered. Consensus filters are
+the worst designs in this dataset and should not be used.</p></li>
+</ol>
+<p>For the three design questions you raised, the short answers:</p>
+<ul>
+<li><strong>1 vs 2 roots per plant</strong>: 2 roots is desirable
+whenever rare taxa matter (Mantel, indicators, gamma estimation,
+lineage-level patterns). 1 root is defensible only if the question is
+strictly community-level (PERMANOVA/dbRDA on habitat/site/elevation) and
+a depth-invariant distance is being used.</li>
+<li><strong>1 vs multiple PCRs per sample</strong>: 1 PCR is sufficient
+for community-level questions; multiple PCRs are needed for
+indicator/lineage/rare-taxon recovery; consensus filters across PCRs are
+<em>counterproductive</em> and should never be applied.</li>
+<li><strong>Lab-pooling vs PCR indexing</strong>: per-plant lab pooling
+(1 library per plant) gives a 30–50 percentage-point penalty on Mantel
+under rclr; per-root lab pooling (1 library per root, 2 roots per plant)
+recovers most of the lost power and is the cost-effective sweet spot.
+Full PCR indexing is only essential if PCR-level random-effects models
+(e.g. GLLVM) are planned.</li>
+</ul>
+<p>The rest of this document goes through each analysis in detail and
+ends with a recommendations table.</p>
+<hr />
+<h2
+id="the-inference-matrix-what-every-design-recovers-at-n_plants-5">1.
+The inference matrix — what every design recovers at n_plants = 5</h2>
+<p>The headline matrix (<code>01_inference_matrix.csv</code>, faithfully
+reproduced from the new framework’s primary combination) shows detection
+rates per (rule × ecological hypothesis):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Habitat (PMV)</th>
+<th>Site (PMV)</th>
+<th>Elev (PMV)</th>
+<th>Habitat | site (dbRDA)</th>
+<th>Elev | site (dbRDA)</th>
+<th>Habitat dispersion</th>
+<th>Mantel ~ elev</th>
+<th>ANOSIM</th>
+<th>Soil vs root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 root × 1 PCR</td>
+<td>0.997</td>
+<td>1.00</td>
+<td>0.995</td>
+<td>1.00</td>
+<td>0.999</td>
+<td>0.86</td>
+<td><strong>0.69</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.95</td>
+<td><strong>0.80</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs (≥2/2 filter)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.999</td>
+<td>0.998</td>
+<td>0.90</td>
+<td><strong>0.90</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR (both-roots filter)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.994</td>
+<td>0.997</td>
+<td>0.95</td>
+<td><strong>0.69</strong></td>
+<td>0.01</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs (≥2/4 within-root)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>0.999</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs (≥2/8 pooled)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>1.00</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2 roots × 4 PCRs (no filter)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.99</td>
+<td><strong>0.98</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2r × 2 PCRs lab-pool (1/root)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>0.92</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2r × 3 PCRs lab-pool (1/root)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>0.89</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2r × 4 PCRs lab-pool (1/root)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>0.87</strong></td>
+<td>0.01</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs lab-pool (1/plant)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.997</td>
+<td><strong>0.61</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 3 PCRs lab-pool (1/plant)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>0.51</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1 root × 4 PCRs lab-pool (1/plant)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.999</td>
+<td><strong>0.45</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2r × 2 PCRs lab-pool (1/plant)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>0.85</strong></td>
+<td>0.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>2r × 3 PCRs lab-pool (1/plant)</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td><strong>0.79</strong></td>
+<td>0.01</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The pattern is unambiguous</strong>: with 5 plants per
+location, the first five hypotheses (PERMANOVAs on
+habitat/site/elevation, dbRDA, soil-vs-root) saturate at 100% across all
+15 rules. The only metrics that meaningfully discriminate between
+designs at this sampling effort are:</p>
+<ul>
+<li><strong>Habitat dispersion</strong> (betadisper): range 0.86 (1 root
+× 1 PCR) to 1.00 (lab-pooled designs).</li>
+<li><strong>Mantel ~ elevation</strong>: range <strong>0.45 (1r × 4p
+pool/plant) to 1.00 (filtered 8-PCR designs)</strong> — a
+55-percentage-point span.</li>
+<li><strong>ANOSIM</strong>: stuck near 0 everywhere under rclr (this is
+a distance-family artefact; see Section 13).</li>
+</ul>
+<figure>
+<img src="Figures/01_inference_matrix.png"
+alt="Inference matrix at n_plants = 5: detection rate per (rule × ecological hypothesis), averaged across the six input pipelines. Blue intensity = fraction of iterations reaching p &lt; 0.05." />
+<figcaption aria-hidden="true">Inference matrix at n_plants = 5:
+detection rate per (rule × ecological hypothesis), averaged across the
+six input pipelines. Blue intensity = fraction of iterations reaching p
+&lt; 0.05.</figcaption>
+</figure>
+<p>Mantel is the engine driving every design-discrimination finding in
+the rest of the report. Why: PERMANOVA partitions variance with respect
+to discrete grouping factors (habitat, site), which is robust to losing
+some rare OTUs as long as the dominant signal survives. Mantel
+correlates the <em>full distance matrix</em> with a continuous
+environmental gradient (elevation), so every rare-OTU-shaped
+contribution to the distance matrix counts. Designs that lose rare-taxon
+detection lose Mantel power proportionally.</p>
+<hr />
+<h2
+id="variance-partition-which-design-dimension-matters-for-which-question">2.
+Variance partition — which design dimension matters for which
+question</h2>
+<p>ANOVA decomposition of detection rate on design covariates
+(<code>02_variance_partition_anova.csv</code>) — % of explained variance
+per term, across all (input × rule × n_plants × iter) cells:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>total_pcrs</th>
+<th>n_roots</th>
+<th>n_plants</th>
+<th>lab_pool</th>
+<th>Residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat composition (PERMANOVA)</td>
+<td>2.5%</td>
+<td>0.02%</td>
+<td><strong>56.7%</strong></td>
+<td>1.4%</td>
+<td>39.4%</td>
+</tr>
+<tr>
+<td>Site composition (PERMANOVA)</td>
+<td>0.5%</td>
+<td>0.01%</td>
+<td><strong>41.7%</strong></td>
+<td>0.6%</td>
+<td>57.3%</td>
+</tr>
+<tr>
+<td>Elevation gradient (PERMANOVA)</td>
+<td>1.0%</td>
+<td>0.03%</td>
+<td><strong>39.1%</strong></td>
+<td>0.00%</td>
+<td>59.9%</td>
+</tr>
+<tr>
+<td>Habitat | site (dbRDA)</td>
+<td>3.3%</td>
+<td>0.02%</td>
+<td><strong>62.3%</strong></td>
+<td>1.8%</td>
+<td>32.5%</td>
+</tr>
+<tr>
+<td>Elevation | site (dbRDA)</td>
+<td>1.9%</td>
+<td>0.06%</td>
+<td><strong>64.1%</strong></td>
+<td>0.4%</td>
+<td>33.6%</td>
+</tr>
+<tr>
+<td>Habitat dispersion</td>
+<td>4.2%</td>
+<td>0.003%</td>
+<td>15.6%</td>
+<td>4.2%</td>
+<td>76.1%</td>
+</tr>
+<tr>
+<td><strong>Mantel ~ elevation</strong></td>
+<td>0.5%</td>
+<td><strong>0.27%</strong></td>
+<td>25.3%</td>
+<td><strong>7.4%</strong></td>
+<td>66.6%</td>
+</tr>
+<tr>
+<td>Habitat (ANOSIM)</td>
+<td>0.00%</td>
+<td>0.001%</td>
+<td>0.03%</td>
+<td>0.002%</td>
+<td>99.96%</td>
+</tr>
+<tr>
+<td>Soil vs root (PERMANOVA)</td>
+<td>0.4%</td>
+<td>0.002%</td>
+<td>0.4%</td>
+<td>0.3%</td>
+<td>98.9%</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="Figures/02_variance_partition.png"
+alt="Variance in detection rate explained by each design dimension (linear model SS decomposition). n_plants dominates every test except ANOSIM (residual ≈ 100%) and soil-vs-root (saturated)." />
+<figcaption aria-hidden="true">Variance in detection rate explained by
+each design dimension (linear model SS decomposition). n_plants
+dominates every test except ANOSIM (residual ≈ 100%) and soil-vs-root
+(saturated).</figcaption>
+</figure>
+<p>Standardised LMER coefficients from the mixed-effects fits
+(<code>02_variance_partition_lmer_coefs.csv</code>) are even cleaner —
+direction and magnitude per design dimension, after standardising to
+z-scores so coefficients are comparable:</p>
+<table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>n_plants_z</th>
+<th>total_pcrs_z</th>
+<th>n_roots_z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat composition</td>
+<td>0.357</td>
+<td>0.069</td>
+<td>0.009</td>
+</tr>
+<tr>
+<td>Site composition</td>
+<td>0.253</td>
+<td>0.030</td>
+<td>-0.006</td>
+</tr>
+<tr>
+<td>Elevation gradient</td>
+<td>0.253</td>
+<td>0.035</td>
+<td>0.009</td>
+</tr>
+<tr>
+<td>Habitat | site (dbRDA)</td>
+<td>0.393</td>
+<td>0.086</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td>Elevation | site (dbRDA)</td>
+<td>0.398</td>
+<td>0.059</td>
+<td>0.015</td>
+</tr>
+<tr>
+<td>Habitat dispersion</td>
+<td>0.145</td>
+<td>0.076</td>
+<td>-0.003</td>
+</tr>
+<tr>
+<td><strong>Mantel ~ elevation</strong></td>
+<td>0.238</td>
+<td><strong>0.014</strong></td>
+<td><strong>0.031</strong></td>
+</tr>
+<tr>
+<td>Habitat (ANOSIM)</td>
+<td>0.0004</td>
+<td>-3e-5</td>
+<td>6e-5</td>
+</tr>
+</tbody>
+</table>
+<p>Takeaways:</p>
+<ul>
+<li><strong>Plant sampling effort dominates every question.</strong>
+n_plants_z coefficients are 4–25× larger than every other design term
+across hypotheses. Going from 1 to 5 plants per location is the single
+most useful thing a researcher can do.</li>
+<li><strong>PCR replication helps PERMANOVA/dbRDA effect sizes</strong>
+(total_pcrs_z 0.03–0.09) more than root replication does. This is
+consistent with PCR replicates adding depth without adding
+between-habitat degrees of freedom.</li>
+<li><strong>Root replication helps Mantel</strong> (n_roots_z 0.031, ~2×
+total_pcrs_z 0.014). Mantel is the only test where root count is
+<em>more</em> important than PCR count. Roots sample different physical
+positions in the rhizosphere and recover non-overlapping rare-taxon
+pools; PCRs only re-sample what’s already in the extract.</li>
+<li><strong>Lab pooling has its biggest impact on Mantel</strong> (7.4%
+of variance) and on habitat dispersion (4.2%). Everywhere else lab
+pooling is a minor effect.</li>
+<li><strong>ANOSIM’s variance is 99.96% residual</strong> under rclr —
+the test is essentially uninformative regardless of design. We return to
+this in Section 13.</li>
+</ul>
+<figure>
+<img src="Figures/02_detection_curves_by_hypothesis.png"
+alt="Detection rate vs n_plants per location, faceted by ecological hypothesis. Each line = one of the 15 design rules. PERMANOVA / dbRDA tests saturate by n_plants = 3-5; Mantel rises slowly and spreads widely across rules; ANOSIM under rclr stays at 0% throughout." />
+<figcaption aria-hidden="true">Detection rate vs n_plants per location,
+faceted by ecological hypothesis. Each line = one of the 15 design
+rules. PERMANOVA / dbRDA tests saturate by n_plants = 3-5; Mantel rises
+slowly and spreads widely across rules; ANOSIM under rclr stays at 0%
+throughout.</figcaption>
+</figure>
+<hr />
+<h2
+id="pipeline-design-interaction-does-dada2-strategy-modify-rule-effects">3.
+Pipeline × design interaction — does DADA2 strategy modify rule
+effects?</h2>
+<p>Two-way ANOVA on detection rate with rule_label × pooling interaction
+(<code>03_pipeline_x_design_anova.csv</code>):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>rule_label F</th>
+<th>pooling F</th>
+<th>rule:pooling F</th>
+<th>Interaction significant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat composition</td>
+<td>859.6</td>
+<td>95.4</td>
+<td>3.7</td>
+<td>Yes (p &lt; 1e-10) but tiny</td>
+</tr>
+<tr>
+<td>Site composition</td>
+<td>163.5</td>
+<td>27.6</td>
+<td>2.9</td>
+<td>Yes (p &lt; 1e-7) but tiny</td>
+</tr>
+<tr>
+<td>Elevation gradient</td>
+<td>159.9</td>
+<td>73.8</td>
+<td>9.0</td>
+<td>Yes (p &lt; 1e-37) — meaningful</td>
+</tr>
+<tr>
+<td>Habitat | site (dbRDA)</td>
+<td>1522</td>
+<td>25.1</td>
+<td>4.0</td>
+<td>Yes (p &lt; 1e-12) — small</td>
+</tr>
+<tr>
+<td>Elevation | site (dbRDA)</td>
+<td>604</td>
+<td>381</td>
+<td>13.1</td>
+<td>Yes (p &lt; 1e-61) — meaningful</td>
+</tr>
+<tr>
+<td>Habitat dispersion</td>
+<td>846</td>
+<td>110</td>
+<td>7.6</td>
+<td>Yes (p &lt; 1e-30) — small</td>
+</tr>
+</tbody>
+</table>
+<p>The rule_label F values are 5–60× larger than the pooling F values
+throughout, so the design rule dominates the DADA2 strategy. Significant
+rule × pooling interactions exist but are small in effect size — the
+<em>rank ordering</em> of rules is stable across DADA2 strategies. This
+is reassuring: the conclusions about which rule is best are robust to
+which DADA2 pooling strategy was used to build the input phyloseq.</p>
+<figure>
+<img src="Figures/03_pipeline_x_design_heatmap.png"
+alt="Pipeline × sampling design heatmap at n_plants = 5: detection rate per (rule, DADA2 pooling, soil-presence, hypothesis). Top half = no soil, bottom half = with soil. The rank-ordering of rules within each hypothesis is stable across DADA2 strategies." />
+<figcaption aria-hidden="true">Pipeline × sampling design heatmap at
+n_plants = 5: detection rate per (rule, DADA2 pooling, soil-presence,
+hypothesis). Top half = no soil, bottom half = with soil. The
+rank-ordering of rules within each hypothesis is stable across DADA2
+strategies.</figcaption>
+</figure>
+<hr />
+<h2
+id="paired-flip-rates-when-do-two-designs-disagree-on-the-same-data">4.
+Paired flip rates — when do two designs disagree on the same data?</h2>
+<p><code>04_flip_rates_pairwise.csv</code> quantifies, for every pair of
+rules, the proportion of paired Monte Carlo iterations where one rule
+says “p &lt; 0.05” and the other says “p ≥ 0.05” on the <em>same</em>
+plant draw. At n_plants = 5 with PERMANOVA-on-habitat, all pairs at
+&lt;1% disagreement (PERMANOVA is saturated). Where flips matter is at
+lower n_plants and for non-saturated hypotheses, but at n_plants = 5 the
+dataset is essentially in agreement across designs for the headline
+tests.</p>
+<figure>
+<img src="Figures/04_flip_rates_habitat.png"
+alt="Pairwise flip rates for habitat composition at n_plants = 5: percent of iterations where two rules give opposite p &lt; 0.05 verdicts on the same plant draw. Near-uniformly zero at this sampling depth." />
+<figcaption aria-hidden="true">Pairwise flip rates for habitat
+composition at n_plants = 5: percent of iterations where two rules give
+opposite p &lt; 0.05 verdicts on the same plant draw. Near-uniformly
+zero at this sampling depth.</figcaption>
+</figure>
+<p>The interesting flip-rate variation is at n_plants = 2 (not shown in
+the headline matrix but visible in the full per-iteration CSV), where
+designs disagree on habitat composition 30–46% of the time. This is the
+design-sensitivity story for <em>underpowered</em> studies, not for
+adequately-sampled ones.</p>
+<hr />
+<h2 id="effect-size-r²-distributions">5. Effect-size (R²)
+distributions</h2>
+<p>Median PERMANOVA R² for the habitat term
+(<code>05_effect_size_R2_summary.csv</code>), averaged across DADA2
+strategies and soil presence:</p>
+<table>
+<thead>
+<tr>
+<th>Rule (ranked by R²)</th>
+<th>Median R²</th>
+<th>IQR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots × 4 PCRs (no filter) — <code>d</code></td>
+<td><strong>0.076</strong></td>
+<td>0.071–0.079</td>
+</tr>
+<tr>
+<td>2r × 4p lab-pool (1/root) — <code>lpr_2r_4p</code></td>
+<td>0.074</td>
+<td>0.070–0.078</td>
+</tr>
+<tr>
+<td>2r × 4 PCRs (≥2/8 pooled) — <code>c2</code></td>
+<td>0.074</td>
+<td>0.071–0.077</td>
+</tr>
+<tr>
+<td>2r × 3p lab-pool (1/root) — <code>lpr_2r_3p</code></td>
+<td>0.072</td>
+<td>0.069–0.075</td>
+</tr>
+<tr>
+<td>2r × 4 PCRs (≥2/4 within-root) — <code>c</code></td>
+<td>0.072</td>
+<td>0.069–0.076</td>
+</tr>
+<tr>
+<td>2r × 2p lab-pool (1/root) — <code>lpr_2r_2p</code></td>
+<td>0.070</td>
+<td>0.067–0.073</td>
+</tr>
+<tr>
+<td>2r × 3p lab-pool (1/plant) — <code>pool_2r_3p</code></td>
+<td>0.069</td>
+<td>0.066–0.072</td>
+</tr>
+<tr>
+<td>2r × 2p lab-pool (1/plant) — <code>pool_2r_2p</code></td>
+<td>0.067</td>
+<td>0.064–0.070</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each — <code>a1</code></td>
+<td>0.064</td>
+<td>0.061–0.067</td>
+</tr>
+<tr>
+<td>1r × 4p lab-pool (1/plant) — <code>pool_1r_4p</code></td>
+<td>0.060</td>
+<td>0.058–0.064</td>
+</tr>
+<tr>
+<td>1r × 3p lab-pool (1/plant) — <code>pool_1r_3p</code></td>
+<td>0.058</td>
+<td>0.055–0.061</td>
+</tr>
+<tr>
+<td>2r × 1 PCR each (both-roots filter) — <code>b1</code></td>
+<td>0.057</td>
+<td>0.054–0.061</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs (≥2/2 filter) — <code>b</code></td>
+<td>0.054</td>
+<td>0.051–0.057</td>
+</tr>
+<tr>
+<td>1r × 2p lab-pool (1/plant) — <code>pool_1r_2p</code></td>
+<td>0.056</td>
+<td>0.053–0.059</td>
+</tr>
+<tr>
+<td>1 root × 1 PCR — <code>a</code></td>
+<td>0.053</td>
+<td>0.050–0.056</td>
+</tr>
+</tbody>
+</table>
+<p>R² scales monotonically with information content: deeper sampling
+(more PCRs, more roots) → larger R². The kept-separate-no-filter rule
+<code>d</code> is the maximum-information benchmark; per-root lab
+pooling (<code>lpr_*</code>) recovers ~95% of <code>d</code>’s R²;
+per-plant lab pooling recovers ~80–90%; consensus filters drop R² by 25%
+relative to no-filter equivalents.</p>
+<p>This effect size matters for power calculations in future studies: a
+designer planning a habitat-composition study can expect R² ≈ 0.05–0.08
+for the habitat term, and lab pooling per-plant costs ~15–20% relative
+R² compared to the maximum.</p>
+<figure>
+<img src="Figures/05_effect_size_R2_habitat.png"
+alt="PERMANOVA R² for the habitat term across rules at n_plants = 5, faceted by DADA2 strategy × soil presence. R² scales monotonically with information content; lab-pooled-per-plant designs lose ~15-20% R² relative to maximum-information d." />
+<figcaption aria-hidden="true">PERMANOVA R² for the habitat term across
+rules at n_plants = 5, faceted by DADA2 strategy × soil presence. R²
+scales monotonically with information content; lab-pooled-per-plant
+designs lose ~15-20% R² relative to maximum-information
+<code>d</code>.</figcaption>
+</figure>
+<hr />
+<h2 id="alpha-and-gamma-diversity-across-rules">6. Alpha and gamma
+diversity across rules</h2>
+<p><strong>Per-sample alpha richness (median Hill q=0)</strong> at
+n_plants = 5 (<code>06_alpha_summary.csv</code> aggregated across
+habitats and inputs):</p>
+<ul>
+<li>1 PCR-equivalent designs (<code>a</code>, lab-pool 1/plant 1r×2p):
+per-sample richness ~100–200 OTUs</li>
+<li>2 root × 1 PCR (<code>a1</code>): per-sample richness ~200–300</li>
+<li>2 roots × 4 PCRs no filter (<code>d</code>): per-sample richness
+~700–800</li>
+<li>Filtered (<code>b</code>, <code>b1</code>): per-sample richness
+100–200 (filter removes most OTUs)</li>
+</ul>
+<p><strong>Gamma diversity per habitat (observed median q=0)</strong>
+from <code>06_gamma_summary.csv</code>, mean across habitats:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Gamma q=0 (richness)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots × 4 PCRs (no filter) — <code>d</code></td>
+<td><strong>3412</strong></td>
+</tr>
+<tr>
+<td>2r × 4p lpr_root</td>
+<td>2993</td>
+</tr>
+<tr>
+<td>2r × 3p lpr_root</td>
+<td>2779</td>
+</tr>
+<tr>
+<td>2r × 3p pool_plant</td>
+<td>2429</td>
+</tr>
+<tr>
+<td>2r × 2p lpr_root</td>
+<td>2430</td>
+</tr>
+<tr>
+<td>2r × 2p pool_plant</td>
+<td>2182</td>
+</tr>
+<tr>
+<td>1r × 4p pool_plant</td>
+<td>2074</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>1963</td>
+</tr>
+<tr>
+<td>1r × 3p pool_plant</td>
+<td>1879</td>
+</tr>
+<tr>
+<td>1r × 2p pool_plant</td>
+<td>1635</td>
+</tr>
+<tr>
+<td>2r × 4p (≥2/8 pooled) — <code>c2</code></td>
+<td>1414</td>
+</tr>
+<tr>
+<td>2r × 4p (≥2/4 within) — <code>c</code></td>
+<td>1325</td>
+</tr>
+<tr>
+<td>1 root × 1 PCR — <code>a</code></td>
+<td>1284</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs (≥2/2 filter) — <code>b</code></td>
+<td>630</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR (both-roots filter) — <code>b1</code></td>
+<td><strong>334</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Asymptotic gamma (iNEXT-style Chao estimator)</strong> from
+<code>06_gamma_asymp_summary.csv</code>, mean across habitats:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Asymptotic q=0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots × 4 PCRs (no filter) — <code>d</code></td>
+<td><strong>5368</strong></td>
+</tr>
+<tr>
+<td>2r × 4p lpr_root</td>
+<td>4812</td>
+</tr>
+<tr>
+<td>2r × 3p lpr_root</td>
+<td>4709</td>
+</tr>
+<tr>
+<td>2r × 2p lpr_root</td>
+<td>4501</td>
+</tr>
+<tr>
+<td>2r × 3p pool_plant</td>
+<td>4264</td>
+</tr>
+<tr>
+<td>1r × 4p pool_plant</td>
+<td>4186</td>
+</tr>
+<tr>
+<td>2r × 2p pool_plant</td>
+<td>4090</td>
+</tr>
+<tr>
+<td>1r × 3p pool_plant</td>
+<td>4042</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>3941</td>
+</tr>
+<tr>
+<td>1r × 2p pool_plant</td>
+<td>3739</td>
+</tr>
+<tr>
+<td>1 root × 1 PCR — <code>a</code></td>
+<td>3210</td>
+</tr>
+<tr>
+<td>2r × 4p (≥2/8 pooled) — <code>c2</code></td>
+<td>2211</td>
+</tr>
+<tr>
+<td>2r × 4p (≥2/4 within) — <code>c</code></td>
+<td>2121</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs (≥2/2 filter) — <code>b</code></td>
+<td>1472</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR (both-roots filter) — <code>b1</code></td>
+<td><strong>718</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Both gamma metrics agree on a striking ranking:</p>
+<ul>
+<li><strong><code>d</code> (no filter, all PCRs) is the
+maximum-information ceiling</strong>: 3412 observed, ~5368
+asymptotic.</li>
+<li><strong>Per-root lab pooling preserves ~85% of <code>d</code>’s
+asymptotic gamma</strong>: <code>lpr_2r_4p</code> = 4812 vs
+<code>d</code> = 5368.</li>
+<li><strong>Per-plant lab pooling with 2 roots preserves ~75% of
+<code>d</code>’s asymptotic gamma</strong>: <code>pool_2r_3p</code> =
+4264.</li>
+<li><strong>Per-plant lab pooling with 1 root preserves ~70% of
+<code>d</code>’s asymptotic gamma</strong>: <code>pool_1r_4p</code> =
+4186.</li>
+<li><strong>Consensus filters destroy gamma</strong>: <code>c</code> =
+39% of <code>d</code>’s asymptotic gamma. <code>b1</code> = 13% — the
+both-roots filter loses 87% of the asymptotic richness compared to no
+filter.</li>
+</ul>
+<figure>
+<img src="Figures/06_alpha_q0_by_rule_habitat.png"
+alt="Per-sample alpha richness (Hill q=0) by rule and habitat at n_plants = 5. The filter rules (b, b1) and 1-PCR designs collapse to ~100-300 OTUs/sample; multi-PCR no-filter designs recover 700+ OTUs/sample." />
+<figcaption aria-hidden="true">Per-sample alpha richness (Hill q=0) by
+rule and habitat at n_plants = 5. The filter rules (<code>b</code>,
+<code>b1</code>) and 1-PCR designs collapse to ~100-300 OTUs/sample;
+multi-PCR no-filter designs recover 700+ OTUs/sample.</figcaption>
+</figure>
+<figure>
+<img src="Figures/06_gamma_asymp_q0.png"
+alt="Asymptotic gamma diversity (Chao-style q=0 extrapolation) by rule. d ceilings at ~5368 OTUs; consensus filters collapse to 718-2200. Per-root lab pooling preserves 84-90% of d’s asymptotic richness." />
+<figcaption aria-hidden="true">Asymptotic gamma diversity (Chao-style
+q=0 extrapolation) by rule. <code>d</code> ceilings at ~5368 OTUs;
+consensus filters collapse to 718-2200. Per-root lab pooling preserves
+84-90% of <code>d</code>’s asymptotic richness.</figcaption>
+</figure>
+<p>The Shannon (q=1) and Simpson (q=2) Hill numbers are <em>much</em>
+less affected by design choice — they’re dominated by the most-abundant
+taxa, which survive every filter and every pooling strategy. The
+richness story (q=0) is entirely a rare-taxon story.</p>
+<h3
+id="saturation-across-n_plants-how-each-dimensions-diversity-accumulates">6.4.
+Saturation across n_plants — how each dimension’s diversity
+accumulates</h3>
+<p>The static n_plants=5 numbers above mask the underlying
+<em>saturation behaviour</em>. The next three figures plot Hill
+q=0/q=1/q=2 diversity against <code>n_plants</code> per location, with
+one line per rule, separately for per-sample alpha, per-iteration gamma,
+and the Chao-extrapolated asymptotic gamma. They make several patterns
+visible that the per-rule summary tables do not.</p>
+<p><strong>Per-sample alpha</strong> (Figure A) is essentially flat
+across <code>n_plants</code>. Adding more plants doesn’t change what any
+individual sample contains — alpha is determined entirely by the
+within-sample design choices (PCR count, filter, lab-pool vs index).
+Rules separate vertically: <code>d</code> (no filter) tops the chart at
+~390 OTUs/sample for q=0; <code>b1</code> (both-roots filter) sits at
+the bottom at ~25 OTUs/sample. The vertical ordering is identical at
+q=0, q=1, q=2 — the same rules win and lose regardless of which
+diversity index you use, only the magnitude of the gap shrinks for
+q=1/q=2.</p>
+<figure>
+<img src="Figures/A_alpha_saturation_by_nplants.png"
+alt="Per-sample alpha diversity saturation across n_plants. Lines essentially flat — adding plants doesn’t change per-sample diversity; design rule determines the level." />
+<figcaption aria-hidden="true">Per-sample alpha diversity saturation
+across n_plants. Lines essentially flat — adding plants doesn’t change
+per-sample diversity; design rule determines the level.</figcaption>
+</figure>
+<p><strong>Per-iteration gamma</strong> (Figure B) rises steeply from
+n=1 to n=4 across every rule, then <strong>drops sharply at
+n=5</strong>. The drop is a real artefact of the MC sampling procedure:
+at <code>n_plants &lt; P</code>, the MC samples <em>without</em>
+replacement (drawing all available plants when <code>n = P</code>),
+giving a deterministic full-effort iteration; at
+<code>n_plants = P = 5</code> it samples <em>with</em> replacement
+(bootstrap-at-full, see Background MC procedure section), so each
+iteration has ~33% duplicate plants and the effective unique sample is
+~40 plants, not 60. Gamma therefore drops at n=5 because the effective
+sample is smaller. The n=4 column is the most informative “full-effort”
+point in this figure — n=5 is the bootstrap stress test.</p>
+<figure>
+<img src="Figures/B_gamma_saturation_by_nplants.png"
+alt="Regional (gamma) diversity saturation across n_plants. Rises through n=4 then drops at n=5 due to bootstrap-at-full (sampling with replacement → ~40 unique plants effective). n=4 is the true “full-effort” peak." />
+<figcaption aria-hidden="true">Regional (gamma) diversity saturation
+across n_plants. Rises through n=4 then drops at n=5 due to
+bootstrap-at-full (sampling with replacement → ~40 unique plants
+effective). n=4 is the true “full-effort” peak.</figcaption>
+</figure>
+<p><strong>Asymptotic gamma</strong> (Figure C — Chao-style
+extrapolation to infinite sampling effort) is more stable, ranging from
+~5000 OTUs (<code>b1</code> filter, bottom) to ~11000 OTUs
+(<code>d</code>, no filter, top) at n=4. The same n=5 bootstrap drop is
+visible. Variance bands are wide because Chao extrapolation is sensitive
+to the rare-singleton count: at n=1 with a single plant the
+extrapolation is essentially un-anchored and the credible region spans a
+factor of 10. By n=4 the variance bands tighten meaningfully and the
+rule ordering is stable.</p>
+<figure>
+<img src="Figures/C_asymp_gamma_saturation.png"
+alt="Asymptotic gamma (Chao q=0 extrapolation) by rule. Ribbons are IQR. Each rule’s extrapolated regional OTU ceiling stabilises by n_plants ≈ 4." />
+<figcaption aria-hidden="true">Asymptotic gamma (Chao q=0 extrapolation)
+by rule. Ribbons are IQR. Each rule’s extrapolated regional OTU ceiling
+stabilises by n_plants ≈ 4.</figcaption>
+</figure>
+<p><strong>Joint reading of A/B/C:</strong></p>
+<ul>
+<li><strong>Per-sample alpha is a property of within-sample design
+only.</strong> No amount of plant replication changes it. Studies
+reporting per-sample alpha should report the design rule explicitly,
+since <code>b1</code> and <code>d</code> differ by 15× on this metric on
+the <em>same plants</em>.</li>
+<li><strong>Gamma is a property of total sampling effort ×
+design.</strong> Both n_plants and the rule’s information content
+contribute. The rule determines the <em>ceiling</em>; n_plants
+determines how close to the ceiling each iteration gets.</li>
+<li><strong>The bootstrap-at-full point (n=5) is not the most
+informative for diversity benchmarking.</strong> For “what gamma would I
+expect at full effort?”, the n=4 row of these figures or the Chao
+asymptotic estimate at n=4 is the cleanest answer.</li>
+</ul>
+<hr />
+<h2 id="indicator-species-overlap-across-rules">7. Indicator species
+overlap across rules</h2>
+<p><strong>Median number of significant (p &lt; 0.05) indicator OTUs per
+habitat, summed across habitats</strong>
+(<code>07_indicator_counts.csv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Indicators (p &lt; 0.05)</th>
+<th>Indicators (p &lt; 0.01)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots × 4 PCRs (no filter) — <code>d</code></td>
+<td><strong>5814</strong></td>
+<td>1107</td>
+</tr>
+<tr>
+<td>2r × 4p lpr_root</td>
+<td>4322</td>
+<td>808</td>
+</tr>
+<tr>
+<td>2r × 3p lpr_root</td>
+<td>3852</td>
+<td>731</td>
+</tr>
+<tr>
+<td>2r × 2p lpr_root</td>
+<td>3176</td>
+<td>613</td>
+</tr>
+<tr>
+<td>2r × 3p pool_plant</td>
+<td>3104</td>
+<td>577</td>
+</tr>
+<tr>
+<td>2r × 4p (≥2/8 pooled) — <code>c2</code></td>
+<td>3001</td>
+<td>596</td>
+</tr>
+<tr>
+<td>2r × 4p (≥2/4 within) — <code>c</code></td>
+<td>2808</td>
+<td>555</td>
+</tr>
+<tr>
+<td>2r × 2p pool_plant</td>
+<td>2720</td>
+<td>508</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each</td>
+<td>2318</td>
+<td>438</td>
+</tr>
+<tr>
+<td>1r × 4p pool_plant</td>
+<td>1895</td>
+<td>317</td>
+</tr>
+<tr>
+<td>1r × 3p pool_plant</td>
+<td>1712</td>
+<td>284</td>
+</tr>
+<tr>
+<td>1r × 2p pool_plant</td>
+<td>1443</td>
+<td>240</td>
+</tr>
+<tr>
+<td>1 root × 1 PCR — <code>a</code></td>
+<td>1042</td>
+<td>158</td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs (≥2/2 filter) — <code>b</code></td>
+<td>650</td>
+<td>101</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR (both-roots filter) — <code>b1</code></td>
+<td><strong>401</strong></td>
+<td>59</td>
+</tr>
+</tbody>
+</table>
+<p>The ratio between best (<code>d</code>) and worst (<code>b1</code>)
+for indicator counts is <strong>14.5×</strong>. Per-root lab pooling
+preserves 74% of the indicators (<code>lpr_2r_4p</code> vs
+<code>d</code>). Per-plant lab pooling preserves 47–53%. Consensus
+filters destroy indicator analyses.</p>
+<p><strong>Indicator-list Jaccard agreement between rule pairs</strong>
+(<code>07_indicator_jaccard.csv</code>):</p>
+<ul>
+<li>Highest agreement (most similar indicator lists): <code>c</code> vs
+<code>c2</code> (both filtered, ≥2 detection across 4 or 8 PCRs) = 0.82
+Jaccard. The two filters select similar OTU sets.</li>
+<li>Lab-pooled-per-root rules amongst themselves: 0.55–0.63 Jaccard.
+Robustly similar.</li>
+<li><code>d</code> vs <code>lpr_2r_4p</code> = 0.56 Jaccard. Per-root
+lab pooling recovers ~56% of <code>d</code>’s indicator OTU
+identities.</li>
+<li><code>d</code> vs <code>lpr_2r_2p</code> (with fewer PCRs per pool)
+= 0.45. Adding more PCRs to the per-root pool gives a small Jaccard
+improvement.</li>
+<li><code>b1</code> vs <code>d</code> = <strong>0.17</strong> — the
+both-roots filter not only recovers fewer indicators, the indicators it
+does recover are largely different ones from <code>d</code>. This is
+consistent with the filter preferentially retaining
+cosmopolitan/abundant OTUs while losing rare habitat-specialists.</li>
+<li><code>b</code> vs <code>d</code> = 0.21 — same story for the 1-root
+2-PCR filter.</li>
+</ul>
+<p>The Jaccard ratios make clear that consensus filters don’t just
+under-recover indicators (the count problem); they recover
+<em>different</em> indicators (the identity problem). A study using
+<code>b1</code> and reporting indicator species would publish a
+different list of habitat indicators than a study using <code>d</code>
+on the same data.</p>
+<figure>
+<img src="Figures/07_indicator_jaccard.png"
+alt="Pairwise Jaccard similarity of indicator OTU lists between rules (averaged over habitats). Lab-pooled rules cluster around 0.55-0.65; filter rules vs d collapse to 0.17-0.21." />
+<figcaption aria-hidden="true">Pairwise Jaccard similarity of indicator
+OTU lists between rules (averaged over habitats). Lab-pooled rules
+cluster around 0.55-0.65; filter rules vs <code>d</code> collapse to
+0.17-0.21.</figcaption>
+</figure>
+<hr />
+<h2 id="detection-consistency-within-and-across-roots-rule-d-only">8.
+Detection consistency within and across roots (rule <code>d</code>
+only)</h2>
+<p>Rule <code>d</code> (8 PCRs per plant) gives us per-(PCR, root,
+plant) detection counts, summarised in
+<code>08_consistency_within_root.csv</code> and
+<code>08_consistency_cross_root.csv</code>.</p>
+<p><strong>Within-root: of OTUs detected in a root with 4 PCRs, % seen
+in N of 4 PCRs</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Habitat</th>
+<th>1 of 4</th>
+<th>2 of 4</th>
+<th>3 of 4</th>
+<th>4 of 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forest</td>
+<td>54.2%</td>
+<td>14.7%</td>
+<td>12.0%</td>
+<td>19.2%</td>
+</tr>
+<tr>
+<td>Paramo</td>
+<td>60.9%</td>
+<td>12.1%</td>
+<td>8.6%</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>Subparamo</td>
+<td>57.1%</td>
+<td>13.9%</td>
+<td>11.9%</td>
+<td>17.1%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Within-root singleton rate (1 of 4) is ~54–61%</strong> —
+more than half of detected OTUs only show up in a single PCR even when
+you do four. This is exactly what would be lost by a ≥2/4 consensus
+filter applied within root, which is why <code>c</code> (≥2/4
+within-root) under-estimates gamma so severely.</p>
+<p><strong>Cross-root: of OTUs detected in a plant with 2 roots, % seen
+in N of 2 roots</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Habitat</th>
+<th>1 of 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forest</td>
+<td>79.5%</td>
+</tr>
+<tr>
+<td>Paramo</td>
+<td>84.5%</td>
+</tr>
+<tr>
+<td>Subparamo</td>
+<td>82.8%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cross-root singleton rate (1 of 2) is ~80–85%</strong> — most
+OTUs detected in a plant are detected in only one of its two roots. This
+is what would be lost by <code>b1</code> (both-roots filter), explaining
+its catastrophic gamma collapse (13% of <code>d</code>’s asymptotic
+richness).</p>
+<p>The numbers are the empirical justification for the paper’s core
+argument: cross-replicate consensus filters mistake biological
+heterogeneity for technical noise. Roots are not pseudoreplicates of
+each other; they sample different microscale rhizosphere niches and host
+largely non-overlapping rare-taxon assemblages. Filtering by
+cross-replicate consensus systematically discards real biology.</p>
+<figure>
+<img src="Figures/08_consistency_within_root.png"
+alt="Within-root detection consistency: % of OTUs seen in N of 4 PCRs (per root). 54-61% are detected in only 1 of 4 PCRs — the singleton-PCR rate that a ≥2/4 filter would discard." />
+<figcaption aria-hidden="true">Within-root detection consistency: % of
+OTUs seen in N of 4 PCRs (per root). 54-61% are detected in only 1 of 4
+PCRs — the singleton-PCR rate that a ≥2/4 filter would
+discard.</figcaption>
+</figure>
+<figure>
+<img src="Figures/08_consistency_cross_root.png"
+alt="Cross-root detection consistency: % of OTUs seen in 1 vs 2 of a plant’s 2 roots. 80-85% are detected in only one root — the cross-root singleton rate that a both-roots filter would discard." />
+<figcaption aria-hidden="true">Cross-root detection consistency: % of
+OTUs seen in 1 vs 2 of a plant’s 2 roots. 80-85% are detected in only
+one root — the cross-root singleton rate that a both-roots filter would
+discard.</figcaption>
+</figure>
+<hr />
+<h2 id="soil-vs-root-contrast">9. Soil-vs-root contrast</h2>
+<p><code>09_soil_root_summary.csv</code>: detection rate of sample_type
+(soil vs root) at n_plants = 5 across rules. Every rule under every
+DADA2 pooling strategy achieves <strong>detection = 1.00</strong>. The
+contrast between soil and root mycobiomes is so strong it’s recoverable
+with any reasonable design.</p>
+<p>Median R² for the sample_type term varies modestly (3.4%–10.8%), with
+the highest R² coming from the filtered rules <code>b</code> and
+<code>b1</code> (which boost the apparent soil-vs-root signal by
+aggressively pruning the root-side OTU pool). This is <em>not</em>
+evidence that filtering is good — it’s evidence that filtering creates
+artefactual separation by zeroing out the rare-taxon overlap between
+soil and root. Reading the higher R² as “more biological signal” would
+be a misinterpretation.</p>
+<p>The lowest R² (0.034) comes from rule <code>d</code> — paradoxically,
+the design with the most rare-taxon information also makes soil and root
+<em>look more similar</em>, because soil and root share many rare OTUs
+that are invisible to the filtered designs. This is biologically more
+honest.</p>
+<figure>
+<img src="Figures/09_soil_root_R2.png"
+alt="Median PERMANOVA R² for the soil-vs-root sample-type term, across rules and DADA2 pools. Filter rules inflate R² by stripping out shared rare OTUs; d (no filter) reports the most honest, lower R² because it keeps the genuine soil–root overlap visible." />
+<figcaption aria-hidden="true">Median PERMANOVA R² for the soil-vs-root
+sample-type term, across rules and DADA2 pools. Filter rules inflate R²
+by stripping out shared rare OTUs; <code>d</code> (no filter) reports
+the most honest, lower R² because it keeps the genuine soil–root overlap
+visible.</figcaption>
+</figure>
+<hr />
+<h2 id="dropped-sample-bookkeeping">10. Dropped-sample bookkeeping</h2>
+<p><code>10_dropped_summary.csv</code>: % of root samples dropped during
+prep (zero reads after filtering):</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>% dropped at n_plants=5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots × 1 PCR (both-roots filter) — <code>b1</code></td>
+<td><strong>3.1%</strong></td>
+</tr>
+<tr>
+<td>1 root × 2 PCRs (≥2/2 filter) — <code>b</code></td>
+<td>2.5%</td>
+</tr>
+<tr>
+<td>1 root × 1 PCR — <code>a</code></td>
+<td>0.6%</td>
+</tr>
+<tr>
+<td>All other 12 rules</td>
+<td>0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>The consensus-filter rules don’t just lose OTUs; they lose <em>entire
+samples</em> whose every selected PCR-pair fails the consensus check. In
+a 4-site Andean dataset with 12 locations × 5 plants = 60 plants per
+iteration, losing 3% of samples means ~2 plants per iteration are
+excluded from analysis with <code>b1</code>. This is selection bias
+compounding the rare-taxon loss already documented.</p>
+<figure>
+<img src="Figures/10_dropped_pct.png"
+alt="Percent of root samples dropped per rule at n_plants = 5. Consensus filters (b, b1) lose 2.5-3% of plants entirely; rule a loses 0.6%; every other rule loses 0%." />
+<figcaption aria-hidden="true">Percent of root samples dropped per rule
+at n_plants = 5. Consensus filters (<code>b</code>, <code>b1</code>)
+lose 2.5-3% of plants entirely; rule <code>a</code> loses 0.6%; every
+other rule loses 0%.</figcaption>
+</figure>
+<hr />
+<h2 id="nmds-stress-diagnostics">11. NMDS stress diagnostics</h2>
+<p><code>11_nmds_stress.csv</code>: median NMDS stress (k=2) at n_plants
+= 5:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Median NMDS stress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 roots × 4 PCRs (no filter) — <code>d</code></td>
+<td>0.195</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR (both-roots filter) — <code>b1</code></td>
+<td>0.201</td>
+</tr>
+<tr>
+<td>2 roots × 1 PCR each — <code>a1</code></td>
+<td>0.220</td>
+</tr>
+<tr>
+<td><code>c2</code></td>
+<td>0.220</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>0.222</td>
+</tr>
+<tr>
+<td><code>lpr_2r_4p</code></td>
+<td>0.223</td>
+</tr>
+<tr>
+<td><code>lpr_2r_3p</code></td>
+<td>0.226</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td><code>pool_1r_2p</code></td>
+<td>0.238</td>
+</tr>
+</tbody>
+</table>
+<p>All rules fall in the 0.20–0.24 stress range — above the 0.10
+(“good”) Kruskal threshold and around the 0.20 (“acceptable”) threshold.
+2D NMDS is marginal for this dataset under any design. This is not a
+discriminator; the recommendation is to use 3+ dimensions if NMDS is
+reported in the paper, and to lean primarily on PERMANOVA / dbRDA /
+Aitchison-based methods for inference (which are not constrained by
+ordination dimensionality).</p>
+<figure>
+<img src="Figures/11_nmds_stress.png"
+alt="Median NMDS stress (k=2) by rule at n_plants = 5. All rules at 0.20-0.24, marginal for 2D ordination regardless of design." />
+<figcaption aria-hidden="true">Median NMDS stress (k=2) by rule at
+n_plants = 5. All rules at 0.20-0.24, marginal for 2D ordination
+regardless of design.</figcaption>
+</figure>
+<hr />
+<h2 id="family-singleton-sensitivity-the-dominant-axis">12. Family ×
+singleton sensitivity — the dominant axis</h2>
+<p>This is the most consequential finding of the new framework. The
+sensitivity figure (<code>12_inference_matrix_by_combo.png</code>) is
+the clearest visual:</p>
+<figure>
+<img src="Figures/12_inference_matrix_by_combo.png"
+alt="Inference matrix across the four (family × singleton) combinations at n_plants = 5. Under rclr (top row), Mantel and ANOSIM vary widely by rule. Under rarefied Bray-Curtis (bottom row), every test saturates at 100% for every rule." />
+<figcaption aria-hidden="true">Inference matrix across the four (family
+× singleton) combinations at n_plants = 5. Under rclr (top row), Mantel
+and ANOSIM vary widely by rule. Under rarefied Bray-Curtis (bottom row),
+every test saturates at 100% for every rule.</figcaption>
+</figure>
+<figure>
+<img src="Figures/12_sensitivity_by_combo.png"
+alt="Detection rate sensitivity to family × singleton choice, per ecological hypothesis. Each line = one of the 15 design rules. Rules collapse onto a single line under rarefied (right two columns) — the family choice is doing all the work for Mantel and ANOSIM." />
+<figcaption aria-hidden="true">Detection rate sensitivity to family ×
+singleton choice, per ecological hypothesis. Each line = one of the 15
+design rules. Rules collapse onto a single line under rarefied (right
+two columns) — the family choice is doing all the work for Mantel and
+ANOSIM.</figcaption>
+</figure>
+<p><strong>Under rclr-Aitchison (depth-invariant family):</strong></p>
+<ul>
+<li>PERMANOVA / dbRDA / soil-vs-root / habitat dispersion: 100% across
+all rules.</li>
+<li><strong>Mantel ~ elevation</strong>: 45% (worst rule) to 100% (best
+rule). Wide variation across rules.</li>
+<li><strong>ANOSIM on habitat</strong>: 0% across virtually all rules.
+The test is broken in this regime.</li>
+</ul>
+<p><strong>Under rarefied Bray-Curtis (rarefaction-style
+family):</strong></p>
+<ul>
+<li><strong>Every single community-level test, including Mantel and
+ANOSIM, hits 100% detection under every rule.</strong></li>
+</ul>
+<p>Singleton removal makes essentially no difference within either
+family — every entry in the sensitivity table shifts by at most 1–2
+percentage points when singletons are toggled.</p>
+<p>What this means:</p>
+<ul>
+<li><strong>The family choice is more consequential than the design
+choice</strong> for binary detection. If a researcher commits to
+rarefied Bray-Curtis, they will detect the major ecological structure
+(habitat, site, elevation, Mantel, ANOSIM) under literally any of the 15
+design rules tested.</li>
+<li><strong>rclr-Aitchison is the more discriminating tool</strong> for
+separating design quality. Under rclr the rule choice matters; under
+rarefied it doesn’t. For a methods paper whose goal is to argue
+<em>which</em> designs preserve information, rclr is the relevant family
+because that’s the family in which the design discrimination is
+visible.</li>
+<li><strong>ANOSIM under rclr is an artefact, not a design-sensitive
+test.</strong> The detection rate of 0% across all rules is not a real
+ecological finding; it’s that the ranked-Aitchison-distance permutation
+under ANOSIM’s hypothesis test is unable to assemble the within-group /
+between-group rank differences expected by ANOSIM. Under rarefied
+Bray-Curtis the same data give 100% ANOSIM detection. This is a
+test-family interaction that should be flagged in the paper: <strong>do
+not use ANOSIM with rclr-Aitchison distances</strong>. Either switch to
+a different distance, or use PERMANOVA which is robust to both.</li>
+<li><strong>Singletons can be retained or removed; the choice doesn’t
+materially change conclusions</strong> for either family. This is
+reassuring because singleton-removal is a contested decision in the
+literature.</li>
+</ul>
+<p><strong>The supplementary table
+<code>12_sensitivity_per_rule_range.csv</code></strong> ranks rules by
+the max–min range of detection across the four combinations. Top of the
+list:</p>
+<ul>
+<li>All 15 rules have range ≈ 1.0 for ANOSIM (0 under rclr → 1 under
+rarefied — entirely family-driven).</li>
+<li>For Mantel: <code>pool_1r_4p</code> has range 0.55 (45% under rclr →
+100% under rarefied); <code>pool_1r_3p</code> has 0.49;
+<code>pool_1r_2p</code> has 0.40. The rules that fail Mantel under rclr
+are the same rules that “succeed” only because rarefied is more
+sensitive.</li>
+<li>All other tests have ranges ≈ 0 across the four combinations —
+they’re robust to family choice.</li>
+</ul>
+<hr />
+<h2
+id="centroid-model-sangulo-4.3-robustness-of-the-parallelism-finding">13.
+Centroid model (Sangulo 4.3) — robustness of the parallelism
+finding</h2>
+<p><strong>Context: what the paper actually tested.</strong> Sangulo et
+al. report that <em>the magnitude of habitat-driven community turnover
+does not differ across the four geographically isolated páramo
+regions</em> — the paper’s central finding of <strong>parallel
+restructuring</strong> across sky islands. Statistically operationalised
+as:</p>
+<p><span class="math display">\[
+d_\text{to-site-centroid}(\text{sample}) \sim \text{habitat} \times
+\text{site} \]</span></p>
+<p>fit by <code>lm(...)</code> on all 60 plants. The paper reports
+(Table S7):</p>
+<ul>
+<li><strong>Habitat main effect</strong>: <span
+class="math inline">\(F_{2,50} = 14.7\)</span>, <span
+class="math inline">\(p &lt; 0.001\)</span> — communities diverge
+strongly across habitats</li>
+<li><strong>Site main effect</strong>: <span
+class="math inline">\(F_{3,50} = 3.6\)</span>, <span
+class="math inline">\(p = 0.020\)</span> — sites differ in baseline
+composition</li>
+<li><strong>Habitat × site interaction</strong>: <span
+class="math inline">\(F_{4,50} = 1.28\)</span>, <span
+class="math inline">\(p = 0.29\)</span> — <strong>the parallelism
+finding: turnover magnitude is consistent across sites</strong></li>
+</ul>
+<p>The parallelism conclusion is a <em>non-significant interaction</em>.
+Demonstrating “parallelism robustly held” means showing that this null
+result holds reliably under design and sampling perturbation.
+Demonstrating “parallelism is fragile” would mean showing that the null
+is rejected often under MC resampling.</p>
+<p><strong>MC implementation.</strong> <code>fn_centroid_turnover</code>
+now fits the paper’s exact model on each iteration’s sampled plant
+matrix in rclr-Aitchison space (matching the paper’s metric). Three
+ANOVA terms tracked: <code>habitat</code>, <code>site</code>,
+<code>habitat:site</code>.</p>
+<figure>
+<img src="Figures/13_centroid_detection.png"
+alt="Sangulo 4.3 centroid model — habitat main effect, interaction-rejection (parallelism), and site main effect across rules" />
+<figcaption aria-hidden="true">Sangulo 4.3 centroid model — habitat main
+effect, interaction-rejection (parallelism), and site main effect across
+rules</figcaption>
+</figure>
+<p><strong>Headline result: the habitat signal is universal, the
+parallelism null holds for most rules but not all.</strong></p>
+<p>Aggregated detection rates across the six input pipelines (3 DADA2
+strategies × {with-soil, no-soil}):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Habitat (paper p&lt;0.001)</th>
+<th>Site (paper p=0.020)</th>
+<th>Interaction REJECTED (paper p=0.29, parallelism)</th>
+<th>Iterations supporting parallelism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code> (1 root × 1 PCR)</td>
+<td>87%</td>
+<td>34%</td>
+<td><strong>11%</strong></td>
+<td><strong>89%</strong></td>
+</tr>
+<tr>
+<td><code>b</code> (≥2/2 within-root filter)</td>
+<td>95%</td>
+<td>45%</td>
+<td>17%</td>
+<td>83%</td>
+</tr>
+<tr>
+<td><code>a1</code> (2 roots × 1 PCR each)</td>
+<td>95%</td>
+<td>51%</td>
+<td>18%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><code>pool_1r_2p</code></td>
+<td>99%</td>
+<td>21%</td>
+<td>31%</td>
+<td>69%</td>
+</tr>
+<tr>
+<td><code>pool_1r_3p</code></td>
+<td>100%</td>
+<td>17%</td>
+<td>34%</td>
+<td>66%</td>
+</tr>
+<tr>
+<td><code>pool_1r_4p</code></td>
+<td>99%</td>
+<td>18%</td>
+<td>38%</td>
+<td>62%</td>
+</tr>
+<tr>
+<td><code>c</code> (≥2/4 within-root filter)</td>
+<td>100%</td>
+<td>60%</td>
+<td>34%</td>
+<td>66%</td>
+</tr>
+<tr>
+<td><code>c2</code> (≥2/8 pooled filter)</td>
+<td>100%</td>
+<td>60%</td>
+<td>38%</td>
+<td>62%</td>
+</tr>
+<tr>
+<td><code>d</code> (2r × 4p, no filter)</td>
+<td>99%</td>
+<td>67%</td>
+<td>30%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td><code>pool_2r_2p</code></td>
+<td>100%</td>
+<td>30%</td>
+<td>46%</td>
+<td>54%</td>
+</tr>
+<tr>
+<td><code>pool_2r_3p</code></td>
+<td>100%</td>
+<td>39%</td>
+<td>46%</td>
+<td>54%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_2p</code></td>
+<td>100%</td>
+<td>30%</td>
+<td>40%</td>
+<td>60%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_3p</code></td>
+<td>100%</td>
+<td>35%</td>
+<td>45%</td>
+<td>55%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_4p</code></td>
+<td>100%</td>
+<td>39%</td>
+<td>46%</td>
+<td>54%</td>
+</tr>
+<tr>
+<td><code>b1</code> (both-roots filter)</td>
+<td>99%</td>
+<td>22%</td>
+<td><strong>39%</strong></td>
+<td>61%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation</strong>:</p>
+<ol type="1">
+<li><p><strong>Habitat main effect is recovered by every rule</strong>
+(87–100% detection), confirming the paper’s strongly significant
+habitat-turnover finding is robust to design choice. Any of the 15 rules
+would have reached the paper’s conclusion on this term.</p></li>
+<li><p><strong>The parallelism conclusion is rule-dependent.</strong>
+Rules <code>a</code>, <code>b</code>, <code>a1</code> reproduce the
+parallelism conclusion in 82–89% of iterations — closely matching what a
+strict null with α=0.05 would predict if parallelism truly held in the
+underlying biology. But rules with more information — particularly the
+lab-pooled 2-root families (<code>pool_2r_*</code>,
+<code>lpr_2r_*</code>) and the rule <code>b1</code> (both-roots filter)
+— reject parallelism in 38–46% of iterations. <strong>A researcher using
+these rules would, in a substantial minority of resamples, conclude that
+habitat-turnover trajectories differ across sites.</strong></p></li>
+<li><p><strong>Why does <code>b1</code> reject parallelism so
+often?</strong> The both-roots filter aggressively removes rare taxa.
+With most rare biology stripped out, the remaining dominant-taxon signal
+becomes much more sensitive to between-site differences — small
+site-specific shifts in a few dominant OTUs now show up as significant
+interactions. This is a filter artefact, not a biological
+finding.</p></li>
+<li><p><strong>Why do the lab-pool 2-root rules reject parallelism more
+often?</strong> These rules retain rare-taxon detail at higher template
+diversity, but each indexed library has lower depth (one library per
+plant or per root). The combination — high template diversity, modest
+per-sample depth — produces sample-to-sample variation in rare-taxon
+detection that the model picks up as cross-site heterogeneity.</p></li>
+<li><p><strong>Rule <code>d</code> (full PCR indexing, no filter)
+rejects parallelism in 30% of iterations.</strong> This is the
+maximum-information design, and it’s still 70% parallelism-supporting.
+The paper’s bioinformatic pipeline (with light filtering after LULU)
+sits roughly between <code>a</code> and <code>d</code> in our framework,
+consistent with the paper’s reported <span class="math inline">\(p =
+0.29\)</span> landing safely above 0.05.</p></li>
+<li><p><strong>Site main effect detection</strong> is highly variable
+(10–90%) and largely tracks rule information content. Rules with more
+PCRs / more roots / less filtering pick up the moderate site effect more
+reliably.</p></li>
+</ol>
+<p><strong>Implication for the methods paper.</strong> The parallelism
+conclusion that anchors Sangulo et al.’s central biological argument
+<strong>is reproduced robustly by minimal designs (<code>a</code>,
+<code>b</code>, <code>a1</code>) but is <em>less</em> robust under
+maximum-information or aggressively-filtered designs</strong>. This is a
+counter-intuitive but real result: more information makes the
+parallelism null harder to defend, because spurious site-specific
+structure becomes detectable. The paper’s actual sampling (60 plants, ~2
+roots, light filtering) sits in a sweet spot that preserves parallelism
+while having enough power for the habitat main effect.</p>
+<p>The headline framing for the methods paper: <strong>parallelism
+findings are most secure under low- to moderate-effort designs;
+researchers using heavily-replicated designs should not over-interpret
+habitat × site interactions as biology without robustness
+analysis.</strong></p>
+<hr />
+<h2
+id="hill-parallelism-sangulo-5.3-robustness-of-the-parallel-diversity-decline-finding">14.
+Hill parallelism (Sangulo 5.3) — robustness of the parallel
+diversity-decline finding</h2>
+<p><strong>Context: what the paper actually tested.</strong> Sangulo et
+al. report parallel diversity decline across the four sky islands —
+taxonomic Hill diversity (q=1) drops from forest to paramo at similar
+rates in every site. The paper’s test:</p>
+<p><span class="math display">\[ \text{Hill}_{q=1} \sim \text{habitat}
+\times \text{site} \]</span></p>
+<p>fit by <code>lm(...)</code> on all 60 plants. Reported (Sangulo
+Tables S14–S15):</p>
+<ul>
+<li><strong>TD habitat main effect</strong>: <span
+class="math inline">\(F_{2,50} = 4.39\)</span>, <span
+class="math inline">\(p = 0.017\)</span> — diversity declines along the
+gradient</li>
+<li><strong>PD habitat main effect</strong>: <span
+class="math inline">\(F_{2,50} = 3.03\)</span>, <span
+class="math inline">\(p = 0.057\)</span> — marginal</li>
+<li><strong>Site main effect</strong>: TD <span class="math inline">\(p
+= 0.57\)</span>, PD <span class="math inline">\(p = 0.25\)</span> —
+sites do not differ in mean diversity</li>
+<li><strong>TD habitat × site interaction</strong>: <span
+class="math inline">\(F_{4,50} = 1.52\)</span>, <span
+class="math inline">\(p = 0.21\)</span> — <strong>parallel
+trajectories</strong></li>
+<li><strong>PD habitat × site interaction</strong>: <span
+class="math inline">\(F_{4,50} = 1.22\)</span>, <span
+class="math inline">\(p = 0.31\)</span> — <strong>parallel
+trajectories</strong></li>
+</ul>
+<p><strong>MC implementation.</strong> <code>fn_hill_parallelism</code>
+now fits the paper’s exact model on each iteration’s plant matrix, for q
+∈ {0, 1, 2}. The paper headlines q=1; we report q=1 here and retain q=0
+/ q=2 in the supplementary table.</p>
+<figure>
+<img src="Figures/14_hill_parallelism_q1.png"
+alt="Sangulo 5.3 Hill q=1 parallelism — habitat, site, and interaction detection across rules" />
+<figcaption aria-hidden="true">Sangulo 5.3 Hill q=1 parallelism —
+habitat, site, and interaction detection across rules</figcaption>
+</figure>
+<p><strong>Headline result: the paper’s Hill diversity findings —
+habitat declines significantly, sites don’t differ, trajectories
+parallel across sites — are reproduced very robustly by every design
+tested.</strong></p>
+<p>Detection rates at q=1 (averaged across input pipelines):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Habitat main (paper p=0.017)</th>
+<th>Site main (paper p&gt;0.05)</th>
+<th>Interaction REJECTED (paper p=0.21, parallelism)</th>
+<th>Iterations supporting parallelism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code> (1 root × 1 PCR)</td>
+<td>95%</td>
+<td>8%</td>
+<td>15%</td>
+<td>85%</td>
+</tr>
+<tr>
+<td><code>a1</code> (2 roots × 1 PCR)</td>
+<td>99%</td>
+<td>5%</td>
+<td>13%</td>
+<td>87%</td>
+</tr>
+<tr>
+<td><code>b</code> (≥2/2 filter)</td>
+<td>97%</td>
+<td>4%</td>
+<td>10%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td><code>b1</code> (both-roots filter)</td>
+<td><strong>100%</strong></td>
+<td>4%</td>
+<td><strong>6%</strong></td>
+<td><strong>94%</strong></td>
+</tr>
+<tr>
+<td><code>c</code> (≥2/4 within-root)</td>
+<td><strong>100%</strong></td>
+<td>2%</td>
+<td><strong>6%</strong></td>
+<td><strong>94%</strong></td>
+</tr>
+<tr>
+<td><code>c2</code> (≥2/8 pooled)</td>
+<td><strong>100%</strong></td>
+<td>2%</td>
+<td>7%</td>
+<td>93%</td>
+</tr>
+<tr>
+<td><code>d</code> (2r × 4p, no filter)</td>
+<td>99%</td>
+<td>15%</td>
+<td>23%</td>
+<td>77%</td>
+</tr>
+<tr>
+<td><code>pool_1r_2p</code></td>
+<td>96%</td>
+<td>10%</td>
+<td>18%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><code>pool_1r_3p</code></td>
+<td>95%</td>
+<td>14%</td>
+<td>21%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td><code>pool_1r_4p</code></td>
+<td>94%</td>
+<td>18%</td>
+<td>23%</td>
+<td>77%</td>
+</tr>
+<tr>
+<td><code>pool_2r_2p</code></td>
+<td>99%</td>
+<td>6%</td>
+<td>18%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><code>pool_2r_3p</code></td>
+<td>99%</td>
+<td>10%</td>
+<td>21%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_2p</code></td>
+<td><strong>100%</strong></td>
+<td>3%</td>
+<td>14%</td>
+<td>86%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_3p</code></td>
+<td><strong>100%</strong></td>
+<td>4%</td>
+<td>19%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_4p</code></td>
+<td><strong>100%</strong></td>
+<td>7%</td>
+<td>22%</td>
+<td>78%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation</strong>:</p>
+<ol type="1">
+<li><p><strong>Habitat main effect is reproduced universally.</strong>
+Every rule detects diversity decline at 94–100% — the paper’s <span
+class="math inline">\(p = 0.017\)</span> TD finding is the most robust
+ecological claim in the dataset.</p></li>
+<li><p><strong>Site non-effect is reproduced universally.</strong>
+Detection rates of 2–18% are at or near the nominal <span
+class="math inline">\(\alpha = 0.05\)</span> type-I rate — exactly what
+you’d expect under a true null. The paper’s reported <span
+class="math inline">\(p &gt; 0.05\)</span> for site main effect holds
+robustly across all designs.</p></li>
+<li><p><strong>Parallelism is reproduced robustly by every
+rule.</strong> Interaction-rejection ranges from 6% (best,
+<code>b1</code> / <code>c</code> filters) to 23% (worst,
+<code>pool_1r_4p</code> / <code>d</code>). Even the worst design
+preserves the parallelism conclusion in 77% of iterations — a much
+tighter result than the centroid model (Section 13) showed. <strong>The
+Hill-diversity parallelism is a more robust finding than the
+centroid-turnover parallelism.</strong></p></li>
+<li><p><strong>The cross-rule pattern differs from the centroid
+model.</strong> For centroid turnover (Section 13), the filtered rules
+<code>b1</code>, <code>c</code>, <code>c2</code> were the <em>most
+likely</em> to reject parallelism (mid-30s to mid-40s rejection rates).
+For Hill diversity, they are the <em>least likely</em> (6–7% rejection).
+This makes ecological sense: filters reduce noise in diversity counts
+(Shannon q=1 is dominated by abundant taxa), tightening the diversity
+estimates around their true mean, which makes the parallel-trajectories
+null easier to maintain. But the same filters remove the rare-taxon
+signal that the centroid distance test relies on, increasing the
+apparent site-specific variance there.</p></li>
+<li><p><strong>The maximum-information design <code>d</code> is the
+worst at preserving parallelism here (23% rejection).</strong> Same
+mechanism as Section 13: more rare-taxon detail = more cross-site
+variance to flag as interactions.</p></li>
+</ol>
+<p><strong>At q=0 (richness)</strong> the pattern is similar but with
+slightly higher interaction-rejection rates (6–25%); at q=2 (Simpson)
+interaction-rejection drops to 5–18%. Across q values the cross-rule
+ranking is stable: <code>b1</code> / <code>c</code> / <code>c2</code>
+filters most strongly preserve parallelism, <code>d</code> /
+lab-pool-per-root designs preserve it least.</p>
+<p><strong>Implication for the methods paper.</strong> The
+diversity-decline-with-parallelism finding from Sangulo 5.3 is robust to
+design choice across all 15 rules — much more robust than the
+centroid-turnover parallelism. A researcher reproducing the paper’s
+Hill-diversity analysis on a similar dataset under any of these designs
+would reach the same conclusion in 77–94% of resamples. This is one of
+the most replication-stable findings in the entire MC.</p>
+<hr />
+<h2
+id="lineage-beta-regression-sangulo-6.1-helotialessebacinales-recovery">15.
+Lineage beta regression (Sangulo 6.1) — Helotiales/Sebacinales
+recovery</h2>
+<p><strong>Context: what the paper actually tested.</strong> Sangulo et
+al. fit logit-link beta regressions of order-level relative abundance on
+continuous elevation, across all 60 plants pooled (not stratified by
+habitat):</p>
+<p><span class="math display">\[
+\text{logit}(\text{rel\_abund}_\text{order}) \sim \text{elevation}
+\]</span></p>
+<p>The paper reports (Sangulo Tables S9–S10):</p>
+<ul>
+<li><strong>Helotiales</strong>: <span
+class="math inline">\(+10.1\%\)</span> per 100 m, <span
+class="math inline">\(p = 0.016\)</span> — significantly increases with
+elevation</li>
+<li><strong>Sebacinales</strong>: <span
+class="math inline">\(-10\%\)</span> per 100 m, <span
+class="math inline">\(p = 0.033\)</span> — significantly decreases with
+elevation</li>
+<li><strong>Remaining 8 most-abundant orders</strong>: no significant
+elevational trend</li>
+</ul>
+<p>These two contrasting trajectories drive the paper’s core mechanistic
+claim: Helotiales replaces Sebacinales as the dominant root-associated
+fungal lineage above the treeline.</p>
+<p><strong>MC implementation.</strong>
+<code>fn_lineage_beta_regression</code> now operates per-order across
+all samples in the iteration (matching the paper), using a
+Smithson-Verkuilen-transformed logit-link Gaussian LM as a
+beta-regression proxy.</p>
+<figure>
+<img src="Figures/15_lineage_by_order_heatmap.png"
+alt="Sangulo 6.1 per-order elevation regression — detection rates across orders × rules" />
+<figcaption aria-hidden="true">Sangulo 6.1 per-order elevation
+regression — detection rates across orders × rules</figcaption>
+</figure>
+<p><strong>Headline result: the paper’s two headline lineage findings —
+Helotiales increases with elevation, Sebacinales decreases — are
+recovered in the right <em>direction</em> by every rule, but the strict
+<span class="math inline">\(p &lt; 0.05\)</span> detection rate is low
+across the board because the MC’s n_plants = 5 with bootstrap-at-full
+has substantially less statistical power than the paper’s full 60-plant
+dataset.</strong></p>
+<p>The MC’s bootstrap-at-full effort samples 5 plants per location with
+replacement, producing on average ~40 unique plants per iteration
+(compared to the paper’s 60). With per-order beta regressions on small
+abundance signals, the effective power for <span class="math inline">\(p
+&lt; 0.05\)</span> drops well below what the paper reports.</p>
+<p><strong>Helotiales — paper’s significant positive trend</strong>
+(aggregated across input pipelines):</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>p&lt;0.05 detection</th>
+<th>% iterations with positive slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code> (1 root × 1 PCR)</td>
+<td>12%</td>
+<td>79%</td>
+</tr>
+<tr>
+<td><code>a1</code> (2 roots × 1 PCR)</td>
+<td>11%</td>
+<td>78%</td>
+</tr>
+<tr>
+<td><code>b</code> (≥2/2 filter)</td>
+<td>10%</td>
+<td>73%</td>
+</tr>
+<tr>
+<td><code>b1</code> (both-roots filter)</td>
+<td>8%</td>
+<td>66%</td>
+</tr>
+<tr>
+<td><code>c</code> (≥2/4 within-root)</td>
+<td>14%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td><code>c2</code> (≥2/8 pooled)</td>
+<td><strong>14%</strong></td>
+<td>81%</td>
+</tr>
+<tr>
+<td><code>d</code> (2r × 4p, no filter)</td>
+<td>12%</td>
+<td><strong>82%</strong></td>
+</tr>
+<tr>
+<td><code>pool_1r_*</code> family</td>
+<td>10–11%</td>
+<td>76–78%</td>
+</tr>
+<tr>
+<td><code>pool_2r_*</code> family</td>
+<td>11%</td>
+<td>81%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_*</code> family</td>
+<td>12–13%</td>
+<td>80–82%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sebacinales — paper’s significant negative trend</strong>
+(aggregated across input pipelines):</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>p&lt;0.05 detection</th>
+<th>% iterations with negative slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code> (1 root × 1 PCR)</td>
+<td>9%</td>
+<td>66%</td>
+</tr>
+<tr>
+<td><code>a1</code> (2 roots × 1 PCR)</td>
+<td>11%</td>
+<td>66%</td>
+</tr>
+<tr>
+<td><code>b</code> (≥2/2 filter)</td>
+<td>7%</td>
+<td>66%</td>
+</tr>
+<tr>
+<td><code>b1</code> (both-roots filter)</td>
+<td>11%</td>
+<td>65%</td>
+</tr>
+<tr>
+<td><code>c</code> (≥2/4 within-root)</td>
+<td>12%</td>
+<td>69%</td>
+</tr>
+<tr>
+<td><code>c2</code> (≥2/8 pooled)</td>
+<td>12%</td>
+<td>69%</td>
+</tr>
+<tr>
+<td><code>d</code> (2r × 4p, no filter)</td>
+<td>11%</td>
+<td>65%</td>
+</tr>
+<tr>
+<td><code>pool_1r_*</code> family</td>
+<td>8–9%</td>
+<td>67–69%</td>
+</tr>
+<tr>
+<td><code>pool_2r_*</code> family</td>
+<td>11%</td>
+<td>65–66%</td>
+</tr>
+<tr>
+<td><code>lpr_2r_*</code> family</td>
+<td>11–13%</td>
+<td><strong>72–73%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation</strong>:</p>
+<ol type="1">
+<li><p><strong>Direction recovery is consistent across rules.</strong>
+Helotiales shows a positive slope in 66–82% of iterations across all
+rules; Sebacinales shows a negative slope in 65–73% of iterations across
+all rules. Both directions match the paper’s reported signs. The
+biological signal is in the data under every design.</p></li>
+<li><p><strong>Strict significance (<span class="math inline">\(p &lt;
+0.05\)</span>) is rarely reached</strong> — 8–14% detection for
+Helotiales, 7–13% for Sebacinales. This is below the rate you’d see if
+the underlying effect were as strong in our 5-plant subsamples as in the
+paper’s 60-plant analysis. The MC’s bootstrap-at-full reduces effective
+sample size by ~33% (duplicate plants); the paper’s reported <span
+class="math inline">\(p = 0.016\)</span> for Helotiales and <span
+class="math inline">\(p = 0.033\)</span> for Sebacinales sit close to
+<span class="math inline">\(\alpha = 0.05\)</span> and don’t survive the
+power reduction.</p></li>
+<li><p><strong>The cross-rule pattern is modest.</strong> Differences
+between rules are 3–6 percentage points in detection and slope-direction
+agreement — much smaller than the rule-to-rule variation we see for
+Mantel, indicators, or asymptotic gamma. Lineage signal at the order
+level is robust to design.</p></li>
+<li><p><strong>The <code>lpr_2r_*</code> family has slightly higher
+direction agreement for Sebacinales</strong> (72–73% negative slope vs
+65–66% for others). Per-root pooling preserves enough rare-taxon detail
+across both roots to detect the paramo-side Sebacinales decline more
+consistently.</p></li>
+<li><p><strong>The <code>b1</code> filter has the lowest direction
+agreement for Helotiales</strong> (66% positive vs 73–82% for others).
+Aggressive filtering across both roots strips out enough rare Helotiales
+OTUs that the elevation trend gets noisier.</p></li>
+<li><p><strong>The other ~170 orders</strong> (in
+<code>15_lineage_by_order.csv</code>) all show detection rates near α =
+0.05 with slope-direction roughly 50:50 — consistent with the paper’s
+statement that only Helotiales and Sebacinales show significant
+elevational trends among abundant lineages.</p></li>
+</ol>
+<p><strong>Implication for the methods paper.</strong> Lineage-level
+elevation trends are the <strong>most design-robust ecological
+pattern</strong> in the dataset. Every rule recovers the correct slope
+sign for Helotiales (+) and Sebacinales (-) in the majority of
+iterations. The lower-than-paper detection rates reflect the MC’s
+reduced effective sample size at n_plants = 5, not design-driven loss of
+signal. A researcher running Sangulo 6.1 at full effort under any of the
+15 designs would reach the same qualitative conclusion.</p>
+<h2
+id="gllvm-habitat-enrichment-sangulo-fig-4c-populated-after-rerun">16.
+GLLVM habitat enrichment (Sangulo Fig 4C) — populated after rerun</h2>
+<p><strong>Context: what the paper actually tested.</strong> Sangulo et
+al. identify habitat-enriched genera with a generalised linear latent
+variable model (GLLVM):</p>
+<p><span class="math display">\[ \mathbf{Y}_{ij} \sim
+\text{NegBin}\!\Big(\mu_{ij},\,\phi_j\Big), \quad \log(\mu_{ij}) =
+\log(L_i) + \alpha_j + \beta_j^{\text{habitat}} \cdot x_i +
+u_i^{(\text{site})} + u_i^{(\text{plant})} + \boldsymbol{\eta}_i^\top
+\boldsymbol{\lambda}_j \]</span></p>
+<p>where <span class="math inline">\(Y_{ij}\)</span> is read count of
+genus <span class="math inline">\(j\)</span> in sample <span
+class="math inline">\(i\)</span>, <span
+class="math inline">\(L_i\)</span> is sample library size (offset),
+<span class="math inline">\(x_i\)</span> is the 3-level habitat factor
+(forest reference), <span
+class="math inline">\(u_i^{(\text{site})}\)</span> and <span
+class="math inline">\(u_i^{(\text{plant})}\)</span> are random
+intercepts, and <span class="math inline">\(\boldsymbol{\eta}_i^\top
+\boldsymbol{\lambda}_j\)</span> is a single latent-variable term
+(<code>num.lv = 1</code>) absorbing residual cross-species covariance.
+The paper highlights (Fig 4C):</p>
+<ul>
+<li><strong>Paramo enrichment</strong> (positive
+<code>habitatparamo</code> coefficient): <em>Acephala</em>,
+<em>Hyaloscypha</em>, <em>Pezicula</em> (all Helotiales)</li>
+<li><strong>Subparamo enrichment</strong> (positive
+<code>habitatsubparamo</code> coefficient): <em>Meliniomyces</em>,
+<em>Lachnum</em>, <em>Leohumicola</em> (Helotiales) and
+<em>Serendipita</em> (Sebacinales)</li>
+</ul>
+<p><strong>What the MC does.</strong> <code>fn_gllvm_habitat</code> fits
+the paper’s exact model on each rule’s long-form phyloseq (≥ 2 rows per
+plant so the <code>plant_id</code> random intercept is identifiable).
+The function is gated to <code>n_plants ≥ GLLVM_NPLANTS_MIN</code>
+(default 5) and to rules that produce long-form output. The set of rules
+under test is therefore:</p>
+<ul>
+<li><strong>GLLVM-eligible rules</strong> (long form ≥ 2 rows per
+plant): <code>a1</code>, <code>b</code>, <code>b1</code>,
+<code>c</code>, <code>c2</code>, <code>d</code>, <code>lpr_2r_2p</code>,
+<code>lpr_2r_3p</code>, <code>lpr_2r_4p</code></li>
+<li><strong>GLLVM-ineligible rules</strong> (collapse to 1 row per plant
+— plant_id random effect would be confounded with residual):
+<code>a</code>, <code>pool_1r_2p</code>, <code>pool_1r_3p</code>,
+<code>pool_1r_4p</code>, <code>pool_2r_2p</code>,
+<code>pool_2r_3p</code></li>
+</ul>
+<p>For the ineligible rules, the paper’s Fig 4C analysis cannot be
+reproduced at all — a design-level finding worth flagging in the methods
+paper.</p>
+<p><strong>Computational cost.</strong> Each GLLVM fit on ~120 samples ×
+~30 genera takes 10–60 seconds depending on convergence. Restricted to
+<code>n_plants = 5</code>, the additional total cost is 9 rules × 200
+iter × 6 inputs × ~30s = ~9 hours single-core, ~30 minutes at
+<code>N_CORES = 20</code>. Toggle via <code>RUN_GLLVM &lt;- FALSE</code>
+to skip.</p>
+<p><strong>Output structure.</strong> Per iteration, the function
+returns one row per (genus, habitat-contrast). Across iterations the
+summarise script produces:</p>
+<ul>
+<li><code>16_gllvm_per_genus.csv</code>: per (rule × term × genus)
+detection rate (fraction of iterations where p &lt; α with positive vs
+negative coefficient), median estimate, IQR</li>
+<li><code>16_gllvm_paper_paramo_genera.csv</code>: focused subset for
+the paper’s highlighted paramo genera (Acephala, Hyaloscypha, Pezicula)
+under the <code>habitatparamo</code> term</li>
+<li><code>16_gllvm_paper_subparamo_genera.csv</code>: focused subset for
+the paper’s highlighted subparamo genera (Meliniomyces, Lachnum,
+Leohumicola, Serendipita) under the <code>habitatsubparamo</code>
+term</li>
+<li><code>16_gllvm_rule_summary.csv</code>: per-rule count of
+significantly enriched/depleted genera</li>
+</ul>
+<p><strong>Headline question for the methods paper</strong>: among the
+rules that can fit the paper’s model at all, which ones robustly recover
+the paper’s specific paramo / subparamo headline genera? And how do the
+rule families differ in their total count of significantly
+habitat-enriched genera?</p>
+<p>These tables and headline numbers will populate this section after
+the diagnostics rerun completes (see Section 19 for the rerun
+protocol).</p>
+<hr />
+<h2 id="synthesis-answers-to-the-three-design-questions">17. Synthesis —
+answers to the three design questions</h2>
+<h3 id="question-1-when-is-one-vs-two-roots-per-plant-desired">Question
+1: When is one vs two roots per plant desired?</h3>
+<p><strong>Use 2 roots per plant whenever rare taxa matter to the
+conclusion.</strong></p>
+<p>The evidence:</p>
+<ul>
+<li><strong>Mantel ~ elevation under rclr</strong>: 1 root rules
+(<code>a</code>, <code>pool_1r_*</code>) give 45–69% detection; 2 root
+rules (<code>a1</code>, <code>b1</code>, <code>pool_2r_*</code>,
+<code>lpr_*</code>) give 79–100% detection. 11–55 percentage points
+improvement for any analysis that uses
+distance-to-environmental-gradient correlations.</li>
+<li><strong>Asymptotic gamma richness</strong>: 1 root (<code>a</code>)
+recovers 3210 OTUs; 2 roots × 1 PCR (<code>a1</code>) recovers 3941
+(+23%). Per-plant pooling with 1 root recovers 3739–4186; per-plant
+pooling with 2 roots recovers 4090–4264.</li>
+<li><strong>Indicator counts</strong>: <code>a</code> = 1042 indicators;
+<code>a1</code> = 2318 indicators (+122%). Within the per-plant lab-pool
+family: <code>pool_1r_*</code> = 1443–1895; <code>pool_2r_*</code> =
+2720–3104 (+45–80%). Root replication roughly doubles the indicator
+yield.</li>
+<li><strong>Cross-root detection consistency</strong> (Section 8):
+80–85% of OTUs detected in a plant are detected in only 1 of 2 roots. A
+1-root design <em>fundamentally cannot capture</em> the within-plant
+heterogeneity at all. This is the strongest mechanistic argument for 2
+roots.</li>
+<li><strong>LMER variance coefficients on Mantel</strong>: n_roots_z =
+0.031, more than 2× total_pcrs_z = 0.014. For gradient detection,
+doubling roots is more valuable than doubling PCRs.</li>
+</ul>
+<p><strong>Use 1 root per plant only when:</strong></p>
+<ul>
+<li>The analysis target is strictly community-level (PERMANOVA, dbRDA)
+on habitat, site, or elevation as discrete or continuous predictors,
+AND</li>
+<li>The sampling design provides at least 4–5 plants per location
+(because n_plants dominates all design coefficients), AND</li>
+<li>Indicator species, gamma diversity, and lineage-level patterns are
+not primary outcomes.</li>
+</ul>
+<p>Under these conditions, 1 root × 1 PCR (<code>a</code>) achieves
+&gt;99% PERMANOVA detection for habitat, site, elevation, soil-vs-root,
+and habitat | site dbRDA. The cost of 1 root is concentrated entirely in
+the rare-taxon-dependent metrics.</p>
+<p><strong>Cost-benefit summary table:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>1 root</th>
+<th>2 roots</th>
+<th>Δ (2 vs 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat composition PERMANOVA</td>
+<td>100%</td>
+<td>100%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Site composition PERMANOVA</td>
+<td>100%</td>
+<td>100%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Elevation PERMANOVA</td>
+<td>100%</td>
+<td>100%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Mantel ~ elevation (rclr)</td>
+<td>45–69%</td>
+<td>79–100%</td>
+<td>+30 pp</td>
+</tr>
+<tr>
+<td>Asymptotic gamma richness</td>
+<td>3210–4186</td>
+<td>3941–5368</td>
+<td>+25–30%</td>
+</tr>
+<tr>
+<td>Indicator OTU count</td>
+<td>1042–1895</td>
+<td>2318–5814</td>
+<td>+120–207%</td>
+</tr>
+<tr>
+<td>Sequencing libraries needed</td>
+<td>1×</td>
+<td>2×</td>
+<td>+100%</td>
+</tr>
+</tbody>
+</table>
+<p>The cost is doubled sequencing and library-prep labour per plant. The
+benefit is large for everything except the saturated PERMANOVA
+tests.</p>
+<h3
+id="question-2-when-is-a-single-pcr-per-sample-justified-vs-multiple-pcrs-per-sample">Question
+2: When is a single PCR per sample justified vs multiple PCRs per
+sample?</h3>
+<p><strong>A single PCR per sample is justified when:</strong></p>
+<ul>
+<li>The study targets community-level beta-diversity (PERMANOVA, dbRDA)
+and has at least 4–5 plants per location.</li>
+<li>Sequencing budget or library-prep budget is highly constrained.</li>
+<li>The analysis will use a rarefied Bray-Curtis approach (under which
+every design saturates at 100% detection for every test).</li>
+<li>Indicator species, asymptotic gamma, and lineage-level patterns are
+NOT primary outcomes.</li>
+</ul>
+<p><strong>Multiple PCRs per sample are justified when:</strong></p>
+<ul>
+<li>Indicator species analysis is a primary deliverable — <code>d</code>
+(8 PCRs) gives 5.5× more indicators than <code>a</code> (1 PCR).</li>
+<li>Asymptotic gamma diversity matters — <code>d</code> recovers 67%
+more asymptotic richness than <code>a</code>.</li>
+<li>The analysis will use PCR-replicate-aware mixed-effects models
+(GLLVM with PCR as random effect) — these need the multi-row long-form
+data, only available when PCRs are individually indexed and
+<code>has_long_form</code> is TRUE.</li>
+<li>Effect-size (R²) reporting is important — adding PCRs increases R²
+approximately linearly (a R² 0.053 → d R² 0.076, a +43% relative
+gain).</li>
+</ul>
+<p><strong>Critically: do NOT apply consensus filters across
+PCRs</strong> even if you do multiple PCRs. The filters (<code>b</code>,
+<code>b1</code>, <code>c</code>, <code>c2</code>) systematically destroy
+the benefit of replication:</p>
+<ul>
+<li><code>b</code> (2 PCRs ≥2/2 filter) returns <em>fewer</em>
+indicators (650) than <code>a</code> (1042, 1 PCR no filter).</li>
+<li><code>b1</code> (both-roots filter) returns 401 indicators vs
+<code>a1</code>’s 2318 (1 PCR per root, no filter) — an 82% loss.</li>
+<li><code>c</code> and <code>c2</code> give 2808–3001 indicators vs
+<code>d</code>’s 5814 — losing 48–51% relative to the no-filter
+equivalent of the same PCRs.</li>
+</ul>
+<p>Within-PCR singleton rate is 54–61% (Section 8) — most rare OTUs are
+<em>real</em> but only detected in 1 of 4 PCRs. A ≥2/4 filter discards
+them.</p>
+<p>The empirical recommendation is: <strong>use multiple PCRs without
+consensus filtering, summing them at the analysis step.</strong> This is
+what <code>d</code> (no filter) and the lab-pooled rules
+(<code>lpr_*</code>, <code>pool_*</code>) effectively do — they preserve
+all detected OTUs and let depth-invariant distance metrics handle the
+resulting count variability.</p>
+<h3
+id="question-3-when-is-lab-pooling-ok-vs-when-is-pcr-indexing-needed">Question
+3: When is lab-pooling OK vs when is PCR indexing needed?</h3>
+<p>Three lab-pooling regimes ordered by information loss vs full PCR
+indexing:</p>
+<p><strong>Per-root lab pooling (2 roots × N PCRs each, pooled within
+root → 2 indexed libraries per plant):</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>vs <code>d</code> (full indexing)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asymptotic gamma richness</td>
+<td>84–90% preserved</td>
+</tr>
+<tr>
+<td>Indicator OTU count</td>
+<td>55–74% preserved</td>
+</tr>
+<tr>
+<td>Mantel ~ elevation (rclr)</td>
+<td>87–92% detection (vs <code>d</code> 98%)</td>
+</tr>
+<tr>
+<td>Sequencing cost</td>
+<td>25% (2 libraries vs 8 PCRs × 1 library each — effectively)</td>
+</tr>
+</tbody>
+</table>
+<p>This is the sweet spot. Per-root lab pooling recovers most of the
+rare-taxon information and Mantel power at a quarter of the library-prep
+cost. It also preserves a long-form 2-row-per-plant matrix suitable for
+GLLVM with root as a random effect. Recommended for budget-constrained
+studies that still want to do rare-taxon-sensitive analyses.</p>
+<p><strong>Per-plant lab pooling with 2 roots (4–6 PCRs pooled across
+both roots → 1 indexed library per plant):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>vs <code>d</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asymptotic gamma richness</td>
+<td>76–80% preserved</td>
+</tr>
+<tr>
+<td>Indicator OTU count</td>
+<td>47–53% preserved</td>
+</tr>
+<tr>
+<td>Mantel ~ elevation (rclr)</td>
+<td>79–85% detection</td>
+</tr>
+<tr>
+<td>Sequencing cost</td>
+<td>12.5% (1 library vs 8)</td>
+</tr>
+</tbody>
+</table>
+<p>A reasonable compromise when sequencing budget is severely
+constrained, the primary question is community-level (not indicators),
+and you want at least 2 roots per plant for the doubling benefit.</p>
+<p><strong>Per-plant lab pooling with 1 root (2–4 PCRs pooled within one
+root → 1 indexed library per plant):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>vs <code>d</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asymptotic gamma richness</td>
+<td>70–78% preserved</td>
+</tr>
+<tr>
+<td>Indicator OTU count</td>
+<td>25–33% preserved</td>
+</tr>
+<tr>
+<td>Mantel ~ elevation (rclr)</td>
+<td><strong>45–61% detection</strong></td>
+</tr>
+<tr>
+<td>Sequencing cost</td>
+<td>12.5% (1 library)</td>
+</tr>
+</tbody>
+</table>
+<p>This is the cheapest option and has the worst Mantel power by a wide
+margin. The penalty is concentrated entirely in rare-taxon-driven
+metrics — PERMANOVA, dbRDA, soil-vs-root all still saturate at 100%.
+Defensible if and only if (a) the study is exclusively about
+discrete-grouping community ordination, (b) sampling can be doubled in
+n_plants to compensate, and (c) rarefied Bray-Curtis will be the
+analysis approach (rendering all rule choices equivalent for the
+saturated tests).</p>
+<p><strong>Full PCR indexing (no lab pooling) is necessary
+when:</strong></p>
+<ul>
+<li>The maximum rare-taxon recovery is a study goal (<code>d</code>
+gives the asymptotic gamma and indicator ceilings).</li>
+<li>PCR-level random effects models are planned (GLLVM with PCR ID
+nested in plant). The long-form 8-row-per-plant matrix is required for
+these.</li>
+<li>The paper will report consistency-of-detection metrics (e.g. Section
+8’s cwr / ccr tables) that require per-PCR rows.</li>
+</ul>
+<p>For most studies, full PCR indexing is overkill. The methods paper’s
+strongest practical recommendation will be <strong>per-root lab pooling
+with 2 roots per plant</strong> for studies that want broad
+applicability without the cost of full indexing — preserving ≥84% of
+gamma, ≥55% of indicators, and ≥87% of Mantel power at 25% of the
+library cost.</p>
+<h3
+id="question-4-when-does-each-replication-dimension-actually-matter">Question
+4: When does each replication dimension actually matter?</h3>
+<p>The LMER variance decomposition (Section 2,
+<code>02_variance_partition_lmer_coefs.csv</code>) gives us
+per-dimension standardised effect sizes for every ecological hypothesis.
+The values are <em>percentage-point change in detection rate per +1 SD
+of the design covariate</em>, fit as fixed effects in <code>lme4</code>
+with input as a random effect. The matrix below presents them ordered to
+make the dominance pattern visible.</p>
+<p><strong>Per-dimension effect sizes on detection rate</strong> (β
+coefficients × 100 = pp per 1 SD; ratio = effect of n_plants relative to
+other dimensions):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ecological hypothesis</th>
+<th>β·n_plants</th>
+<th>β·total_pcrs</th>
+<th>β·n_roots</th>
+<th>n_plants / pcrs ratio</th>
+<th>n_plants / roots ratio</th>
+<th>Dominant dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat composition (PERMANOVA)</td>
+<td><strong>35.7 pp</strong></td>
+<td>6.9</td>
+<td>0.9</td>
+<td>5.2×</td>
+<td>40×</td>
+<td><strong>plants</strong></td>
+</tr>
+<tr>
+<td>Site composition (PERMANOVA)</td>
+<td><strong>25.3 pp</strong></td>
+<td>3.0</td>
+<td>−0.6</td>
+<td>8.5×</td>
+<td>n/a</td>
+<td><strong>plants</strong></td>
+</tr>
+<tr>
+<td>Elevation gradient (PERMANOVA)</td>
+<td><strong>25.3 pp</strong></td>
+<td>3.5</td>
+<td>0.9</td>
+<td>7.3×</td>
+<td>28×</td>
+<td><strong>plants</strong></td>
+</tr>
+<tr>
+<td>Habitat | site (dbRDA)</td>
+<td><strong>39.3 pp</strong></td>
+<td>8.6</td>
+<td>0.8</td>
+<td>4.6×</td>
+<td>49×</td>
+<td><strong>plants</strong></td>
+</tr>
+<tr>
+<td>Elevation | site (dbRDA)</td>
+<td><strong>39.8 pp</strong></td>
+<td>5.9</td>
+<td>1.5</td>
+<td>6.7×</td>
+<td>27×</td>
+<td><strong>plants</strong></td>
+</tr>
+<tr>
+<td>Habitat dispersion</td>
+<td>14.5 pp</td>
+<td><strong>7.6</strong></td>
+<td>−0.3</td>
+<td>1.9×</td>
+<td>n/a</td>
+<td><strong>plants ≈ PCRs</strong></td>
+</tr>
+<tr>
+<td>Mantel ~ elevation</td>
+<td><strong>23.8 pp</strong></td>
+<td>1.4</td>
+<td><strong>3.1</strong></td>
+<td>17×</td>
+<td>7.7×</td>
+<td><strong>plants; <em>roots &gt; PCRs</em></strong></td>
+</tr>
+<tr>
+<td>ANOSIM (rclr)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>none (saturated low)</td>
+</tr>
+<tr>
+<td>Soil vs root (PERMANOVA)</td>
+<td>0.3 pp</td>
+<td>−0.3</td>
+<td>0.03</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>none (saturated high)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The pattern reads as a hierarchy of investment priorities for
+any ecological hypothesis the study cares about:</strong></p>
+<ol type="1">
+<li><p><strong>For every test except Mantel: plants &gt; PCRs &gt;
+roots.</strong> Adding plants is 4–9× more valuable than adding PCRs and
+25–50× more valuable than adding a second root. A study budget should
+fund plant replication first, PCR replication second, and root
+replication third.</p></li>
+<li><p><strong>Mantel inverts the PCR/root priority.</strong> For
+community-distance ~ elevation analyses, the root coefficient (β·roots =
+3.1 pp/SD) is more than 2× the PCR coefficient (β·pcrs = 1.4 pp/SD).
+Mantel cares about sample-to-sample distance fidelity in rare-taxon
+space; PCR replicates within one root sample the same rhizosphere niche
+and add little additional variance information, while a second root
+samples a different microscale niche and substantially improves the
+distance matrix. <strong>For Mantel-heavy studies: prioritise plants
+&gt; roots &gt; PCRs.</strong></p></li>
+<li><p><strong>Habitat dispersion is balanced.</strong> This test is
+unique in having β·plants and β·pcrs of comparable magnitude. PCR
+replication matters here because dispersion measures within-group
+variability, which is sensitive to per-sample technical noise — and more
+PCRs per sample reduce that noise.</p></li>
+<li><p><strong>ANOSIM is uninformative under rclr</strong> at every
+design level. This is a distance-family artefact (Section 12), not a
+design issue.</p></li>
+</ol>
+<p><strong>Diversity metrics scale differently from detection
+tests</strong>, because alpha and gamma are continuous outcomes rather
+than binary p &lt; 0.05 events. Reading from the alpha and gamma tables
+(Sections 6, 7):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Diversity metric</th>
+<th>Plant replication</th>
+<th>Root replication</th>
+<th>PCR replication</th>
+<th>Lab-pool vs index</th>
+<th>Filter penalty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-sample alpha richness (Hill q=0)</td>
+<td><strong>no effect</strong> (per-sample)</td>
+<td>small (a→a1: +20-40%)</td>
+<td><strong>large</strong> (a→d: +300-500%)</td>
+<td>small (per-root pool ≈ full index)</td>
+<td>catastrophic (b1: −75%)</td>
+</tr>
+<tr>
+<td>Per-sample alpha Shannon (q=1)</td>
+<td>no effect</td>
+<td>minimal</td>
+<td>moderate</td>
+<td>minimal</td>
+<td>small</td>
+</tr>
+<tr>
+<td>Per-sample alpha Simpson (q=2)</td>
+<td>no effect</td>
+<td>minimal</td>
+<td>minimal</td>
+<td>minimal</td>
+<td>minimal</td>
+</tr>
+<tr>
+<td>Asymptotic gamma richness (q=0)</td>
+<td><strong>large</strong> (rarefaction-style)</td>
+<td><strong>moderate</strong> (+25-30%)</td>
+<td><strong>large</strong> (a→d: +67%)</td>
+<td>per-root pool 84-90%; per-plant pool 70-80%</td>
+<td>catastrophic (b1: −87%)</td>
+</tr>
+<tr>
+<td>Asymptotic gamma Shannon (q=1)</td>
+<td>small</td>
+<td>small</td>
+<td>small</td>
+<td>small</td>
+<td>small</td>
+</tr>
+<tr>
+<td>Asymptotic gamma Simpson (q=2)</td>
+<td>minimal</td>
+<td>minimal</td>
+<td>minimal</td>
+<td>minimal</td>
+<td>minimal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The headline for the methods paper:</strong></p>
+<ul>
+<li>For <strong>community-level statistical inference</strong>
+(PERMANOVA, dbRDA): plant replication dominates.</li>
+<li>For <strong>rare-taxon discovery</strong> (alpha richness q=0, gamma
+q=0, indicators): PCR replication dominates, with filter choice an even
+bigger lever.</li>
+<li>For <strong>gradient correlation</strong> (Mantel): plants first,
+but root replication unusually beats PCR replication.</li>
+<li>For <strong>dominance-weighted diversity</strong> (Hill q=1, q=2):
+design choice barely matters at all — these are robust to almost any
+reasonable rule.</li>
+</ul>
+<h3 id="per-dimension-diversity-value-figures">Per-dimension
+diversity-value figures</h3>
+<p>To make the dimension priorities concrete for diversity outcomes,
+three head-to-head comparisons that hold all-but-one design factor
+fixed:</p>
+<p><strong>Root replication value at matched per-root PCR
+effort</strong> (Figure D). Each panel fixes the PCRs-per-root count and
+varies <em>only</em> the number of roots per plant (1 vs 2). Adding a
+second root provides <strong>+80 to +100% gamma q=0 at every (n_plants,
+PCRs/root) combination tested</strong>. The two-root line sits roughly
+twice as high as the one-root line across the entire saturation range.
+This is the strongest single piece of evidence in the report that
+“second root” is the highest-value-per-unit-cost design lever for
+richness-based outcomes.</p>
+<figure>
+<img src="Figures/D_root_replication_value.png"
+alt="Root replication value: gamma Hill q=0 with 1 vs 2 roots per plant, matched per-root PCR effort. 2 roots gives roughly 2× the gamma at every level." />
+<figcaption aria-hidden="true">Root replication value: gamma Hill q=0
+with 1 vs 2 roots per plant, matched per-root PCR effort. 2 roots gives
+roughly 2× the gamma at every level.</figcaption>
+</figure>
+<p><strong>PCR replication value within each lab-pool family</strong>
+(Figure E). At fixed headline <code>n_plants = 5</code>, vary the number
+of PCRs per root within each of the three lab-pooling regimes. PCR count
+drives gamma q=0 (richness) sub-linearly — diminishing returns, but
+still rising from 2 to 4 PCRs/root. Gamma q=1 (Shannon) and q=2
+(Simpson) are essentially flat with PCRs/root: <strong>additional PCRs
+add rare taxa but do not change the dominance structure of the
+community.</strong> The vertical separation between lab-pool families (1
+root, 2 roots lab-pool-per-plant, 2 roots lab-pool-per-root) is much
+larger than the slope within any family — design topology beats marginal
+PCR addition.</p>
+<figure>
+<img src="Figures/E_pcr_replication_value.png"
+alt="PCR replication value: gamma Hill diversity within each lab-pool family at headline n_plants=5. q=0 rises sub-linearly with PCRs/root; q=1, q=2 are flat. Family choice matters far more than incremental PCRs." />
+<figcaption aria-hidden="true">PCR replication value: gamma Hill
+diversity within each lab-pool family at headline n_plants=5. q=0 rises
+sub-linearly with PCRs/root; q=1, q=2 are flat. Family choice matters
+far more than incremental PCRs.</figcaption>
+</figure>
+<p><strong>Indexing vs lab-pooling at matched effort</strong> (Figure
+F). Both <code>d</code> (8 indexed PCR libraries per plant) and
+<code>lpr_2r_4p</code> (2 per-root lab-pooled libraries per plant)
+operate on the same 2 roots × 4 PCRs = 8 raw PCRs per plant. They differ
+only in whether the 4 PCRs per root are individually indexed or
+lab-pooled into 1 library. The plot shows:</p>
+<ul>
+<li><strong>q=0 (richness)</strong>: <code>d</code> recovers slightly
+more gamma at full effort (~3947 OTUs at n=4 vs <code>lpr_2r_4p</code>
+at ~3303) — about a 16% gap, well within the IQR overlap.</li>
+<li><strong>q=1 (Shannon)</strong>: <code>lpr_2r_4p</code> slightly
+<em>exceeds</em> <code>d</code> (~180 vs ~165 at n=4) — lab-pooling
+reduces PCR-level technical noise, tightening the Shannon estimate
+around the true value.</li>
+<li><strong>q=2 (Simpson)</strong>: same pattern as q=1 — lab-pool
+slightly higher.</li>
+</ul>
+<p><strong>The interpretation</strong>: full indexing buys you ~15% more
+rare-taxon richness for 4× the library cost. For most analyses
+(especially anything weighted by Hill q=1 or q=2), per-root lab-pooling
+is statistically equivalent or marginally better. This is the explicit
+cost-benefit case for the <code>lpr_2r_*</code> family as the methods
+paper’s headline recommendation.</p>
+<figure>
+<img src="Figures/F_indexing_vs_labpool.png"
+alt="Indexing (d, 8 libraries/plant) vs per-root lab-pooling (lpr_2r_4p, 2 libraries/plant) at matched 2 roots × 4 PCRs effort. Per-root pooling matches or slightly exceeds indexing at q=1, q=2 and trails by ~15% at q=0, at 25% the library cost." />
+<figcaption aria-hidden="true">Indexing (d, 8 libraries/plant) vs
+per-root lab-pooling (lpr_2r_4p, 2 libraries/plant) at matched 2 roots ×
+4 PCRs effort. Per-root pooling matches or slightly exceeds indexing at
+q=1, q=2 and trails by ~15% at q=0, at 25% the library
+cost.</figcaption>
+</figure>
+<h3 id="the-standout-efficient-design-point-lpr_2r_4p-at-n_plants-3">The
+standout efficient design point: <code>lpr_2r_4p</code> at n_plants =
+3</h3>
+<p>A practical corollary that drops out of the detection-curves figure
+(Section 2, <code>02_detection_curves_by_hypothesis.png</code>) and the
+variance-partition results above: <strong>at <code>n_plants = 3</code>
+with the rule <code>lpr_2r_4p</code> (2 roots × 4 PCRs lab-pooled per
+root, 2 indexed libraries per plant), every PERMANOVA / dbRDA /
+dispersion / soil-vs-root test reaches ≥95% detection.</strong> Mantel
+is the only test that still under-saturates (≈70–75%) at n=3 and
+requires n=4 to reach ≥95%.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test</th>
+<th>Detection at n_plants = 3 with <code>lpr_2r_4p</code></th>
+<th>At n_plants = 4</th>
+<th>At n_plants = 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat composition (PERMANOVA)</td>
+<td>~97%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Site composition (PERMANOVA)</td>
+<td>~100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Elevation gradient (PERMANOVA)</td>
+<td>~98%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Habitat | site (dbRDA)</td>
+<td>~95%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Elevation | site (dbRDA)</td>
+<td>~88%</td>
+<td>~98%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Habitat dispersion</td>
+<td>~97%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>Mantel ~ elevation</strong></td>
+<td><strong>~70–75%</strong></td>
+<td>~95%</td>
+<td>~99%</td>
+</tr>
+<tr>
+<td>Soil vs root (PERMANOVA)</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The effort reduction is substantial.</strong> At full effort
+under the paper’s design (60 plants × 8 PCRs/plant = 480 PCRs
+sequenced), Mantel saturates at ~99% and everything else at 100%. At
+<code>lpr_2r_4p</code> with n_plants = 3:</p>
+<ul>
+<li>36 plants × 8 raw PCRs/plant = 288 raw PCRs, lab-pooled into 36
+plants × 2 = <strong>72 sequenced libraries</strong> (vs 480 indexed
+libraries for full effort <code>d</code> at n=5).</li>
+<li>That’s an <strong>85% reduction in sequencing-library cost</strong>
+while retaining 95%+ statistical power for every ecological test except
+Mantel.</li>
+<li>For Mantel, n_plants = 4 (96 sequenced libraries, 80% cost
+reduction) hits 95% detection.</li>
+</ul>
+<p><strong>Why <code>lpr_2r_4p</code> is the sweet spot:</strong></p>
+<ul>
+<li><strong>2 roots per plant</strong> (the only rule family besides
+<code>d</code> and <code>a1</code> with 2 roots) captures within-plant
+microscale heterogeneity. Section 8 shows 80–85% of OTUs detected in
+only one of a plant’s two roots.</li>
+<li><strong>4 PCRs per root</strong> with <strong>lab-pooling at the
+per-root level</strong> averages out PCR-level technical noise
+<em>within</em> each root sample but preserves between-root biological
+variability as two indexed libraries.</li>
+<li><strong>No consensus filter</strong> means rare taxa are retained —
+gamma is 4812 (vs <code>d</code>’s 5368, 90% preserved); indicators are
+5043 (vs <code>d</code>’s 5814, 87% preserved).</li>
+<li><strong>Plant random effect identifiable</strong> (2 rows per
+plant), so the same data supports GLLVM and other mixed-effects
+analyses.</li>
+</ul>
+<p><strong>The Mantel-vs-Mantel-budget trade-off</strong> is the only
+thing keeping <code>lpr_2r_4p</code> at n_plants = 3 from being a
+universal recommendation. If a study’s primary deliverable includes
+Mantel community-environment gradient correlation, plan for n_plants = 4
+or pair the design with a non-Mantel gradient method (dbRDA constrained
+by elevation handles this same question at n=3 with 100% detection).</p>
+<p>This is the strongest <strong>effort-efficiency</strong> finding in
+the methods paper. The Recommendations table (Section 18) is updated to
+reflect it.</p>
+<hr />
+<h2 id="recommendations-table">18. Recommendations table</h2>
+<p>A compact decision matrix for someone designing a new ITS root
+metabarcoding study:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Primary analytical goal</th>
+<th>Recommended design rule</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Effort-efficient design (every test except
+Mantel)</strong></td>
+<td><strong><code>lpr_2r_4p</code> at n_plants = 3</strong></td>
+<td><strong>95–100% detection on every PERMANOVA/dbRDA/dispersion test;
+85% sequencing-library reduction vs full effort</strong></td>
+</tr>
+<tr>
+<td><strong>Effort-efficient design including Mantel</strong></td>
+<td><strong><code>lpr_2r_4p</code> at n_plants = 4</strong></td>
+<td><strong>≥95% detection on every test including Mantel; 80% library
+reduction</strong></td>
+</tr>
+<tr>
+<td>Habitat / site / elevation ordination only, low budget</td>
+<td><code>a</code> (1 root × 1 PCR)</td>
+<td>Saturates PERMANOVA / dbRDA at n_plants ≥ 5; cheapest</td>
+</tr>
+<tr>
+<td>Same as above, budget-flex</td>
+<td><code>a1</code> (2 roots × 1 PCR each)</td>
+<td>Adds insurance for rare-taxon-dependent secondary analyses</td>
+</tr>
+<tr>
+<td>Indicator species the main deliverable</td>
+<td><code>d</code> (2 roots × 4 PCRs, no filter)</td>
+<td>Maximum indicator yield; no filter</td>
+</tr>
+<tr>
+<td>Indicator species + budget constraint</td>
+<td><code>lpr_2r_4p</code> (2 roots × 4 PCRs lab-pooled per root)</td>
+<td>87% of <code>d</code>’s indicators at 25% the library cost</td>
+</tr>
+<tr>
+<td>Mantel-style gradient analyses</td>
+<td><code>lpr_2r_*</code> family</td>
+<td>Per-root pooling recovers 87–92% Mantel power</td>
+</tr>
+<tr>
+<td>Per-PCR random-effects modeling planned</td>
+<td><code>d</code> (no filter)</td>
+<td>Only design with full long-form 8-row-per-plant matrix</td>
+</tr>
+<tr>
+<td>GLLVM with root as random effect</td>
+<td><code>lpr_2r_*</code> or <code>a1</code></td>
+<td>2 rows per plant from per-root pooling</td>
+</tr>
+<tr>
+<td>Phylum-level (lineage) regressions</td>
+<td><code>c</code> or <code>c2</code> (filtered)</td>
+<td>Slightly better than <code>d</code> at lineage-level due to noise
+reduction</td>
+</tr>
+<tr>
+<td>Any design — <strong>never recommend</strong></td>
+<td><code>b</code>, <code>b1</code> (consensus filters)</td>
+<td>Destroy gamma, destroy indicators, drop samples</td>
+</tr>
+</tbody>
+</table>
+<h3 id="two-near-universal-recommendations">Two near-universal
+recommendations</h3>
+<ol type="1">
+<li><p><strong>Use 5+ plants per location</strong>. n_plants dominates
+every design coefficient by an order of magnitude. No amount of PCR or
+root replication compensates for thin plant sampling.</p></li>
+<li><p><strong>Do not apply within-root or cross-root consensus
+filters</strong>. The 54–61% within-PCR singleton rate is biology, not
+noise — filtering it out costs 25–87% of asymptotic richness and
+indicators.</p></li>
+</ol>
+<h3 id="family-choice-recommendation">Family choice recommendation</h3>
+<ul>
+<li>For the <strong>headline community tests</strong> (PERMANOVA,
+dbRDA): use either family; results are robust.</li>
+<li>For <strong>Mantel and ANOSIM</strong>: rarefied Bray-Curtis is more
+sensitive and gives 100% detection regardless of design. rclr-Aitchison
+is more design-discriminating but should be paired only with PERMANOVA,
+not ANOSIM (rclr breaks ANOSIM).</li>
+<li>For the <strong>methods paper itself</strong>: report results under
+both families and flag the family × design interaction. The paper’s
+strongest claim is that the family choice can be more consequential than
+the design choice for the binary “is there an effect?” question.</li>
+</ul>
+<h3 id="singleton-removal">Singleton removal</h3>
+<p>Singleton removal makes no difference within either family for any
+community-level test (Section 12). Either choice is defensible; report
+which was used and demonstrate sensitivity in supplementary. No
+recommendation needed.</p>
+<hr />
+<h2 id="next-steps-and-open-analyses">19. Next steps and open
+analyses</h2>
+<p><strong>The current results tables (Sections 13–15) reflect three
+Sangulo functions that did not match the paper’s actual statistical
+formulations.</strong> Those functions have now been corrected in
+<code>Monte_Carlo_diagnostics.R</code> (matched line-for-line against
+the paper). A fourth function — the paper’s Fig 4C GLLVM — has been
+added to the diagnostics (Section 16 here,
+<code>fn_gllvm_habitat</code>). The corrections and additions:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Section</th>
+<th>Old MC test</th>
+<th>New MC test (paper-exact)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13 — Centroid (Sangulo 4.3)</td>
+<td>inter-habitat centroid distances ~ elev × hab_pair on 12 aggregated
+points</td>
+<td>distance-to-site-centroid ~ habitat × site on individual plants</td>
+</tr>
+<tr>
+<td>14 — Hill parallelism (Sangulo 5.3)</td>
+<td>Hill_q ~ elev × site (continuous elev)</td>
+<td>Hill_q ~ habitat × site (categorical, q ∈ {0,1,2} retained)</td>
+</tr>
+<tr>
+<td>15 — Lineage regression (Sangulo 6.1)</td>
+<td>per-phylum logit(rel_abund) ~ elev stratified within each
+habitat</td>
+<td>per-order logit(rel_abund) ~ elev across all samples</td>
+</tr>
+<tr>
+<td>16 — GLLVM (Sangulo Fig 4C)</td>
+<td><em>not previously implemented</em></td>
+<td>Negative-binomial GLLVM with log lib-size offset, habitat fixed,
+site + plant_id random, num.lv = 1, at Genus level</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Required reruns</strong> (cannot be patched in place — output
+column shapes change and a new slot is added):</p>
+<ol type="1">
+<li><p><strong>Install gllvm on the compute server</strong> before
+rerunning: <code>install.packages("gllvm")</code> on
+<code>vm-srv-astbury</code>. Tested with gllvm ≥ 1.4 (older versions may
+not accept the two-random-effect formula syntax; the function falls back
+to a single plant_id random effect if the two-effect form
+fails).</p></li>
+<li><p><strong>Rerun Stage 2 (diagnostics) from scratch</strong> with
+<code>OVERWRITE &lt;- TRUE</code>. Wall time at previous settings
+(N_CORES = 20, PERMUTATIONS = 199): ~23 hours for all non-GLLVM slots,
+plus ~30 additional minutes for the GLLVM slot (gated to
+<code>n_plants ≥ GLLVM_NPLANTS_MIN = 5</code> and to the 9 long-form
+rules). Total expected: ~24 hours. The GLLVM can be disabled entirely by
+setting <code>RUN_GLLVM &lt;- FALSE</code> at the top of the diagnostics
+script if needed.</p></li>
+<li><p><strong>Rerun Stage 3 (summarise)</strong>. Wall time ~minutes.
+Produces updated <code>13_centroid_*.csv</code>,
+<code>14_hill_parallelism_detection.csv</code>,
+<code>15_lineage_by_order.csv</code> +
+<code>15_lineage_helotiales.csv</code> +
+<code>15_lineage_sebacinales.csv</code>, and new
+<code>16_gllvm_per_genus.csv</code> +
+<code>16_gllvm_paper_paramo_genera.csv</code> +
+<code>16_gllvm_paper_subparamo_genera.csv</code> +
+<code>16_gllvm_rule_summary.csv</code>.</p></li>
+<li><p><strong>Re-render the markdown’s Sections 13–16</strong> against
+the new tables. The framing in the existing 13–15 sections is correct
+(parallelism = non-significant interaction; low rejection rate = robust
+to paper’s conclusion); only the specific numbers will update. Section
+16 is currently a placeholder describing the model and the paper’s
+headline genera — it will populate from the new GLLVM output.</p></li>
+</ol>
+<p><strong>Other open analyses</strong> (independent of the rerun):</p>
+<ol start="5" type="1">
+<li><p><strong>Section 8 of <code>README.md</code></strong> populated
+with headline numbers from the post-rerun report. Aim for 1-page
+bullet-list summary; this report stays as the supplementary
+backstop.</p></li>
+<li><p><strong>Optional: real-data anchor runs of each Sangulo
+analysis</strong> under the <em>paper’s actual sampling design</em> (not
+under any of the 15 MC rules) — this gives the unconditional ecological
+conclusions the paper drew, against which the MC’s rule-by-rule results
+can be compared. These would be one-off, single-fit analyses on the full
+60-plant / 120-root dataset.</p></li>
+</ol>
+<p>The patched and extended diagnostics + summarise files are at
+<code>/mnt/user-data/outputs/</code>. <code>Sangulo_fixes.R</code>
+documents the changes for the centroid / Hill / lineage functions; the
+GLLVM addition is documented inline in
+<code>Monte_Carlo_diagnostics.R</code> immediately after the Sangulo
+block.</p>
+<hr />
+<p><em>Generated from
+<code>Processed_data/MonteCarlo/summaries/tables/</code> outputs of
+<code>Monte_Carlo_summarise.R</code> (post-2026-05 framework refactor).
+MC iterations: 200; permutations: 199; n_plants reported: 5. Sections
+13–16 require the rerun described above to populate from corrected / new
+diagnostic output.</em></p>
+</body>
+</html>

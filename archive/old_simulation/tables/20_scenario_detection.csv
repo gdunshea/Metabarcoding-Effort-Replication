@@ -1,0 +1,421 @@
+"rule","rule_label","scenario","test","detection","n_iters"
+"a","1 root x 1 PCR","full","betadisper_habitat",0.490833333333333,1200
+"a","1 root x 1 PCR","full","betadisper_site",0.0633333333333333,1200
+"a","1 root x 1 PCR","full","genus_da_habitat",0,1200
+"a","1 root x 1 PCR","full","genus_da_site",0,1200
+"a","1 root x 1 PCR","full","mantel_elev",0.161666666666667,1200
+"a","1 root x 1 PCR","full","permanova_elev",0.995833333333333,1200
+"a","1 root x 1 PCR","full","permanova_habitat",0.981666666666667,1200
+"a","1 root x 1 PCR","full","permanova_site",1,1200
+"a","1 root x 1 PCR","forest_only","betadisper_site",0.0433333333333333,1200
+"a","1 root x 1 PCR","forest_only","genus_da_site",0,1200
+"a","1 root x 1 PCR","forest_only","mantel_elev",0.443333333333333,1200
+"a","1 root x 1 PCR","forest_only","permanova_elev",0.970833333333333,1200
+"a","1 root x 1 PCR","forest_only","permanova_site",0.975,1200
+"a","1 root x 1 PCR","subparamo_only","betadisper_site",0.0341666666666667,1200
+"a","1 root x 1 PCR","subparamo_only","genus_da_site",0,1200
+"a","1 root x 1 PCR","subparamo_only","mantel_elev",0.0891666666666667,1200
+"a","1 root x 1 PCR","subparamo_only","permanova_elev",0.3825,1200
+"a","1 root x 1 PCR","subparamo_only","permanova_site",0.998333333333333,1200
+"a","1 root x 1 PCR","dom_only","betadisper_habitat",0.183333333333333,1200
+"a","1 root x 1 PCR","dom_only","genus_da_habitat",0,1200
+"a","1 root x 1 PCR","dom_only","mantel_elev",0.149166666666667,1200
+"a","1 root x 1 PCR","dom_only","permanova_elev",0.796666666666667,1200
+"a","1 root x 1 PCR","dom_only","permanova_habitat",0.9825,1200
+"a","1 root x 1 PCR","nv_only","betadisper_habitat",0.311666666666667,1200
+"a","1 root x 1 PCR","nv_only","genus_da_habitat",0,1200
+"a","1 root x 1 PCR","nv_only","mantel_elev",0.045,1200
+"a","1 root x 1 PCR","nv_only","permanova_elev",0.679166666666667,1200
+"a","1 root x 1 PCR","nv_only","permanova_habitat",0.550833333333333,1200
+"a1","2 roots x 1 PCR each","full","betadisper_habitat",0.6975,1200
+"a1","2 roots x 1 PCR each","full","betadisper_site",0.085,1200
+"a1","2 roots x 1 PCR each","full","genus_da_habitat",0,1200
+"a1","2 roots x 1 PCR each","full","genus_da_site",0,1200
+"a1","2 roots x 1 PCR each","full","mantel_elev",0.228333333333333,1200
+"a1","2 roots x 1 PCR each","full","permanova_elev",1,1200
+"a1","2 roots x 1 PCR each","full","permanova_habitat",1,1200
+"a1","2 roots x 1 PCR each","full","permanova_site",1,1200
+"a1","2 roots x 1 PCR each","forest_only","betadisper_site",0.0175,1200
+"a1","2 roots x 1 PCR each","forest_only","genus_da_site",0,1200
+"a1","2 roots x 1 PCR each","forest_only","mantel_elev",0.654166666666667,1200
+"a1","2 roots x 1 PCR each","forest_only","permanova_elev",1,1200
+"a1","2 roots x 1 PCR each","forest_only","permanova_site",1,1200
+"a1","2 roots x 1 PCR each","subparamo_only","betadisper_site",0.0516666666666667,1200
+"a1","2 roots x 1 PCR each","subparamo_only","genus_da_site",0,1200
+"a1","2 roots x 1 PCR each","subparamo_only","mantel_elev",0.203333333333333,1200
+"a1","2 roots x 1 PCR each","subparamo_only","permanova_elev",0.92,1200
+"a1","2 roots x 1 PCR each","subparamo_only","permanova_site",1,1200
+"a1","2 roots x 1 PCR each","dom_only","betadisper_habitat",0.355833333333333,1200
+"a1","2 roots x 1 PCR each","dom_only","genus_da_habitat",0,1200
+"a1","2 roots x 1 PCR each","dom_only","mantel_elev",0.530833333333333,1200
+"a1","2 roots x 1 PCR each","dom_only","permanova_elev",0.993333333333333,1200
+"a1","2 roots x 1 PCR each","dom_only","permanova_habitat",1,1200
+"a1","2 roots x 1 PCR each","nv_only","betadisper_habitat",0.401666666666667,1200
+"a1","2 roots x 1 PCR each","nv_only","genus_da_habitat",0,1200
+"a1","2 roots x 1 PCR each","nv_only","mantel_elev",0.0991666666666667,1200
+"a1","2 roots x 1 PCR each","nv_only","permanova_elev",0.850833333333333,1200
+"a1","2 roots x 1 PCR each","nv_only","permanova_habitat",0.886666666666667,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","betadisper_habitat",0.481666666666667,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","betadisper_site",0.025,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","genus_da_habitat",0,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","genus_da_site",0,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","mantel_elev",0.136666666666667,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","permanova_elev",0.991666666666667,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","permanova_habitat",0.995833333333333,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","full","permanova_site",1,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","forest_only","betadisper_site",0.0225,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","forest_only","genus_da_site",0,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","forest_only","mantel_elev",0.35,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","forest_only","permanova_elev",0.973333333333333,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","forest_only","permanova_site",0.9825,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","subparamo_only","betadisper_site",0.0375,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","subparamo_only","genus_da_site",0,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","subparamo_only","mantel_elev",0.0483333333333333,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","subparamo_only","permanova_elev",0.3225,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","subparamo_only","permanova_site",0.9975,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","dom_only","betadisper_habitat",0.199166666666667,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","dom_only","genus_da_habitat",0,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","dom_only","mantel_elev",0.190833333333333,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","dom_only","permanova_elev",0.8275,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","dom_only","permanova_habitat",0.958333333333333,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","nv_only","betadisper_habitat",0.339166666666667,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","nv_only","genus_da_habitat",0,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","nv_only","mantel_elev",0.0875,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","nv_only","permanova_elev",0.72,1200
+"b","1 root x 2 PCRs (>=2/2 filter)","nv_only","permanova_habitat",0.614166666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","betadisper_habitat",0.615,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","betadisper_site",0.0291666666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","genus_da_habitat",0,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","genus_da_site",0,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","mantel_elev",0.135833333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","permanova_elev",0.995833333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","permanova_habitat",0.944166666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","full","permanova_site",1,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","forest_only","betadisper_site",0.00666666666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","forest_only","genus_da_site",0,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","forest_only","mantel_elev",0.570833333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","forest_only","permanova_elev",0.999166666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","forest_only","permanova_site",0.971666666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","subparamo_only","betadisper_site",0.0258333333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","subparamo_only","genus_da_site",0,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","subparamo_only","mantel_elev",0.0933333333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","subparamo_only","permanova_elev",0.424166666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","subparamo_only","permanova_site",0.986666666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","dom_only","betadisper_habitat",0.293333333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","dom_only","genus_da_habitat",0,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","dom_only","mantel_elev",0.216666666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","dom_only","permanova_elev",0.648333333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","dom_only","permanova_habitat",0.700833333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","nv_only","betadisper_habitat",0.444166666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","nv_only","genus_da_habitat",0,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","nv_only","mantel_elev",0.0466666666666667,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","nv_only","permanova_elev",0.648333333333333,1200
+"b1","2 roots x 1 PCR each (both-roots filter)","nv_only","permanova_habitat",0.565,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","betadisper_habitat",0.649166666666667,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","betadisper_site",0.0158333333333333,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","genus_da_habitat",0,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","genus_da_site",0,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","mantel_elev",0.0658333333333333,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","permanova_elev",1,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","permanova_habitat",1,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","full","permanova_site",1,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","forest_only","betadisper_site",0.00583333333333333,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","forest_only","genus_da_site",0,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","forest_only","mantel_elev",0.410833333333333,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","forest_only","permanova_elev",1,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","forest_only","permanova_site",1,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","subparamo_only","betadisper_site",0.015,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","subparamo_only","genus_da_site",0,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","subparamo_only","mantel_elev",0.0916666666666667,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","subparamo_only","permanova_elev",0.9225,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","subparamo_only","permanova_site",1,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","dom_only","betadisper_habitat",0.294166666666667,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","dom_only","genus_da_habitat",0,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","dom_only","mantel_elev",0.6875,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","dom_only","permanova_elev",0.9975,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","dom_only","permanova_habitat",1,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","nv_only","betadisper_habitat",0.433333333333333,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","nv_only","genus_da_habitat",0,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","nv_only","mantel_elev",0.0616666666666667,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","nv_only","permanova_elev",0.795,1200
+"c","2 roots x 4 PCRs (>=2/4 within-root)","nv_only","permanova_habitat",0.936666666666667,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","betadisper_habitat",0.625,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","betadisper_site",0.02,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","genus_da_habitat",0,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","genus_da_site",0,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","mantel_elev",0.0866666666666667,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","permanova_elev",1,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","permanova_habitat",1,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","full","permanova_site",1,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","forest_only","betadisper_site",0.00333333333333333,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","forest_only","genus_da_site",0,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","forest_only","mantel_elev",0.448333333333333,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","forest_only","permanova_elev",1,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","forest_only","permanova_site",1,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","subparamo_only","betadisper_site",0.0108333333333333,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","subparamo_only","genus_da_site",0,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","subparamo_only","mantel_elev",0.108333333333333,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","subparamo_only","permanova_elev",0.93,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","subparamo_only","permanova_site",1,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","dom_only","betadisper_habitat",0.300833333333333,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","dom_only","genus_da_habitat",0,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","dom_only","mantel_elev",0.6925,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","dom_only","permanova_elev",0.994166666666667,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","dom_only","permanova_habitat",1,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","nv_only","betadisper_habitat",0.44,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","nv_only","genus_da_habitat",0,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","nv_only","mantel_elev",0.0683333333333333,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","nv_only","permanova_elev",0.813333333333333,1200
+"c2","2 roots x 4 PCRs (>=2/8 pooled)","nv_only","permanova_habitat",0.935,1200
+"d","2 roots x 4 PCRs (no filter)","full","betadisper_habitat",0.910833333333333,1200
+"d","2 roots x 4 PCRs (no filter)","full","betadisper_site",0.3875,1200
+"d","2 roots x 4 PCRs (no filter)","full","genus_da_habitat",0,1200
+"d","2 roots x 4 PCRs (no filter)","full","genus_da_site",0,1200
+"d","2 roots x 4 PCRs (no filter)","full","mantel_elev",0.2725,1200
+"d","2 roots x 4 PCRs (no filter)","full","permanova_elev",1,1200
+"d","2 roots x 4 PCRs (no filter)","full","permanova_habitat",1,1200
+"d","2 roots x 4 PCRs (no filter)","full","permanova_site",1,1200
+"d","2 roots x 4 PCRs (no filter)","forest_only","betadisper_site",0,1200
+"d","2 roots x 4 PCRs (no filter)","forest_only","genus_da_site",0,1200
+"d","2 roots x 4 PCRs (no filter)","forest_only","mantel_elev",0.898333333333333,1200
+"d","2 roots x 4 PCRs (no filter)","forest_only","permanova_elev",1,1200
+"d","2 roots x 4 PCRs (no filter)","forest_only","permanova_site",1,1200
+"d","2 roots x 4 PCRs (no filter)","subparamo_only","betadisper_site",0.204166666666667,1200
+"d","2 roots x 4 PCRs (no filter)","subparamo_only","genus_da_site",0,1200
+"d","2 roots x 4 PCRs (no filter)","subparamo_only","mantel_elev",0.523333333333333,1200
+"d","2 roots x 4 PCRs (no filter)","subparamo_only","permanova_elev",1,1200
+"d","2 roots x 4 PCRs (no filter)","subparamo_only","permanova_site",1,1200
+"d","2 roots x 4 PCRs (no filter)","dom_only","betadisper_habitat",0.1,1200
+"d","2 roots x 4 PCRs (no filter)","dom_only","genus_da_habitat",0,1200
+"d","2 roots x 4 PCRs (no filter)","dom_only","mantel_elev",0.7775,1200
+"d","2 roots x 4 PCRs (no filter)","dom_only","permanova_elev",1,1200
+"d","2 roots x 4 PCRs (no filter)","dom_only","permanova_habitat",1,1200
+"d","2 roots x 4 PCRs (no filter)","nv_only","betadisper_habitat",0.5175,1200
+"d","2 roots x 4 PCRs (no filter)","nv_only","genus_da_habitat",0,1200
+"d","2 roots x 4 PCRs (no filter)","nv_only","mantel_elev",0.095,1200
+"d","2 roots x 4 PCRs (no filter)","nv_only","permanova_elev",0.9975,1200
+"d","2 roots x 4 PCRs (no filter)","nv_only","permanova_habitat",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","betadisper_habitat",0.811666666666667,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","betadisper_site",0.1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","genus_da_habitat",0,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","genus_da_site",0,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","mantel_elev",0.185833333333333,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","permanova_elev",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","permanova_habitat",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","full","permanova_site",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","forest_only","betadisper_site",0.00333333333333333,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","forest_only","genus_da_site",0,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","forest_only","mantel_elev",0.650833333333333,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","forest_only","permanova_elev",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","forest_only","permanova_site",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","subparamo_only","betadisper_site",0.0575,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","subparamo_only","genus_da_site",0,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","subparamo_only","mantel_elev",0.320833333333333,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","subparamo_only","permanova_elev",0.9975,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","subparamo_only","permanova_site",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","dom_only","betadisper_habitat",0.268333333333333,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","dom_only","genus_da_habitat",0,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","dom_only","mantel_elev",0.69,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","dom_only","permanova_elev",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","dom_only","permanova_habitat",1,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","nv_only","betadisper_habitat",0.4775,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","nv_only","genus_da_habitat",0,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","nv_only","mantel_elev",0.07,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","nv_only","permanova_elev",0.859166666666667,1200
+"lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)","nv_only","permanova_habitat",0.984166666666667,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","betadisper_habitat",0.793333333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","betadisper_site",0.0841666666666667,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","genus_da_habitat",0,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","genus_da_site",0,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","mantel_elev",0.101666666666667,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","permanova_elev",1,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","permanova_habitat",1,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","full","permanova_site",1,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","forest_only","betadisper_site",0.000833333333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","forest_only","genus_da_site",0,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","forest_only","mantel_elev",0.519166666666667,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","forest_only","permanova_elev",1,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","forest_only","permanova_site",1,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","subparamo_only","betadisper_site",0.0558333333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","subparamo_only","genus_da_site",0,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","subparamo_only","mantel_elev",0.4025,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","subparamo_only","permanova_elev",1,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","subparamo_only","permanova_site",1,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","dom_only","betadisper_habitat",0.165,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","dom_only","genus_da_habitat",0,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","dom_only","mantel_elev",0.650833333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","dom_only","permanova_elev",0.998333333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","dom_only","permanova_habitat",0.998333333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","nv_only","betadisper_habitat",0.475833333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","nv_only","genus_da_habitat",0,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","nv_only","mantel_elev",0.06,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","nv_only","permanova_elev",0.710833333333333,1200
+"lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)","nv_only","permanova_habitat",0.930833333333333,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","betadisper_habitat",0.7425,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","betadisper_site",0.0125,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","genus_da_habitat",0,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","genus_da_site",0,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","mantel_elev",0.0975,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","permanova_elev",1,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","permanova_habitat",0.975833333333333,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","full","permanova_site",1,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","forest_only","betadisper_site",0,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","forest_only","genus_da_site",0,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","forest_only","mantel_elev",0.3875,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","forest_only","permanova_elev",0.998333333333333,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","forest_only","permanova_site",0.99,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","subparamo_only","betadisper_site",0.0308333333333333,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","subparamo_only","genus_da_site",0,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","subparamo_only","mantel_elev",0.355,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","subparamo_only","permanova_elev",0.999166666666667,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","subparamo_only","permanova_site",0.9775,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","dom_only","betadisper_habitat",0.0525,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","dom_only","genus_da_habitat",0,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","dom_only","mantel_elev",0.5725,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","dom_only","permanova_elev",0.8825,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","dom_only","permanova_habitat",0.87,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","nv_only","betadisper_habitat",0.4925,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","nv_only","genus_da_habitat",0,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","nv_only","mantel_elev",0.095,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","nv_only","permanova_elev",0.538333333333333,1200
+"lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)","nv_only","permanova_habitat",0.655833333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","betadisper_habitat",0.675,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","betadisper_site",0.0541666666666667,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","genus_da_habitat",0,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","genus_da_site",0,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","mantel_elev",0.123333333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","permanova_elev",1,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","permanova_habitat",0.998333333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","full","permanova_site",1,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","forest_only","betadisper_site",0.03,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","forest_only","genus_da_site",0,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","forest_only","mantel_elev",0.4775,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","forest_only","permanova_elev",0.995833333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","forest_only","permanova_site",0.998333333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","subparamo_only","betadisper_site",0.0366666666666667,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","subparamo_only","genus_da_site",0,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","subparamo_only","mantel_elev",0.1075,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","subparamo_only","permanova_elev",0.7375,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","subparamo_only","permanova_site",1,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","dom_only","betadisper_habitat",0.274166666666667,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","dom_only","genus_da_habitat",0,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","dom_only","mantel_elev",0.238333333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","dom_only","permanova_elev",0.830833333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","dom_only","permanova_habitat",0.991666666666667,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","nv_only","betadisper_habitat",0.4475,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","nv_only","genus_da_habitat",0,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","nv_only","mantel_elev",0.0425,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","nv_only","permanova_elev",0.675833333333333,1200
+"pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)","nv_only","permanova_habitat",0.615,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","betadisper_habitat",0.700833333333333,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","betadisper_site",0.0316666666666667,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","genus_da_habitat",0,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","genus_da_site",0,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","mantel_elev",0.0925,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","permanova_elev",0.998333333333333,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","permanova_habitat",0.980833333333333,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","full","permanova_site",1,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","forest_only","betadisper_site",0.0241666666666667,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","forest_only","genus_da_site",0,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","forest_only","mantel_elev",0.3825,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","forest_only","permanova_elev",0.988333333333333,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","forest_only","permanova_site",0.995,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","subparamo_only","betadisper_site",0.025,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","subparamo_only","genus_da_site",0,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","subparamo_only","mantel_elev",0.07,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","subparamo_only","permanova_elev",0.826666666666667,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","subparamo_only","permanova_site",0.996666666666667,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","dom_only","betadisper_habitat",0.215,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","dom_only","genus_da_habitat",0,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","dom_only","mantel_elev",0.233333333333333,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","dom_only","permanova_elev",0.76,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","dom_only","permanova_habitat",0.98,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","nv_only","betadisper_habitat",0.47,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","nv_only","genus_da_habitat",0,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","nv_only","mantel_elev",0.0425,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","nv_only","permanova_elev",0.588333333333333,1200
+"pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)","nv_only","permanova_habitat",0.585833333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","betadisper_habitat",0.695833333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","betadisper_site",0.0175,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","genus_da_habitat",0,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","genus_da_site",0,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","mantel_elev",0.0725,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","permanova_elev",0.988333333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","permanova_habitat",0.843333333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","full","permanova_site",1,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","forest_only","betadisper_site",0.0166666666666667,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","forest_only","genus_da_site",0,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","forest_only","mantel_elev",0.306666666666667,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","forest_only","permanova_elev",0.97,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","forest_only","permanova_site",0.958333333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","subparamo_only","betadisper_site",0.03,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","subparamo_only","genus_da_site",0,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","subparamo_only","mantel_elev",0.0516666666666667,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","subparamo_only","permanova_elev",0.8175,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","subparamo_only","permanova_site",0.9475,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","dom_only","betadisper_habitat",0.195833333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","dom_only","genus_da_habitat",0,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","dom_only","mantel_elev",0.229166666666667,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","dom_only","permanova_elev",0.610833333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","dom_only","permanova_habitat",0.888333333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","nv_only","betadisper_habitat",0.475833333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","nv_only","genus_da_habitat",0,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","nv_only","mantel_elev",0.0433333333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","nv_only","permanova_elev",0.540833333333333,1200
+"pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)","nv_only","permanova_habitat",0.529166666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","betadisper_habitat",0.779166666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","betadisper_site",0.0225,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","genus_da_habitat",0,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","genus_da_site",0,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","mantel_elev",0.103333333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","permanova_elev",1,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","permanova_habitat",0.989166666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","full","permanova_site",1,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","forest_only","betadisper_site",0.00666666666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","forest_only","genus_da_site",0,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","forest_only","mantel_elev",0.4075,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","forest_only","permanova_elev",0.998333333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","forest_only","permanova_site",0.998333333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","subparamo_only","betadisper_site",0.0466666666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","subparamo_only","genus_da_site",0,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","subparamo_only","mantel_elev",0.138333333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","subparamo_only","permanova_elev",0.995833333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","subparamo_only","permanova_site",0.9975,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","dom_only","betadisper_habitat",0.235833333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","dom_only","genus_da_habitat",0,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","dom_only","mantel_elev",0.530833333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","dom_only","permanova_elev",0.946666666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","dom_only","permanova_habitat",0.976666666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","nv_only","betadisper_habitat",0.5,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","nv_only","genus_da_habitat",0,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","nv_only","mantel_elev",0.0491666666666667,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","nv_only","permanova_elev",0.545833333333333,1200
+"pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)","nv_only","permanova_habitat",0.6075,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","betadisper_habitat",0.710833333333333,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","betadisper_site",0.0108333333333333,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","genus_da_habitat",0,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","genus_da_site",0,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","mantel_elev",0.0483333333333333,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","permanova_elev",0.9975,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","permanova_habitat",0.5175,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","full","permanova_site",0.9825,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","forest_only","betadisper_site",0.0025,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","forest_only","genus_da_site",0,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","forest_only","mantel_elev",0.236666666666667,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","forest_only","permanova_elev",0.905,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","forest_only","permanova_site",0.64,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","subparamo_only","betadisper_site",0.0408333333333333,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","subparamo_only","genus_da_site",0,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","subparamo_only","mantel_elev",0.0508333333333333,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","subparamo_only","permanova_elev",0.834166666666667,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","subparamo_only","permanova_site",0.636666666666667,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","dom_only","betadisper_habitat",0.159166666666667,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","dom_only","genus_da_habitat",0,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","dom_only","mantel_elev",0.286666666666667,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","dom_only","permanova_elev",0.533333333333333,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","dom_only","permanova_habitat",0.52,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","nv_only","betadisper_habitat",0.445,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","nv_only","genus_da_habitat",0,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","nv_only","mantel_elev",0.0333333333333333,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","nv_only","permanova_elev",0.5,1200
+"pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)","nv_only","permanova_habitat",0.501666666666667,1200

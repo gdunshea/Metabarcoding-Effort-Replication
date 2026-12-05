@@ -1,0 +1,51 @@
+Loading diagnostic frames...
+
+=== SECTION 1: Inference matrix ===
+  -> tables/01_inference_matrix.csv (15 rules x 9 hypotheses)
+  -> figures/01_inference_matrix.png
+
+=== SECTION 2: Hierarchical variance partitioning ===
+  -> tables/02_variance_partition_anova.csv
+  -> figures/02_variance_partition.png
+  -> tables/02_variance_partition_lmer_coefs.csv
+  -> figures/02_detection_curves_by_hypothesis.png
+
+=== SECTION 3: Pipeline x sampling interaction ===
+  -> tables/03_pipeline_x_design_table.csv
+  -> tables/03_pipeline_x_design_anova.csv
+  -> figures/03_pipeline_x_design_heatmap.png
+
+=== SECTION 4: Paired flip rates between rules ===
+  -> tables/04_flip_rates_pairwise.csv (3780 pairs)
+  -> figures/04_flip_rates_habitat.png
+
+=== SECTION 5: Effect-size distributions ===
+  -> figures/05_effect_size_R2_habitat.png
+
+=== SECTION 6: Alpha and gamma diversity across rules ===
+  -> figures/06_alpha_q0_by_rule_habitat.png
+  -> tables/06_gamma_asymp_summary.csv
+  -> figures/06_gamma_asymp_q0.png
+
+=== SECTION 7: Indicator-list overlap ===
+  -> tables/07_indicator_jaccard.csv (315 pairs)
+  -> figures/07_indicator_jaccard.png
+
+=== SECTION 8: Detection consistency (rule d) ===
+  -> figures/08_consistency_within_root.png
+  -> figures/08_consistency_cross_root.png
+
+=== SECTION 9: Soil-vs-root contrast ===
+  -> tables/09_soil_root_summary.csv
+  -> figures/09_soil_root_R2.png
+
+=== SECTION 10: Dropped-sample diagnostics ===
+  -> figures/10_dropped_pct.png
+
+=== SECTION 11: NMDS stress diagnostics ===
+  -> figures/11_nmds_stress.png
+
+=== Done ===
+Tables  in: Processed_data/MonteCarlo/summaries/tables
+Figures in: Processed_data/MonteCarlo/summaries/figures
+18 csv tables, 14 png figures

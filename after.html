@@ -1,0 +1,46 @@
+<!-- Injected via: pandoc --include-after-body after.html -->
+<div id="zoom-overlay"><img alt="enlarged figure" /></div>
+<script>
+(function(){
+  // click-to-zoom for every figure image
+  var ov=document.getElementById('zoom-overlay');
+  var ovImg=ov.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function(im){
+    im.addEventListener('click',function(){
+      ovImg.src=im.currentSrc||im.src; ov.classList.add('open');
+    });
+  });
+  ov.addEventListener('click',function(){ov.classList.remove('open');ovImg.src='';});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ov.classList.remove('open');ovImg.src='';}
+  });
+
+  // scroll-spy: highlight the current section in the TOC
+  var links=Array.prototype.slice.call(document.querySelectorAll('#TOC a[href^="#"]'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};
+  links.forEach(function(a){
+    var id=decodeURIComponent(a.getAttribute('href').slice(1));
+    var t=document.getElementById(id);
+    if(t)map[id]=a;
+  });
+  var visible=new Set();
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting)visible.add(en.target.id);
+      else visible.delete(en.target.id);
+    });
+    links.forEach(function(a){a.classList.remove('toc-active');});
+    var first=null,top=Infinity;
+    visible.forEach(function(id){
+      var r=document.getElementById(id).getBoundingClientRect().top;
+      if(r<top){top=r;first=id;}
+    });
+    if(first&&map[first])map[first].classList.add('toc-active');
+  },{rootMargin:'0px 0px -75% 0px',threshold:0});
+  Object.keys(map).forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)io.observe(el);
+  });
+})();
+</script>

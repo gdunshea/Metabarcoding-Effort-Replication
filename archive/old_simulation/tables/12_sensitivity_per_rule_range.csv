@@ -1,0 +1,91 @@
+"hypothesis","rule","rule_label","min_detection","max_detection","range"
+"Mantel: community ~ elevation","pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)",0.110833333333333,1,0.889166666666667
+"Mantel: community ~ elevation","pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)",0.141666666666667,1,0.858333333333333
+"Mantel: community ~ elevation","c","2 roots x 4 PCRs (>=2/4 within-root)",0.1525,1,0.8475
+"Mantel: community ~ elevation","c2","2 roots x 4 PCRs (>=2/8 pooled)",0.186666666666667,1,0.813333333333333
+"Habitat | site (dbRDA)","pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)",0.208333333333333,1,0.791666666666667
+"Mantel: community ~ elevation","pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)",0.21,1,0.79
+"Mantel: community ~ elevation","lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)",0.218333333333333,1,0.781666666666667
+"Habitat | site (dbRDA)","b1","2 roots x 1 PCR each (both-roots filter)",0.2325,1,0.7675
+"Mantel: community ~ elevation","pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)",0.234166666666667,1,0.765833333333333
+"Mantel: community ~ elevation","b","1 root x 2 PCRs (>=2/2 filter)",0.258333333333333,1,0.741666666666667
+"Mantel: community ~ elevation","pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)",0.2625,1,0.7375
+"Mantel: community ~ elevation","lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)",0.265,1,0.735
+"Mantel: community ~ elevation","b1","2 roots x 1 PCR each (both-roots filter)",0.304166666666667,1,0.695833333333333
+"Mantel: community ~ elevation","a","1 root x 1 PCR",0.326666666666667,1,0.673333333333333
+"Mantel: community ~ elevation","lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)",0.398333333333333,1,0.601666666666667
+"Elevation | site (dbRDA)","pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)",0.411666666666667,1,0.588333333333333
+"Habitat composition (PERMANOVA)","pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)",0.4275,1,0.5725
+"Habitat | site (dbRDA)","pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)",0.455833333333333,1,0.544166666666667
+"Mantel: community ~ elevation","a1","2 roots x 1 PCR each",0.4775,1,0.5225
+"Mantel: community ~ elevation","d","2 roots x 4 PCRs (no filter)",0.539166666666667,1,0.460833333333333
+"Elevation | site (dbRDA)","pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)",0.5575,1,0.4425
+"Elevation | site (dbRDA)","b1","2 roots x 1 PCR each (both-roots filter)",0.610833333333333,1,0.389166666666667
+"Habitat | site (dbRDA)","b","1 root x 2 PCRs (>=2/2 filter)",0.616666666666667,1,0.383333333333333
+"Habitat | site (dbRDA)","a","1 root x 1 PCR",0.694166666666667,1,0.305833333333333
+"Habitat | site (dbRDA)","pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)",0.728333333333333,1,0.271666666666667
+"Habitat composition (PERMANOVA)","pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)",0.730833333333333,1,0.269166666666667
+"Elevation | site (dbRDA)","pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)",0.784166666666667,1,0.215833333333333
+"Habitat | site (dbRDA)","pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)",0.785833333333333,1,0.214166666666667
+"Habitat composition (PERMANOVA)","b1","2 roots x 1 PCR each (both-roots filter)",0.801666666666667,1,0.198333333333333
+"Elevation | site (dbRDA)","pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)",0.8575,1,0.1425
+"Elevation | site (dbRDA)","a","1 root x 1 PCR",0.861666666666667,1,0.138333333333333
+"Habitat | site (dbRDA)","lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)",0.87,1,0.13
+"Elevation | site (dbRDA)","b","1 root x 2 PCRs (>=2/2 filter)",0.873333333333333,1,0.126666666666667
+"Habitat | site (dbRDA)","pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)",0.895833333333333,1,0.104166666666667
+"Elevation | site (dbRDA)","lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)",0.920833333333333,1,0.0791666666666667
+"Elevation | site (dbRDA)","pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)",0.93,1,0.07
+"Habitat composition (PERMANOVA)","pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)",0.931666666666667,1,0.0683333333333334
+"Site composition (PERMANOVA)","pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)",0.931666666666667,1,0.0683333333333334
+"Habitat composition (PERMANOVA)","pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)",0.935,1,0.0649999999999999
+"Habitat composition (PERMANOVA)","b","1 root x 2 PCRs (>=2/2 filter)",0.965833333333333,1,0.0341666666666667
+"Habitat composition (PERMANOVA)","a","1 root x 1 PCR",0.9675,1,0.0325
+"Habitat composition (PERMANOVA)","lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)",0.973333333333333,1,0.0266666666666666
+"Elevation gradient (PERMANOVA)","pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)",0.974166666666667,1,0.0258333333333334
+"Elevation gradient (PERMANOVA)","pool_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/plant)",0.983333333333333,1,0.0166666666666667
+"Elevation gradient (PERMANOVA)","b1","2 roots x 1 PCR each (both-roots filter)",0.986666666666667,1,0.0133333333333333
+"Elevation gradient (PERMANOVA)","b","1 root x 2 PCRs (>=2/2 filter)",0.988333333333333,1,0.0116666666666667
+"Site composition (PERMANOVA)","b1","2 roots x 1 PCR each (both-roots filter)",0.99,1,0.01
+"Habitat composition (PERMANOVA)","pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)",0.9925,1,0.00749999999999995
+"Elevation gradient (PERMANOVA)","a","1 root x 1 PCR",0.994166666666667,1,0.00583333333333336
+"Site composition (PERMANOVA)","pool_1r_4p","1 root x 4 PCRs (lab-pooled, 1/plant)",0.998333333333333,1,0.00166666666666671
+"Elevation gradient (PERMANOVA)","pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)",0.998333333333333,1,0.00166666666666671
+"Elevation | site (dbRDA)","c2","2 roots x 4 PCRs (>=2/8 pooled)",0.998333333333333,1,0.00166666666666671
+"Elevation gradient (PERMANOVA)","pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)",0.999166666666667,1,0.000833333333333353
+"Habitat | site (dbRDA)","lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)",0.999166666666667,1,0.000833333333333353
+"Elevation | site (dbRDA)","a1","2 roots x 1 PCR each",0.999166666666667,1,0.000833333333333353
+"Elevation | site (dbRDA)","c","2 roots x 4 PCRs (>=2/4 within-root)",0.999166666666667,1,0.000833333333333353
+"Habitat composition (PERMANOVA)","a1","2 roots x 1 PCR each",1,1,0
+"Habitat composition (PERMANOVA)","c","2 roots x 4 PCRs (>=2/4 within-root)",1,1,0
+"Habitat composition (PERMANOVA)","c2","2 roots x 4 PCRs (>=2/8 pooled)",1,1,0
+"Habitat composition (PERMANOVA)","d","2 roots x 4 PCRs (no filter)",1,1,0
+"Habitat composition (PERMANOVA)","lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)",1,1,0
+"Habitat composition (PERMANOVA)","lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)",1,1,0
+"Site composition (PERMANOVA)","a","1 root x 1 PCR",1,1,0
+"Site composition (PERMANOVA)","a1","2 roots x 1 PCR each",1,1,0
+"Site composition (PERMANOVA)","b","1 root x 2 PCRs (>=2/2 filter)",1,1,0
+"Site composition (PERMANOVA)","c","2 roots x 4 PCRs (>=2/4 within-root)",1,1,0
+"Site composition (PERMANOVA)","c2","2 roots x 4 PCRs (>=2/8 pooled)",1,1,0
+"Site composition (PERMANOVA)","d","2 roots x 4 PCRs (no filter)",1,1,0
+"Site composition (PERMANOVA)","lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)",1,1,0
+"Site composition (PERMANOVA)","lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)",1,1,0
+"Site composition (PERMANOVA)","lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)",1,1,0
+"Site composition (PERMANOVA)","pool_1r_2p","1 root x 2 PCRs (lab-pooled, 1/plant)",1,1,0
+"Site composition (PERMANOVA)","pool_1r_3p","1 root x 3 PCRs (lab-pooled, 1/plant)",1,1,0
+"Site composition (PERMANOVA)","pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,1,0
+"Elevation gradient (PERMANOVA)","a1","2 roots x 1 PCR each",1,1,0
+"Elevation gradient (PERMANOVA)","c","2 roots x 4 PCRs (>=2/4 within-root)",1,1,0
+"Elevation gradient (PERMANOVA)","c2","2 roots x 4 PCRs (>=2/8 pooled)",1,1,0
+"Elevation gradient (PERMANOVA)","d","2 roots x 4 PCRs (no filter)",1,1,0
+"Elevation gradient (PERMANOVA)","lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)",1,1,0
+"Elevation gradient (PERMANOVA)","lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)",1,1,0
+"Elevation gradient (PERMANOVA)","lpr_2r_4p","2 roots x 4 PCRs each (lab-pooled, 1/root)",1,1,0
+"Elevation gradient (PERMANOVA)","pool_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/plant)",1,1,0
+"Habitat | site (dbRDA)","a1","2 roots x 1 PCR each",1,1,0
+"Habitat | site (dbRDA)","c","2 roots x 4 PCRs (>=2/4 within-root)",1,1,0
+"Habitat | site (dbRDA)","c2","2 roots x 4 PCRs (>=2/8 pooled)",1,1,0
+"Habitat | site (dbRDA)","d","2 roots x 4 PCRs (no filter)",1,1,0
+"Habitat | site (dbRDA)","lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)",1,1,0
+"Elevation | site (dbRDA)","d","2 roots x 4 PCRs (no filter)",1,1,0
+"Elevation | site (dbRDA)","lpr_2r_2p","2 roots x 2 PCRs each (lab-pooled, 1/root)",1,1,0
+"Elevation | site (dbRDA)","lpr_2r_3p","2 roots x 3 PCRs each (lab-pooled, 1/root)",1,1,0
